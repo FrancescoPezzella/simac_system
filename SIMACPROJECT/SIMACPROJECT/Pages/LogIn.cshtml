@@ -19,7 +19,7 @@
             <input asp-for="Password" type="password" class="form-control" />
         </div>
         
-        @if (string.IsNullOrEmpty(Model.ErrorMessage))
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
         {
             <p class="text-danger">@Model.ErrorMessage</p>
         }
@@ -28,7 +28,9 @@
     </form>
 
     <p>No account yet?</p>
-    <button class="btn-signup">Sign Up</button>
+    <button class="btn-signup">
+        <a asp-page="/SignUp" style="text-decoration: none; color: white">SignUp</a>
+    </button>
 </div>
 
 @section Scripts {
