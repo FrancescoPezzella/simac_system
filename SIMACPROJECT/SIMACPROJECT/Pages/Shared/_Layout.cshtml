@@ -6,11 +6,14 @@
     <title>@ViewData["Title"] - SIMACPROJECT</title>
     <!--Inria sans font-->
     <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- For Francesco's 3 dots thingy for Role Page-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/SIMACPROJECT.styles.css" asp-append-version="true" />
     @RenderSection("IndexStyles", required: false)
 </head>
+
 <body>
     <header>
         <nav class="navbar navbar-expand-sm">
@@ -28,7 +31,7 @@
                             <a class="nav-link" asp-area="" asp-page="/Privacy">History</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-page="/Privacy">Roles</a>
+                            <a class="nav-link" asp-area="" asp-page="/Roles">Roles</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-page="/Privacy">Contact Us</a>
