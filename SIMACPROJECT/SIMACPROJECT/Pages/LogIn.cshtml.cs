@@ -1,31 +1,52 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using SIMACPROJECT;
 
 public class LogInModel : PageModel
 {
+    private readonly UserManager _userManager;
+
+    public LogInModel(UserManager userManager)
+    {
+        _userManager = userManager;
+    }
+    
     [BindProperty]
-    public LoginInputModel Input { get; set; } = new LoginInputModel();
+    public string Username { get; set; }
+    
+    [BindProperty]
+    public string Password { get; set; }
+    
+    public string ErrorMessage { get; set; }
 
     public void OnGet()
     {
     }
 
-    public void OnPost()
+    public IActionResult OnPost()
     {
         if (!ModelState.IsValid)
         {
-            return;
+            return Page();
         }
-    }
 
-    public class LoginInputModel
-    {
-        [Required(ErrorMessage = "Account Name or Email is required.")]
-        public string EmailOrUsername { get; set; }
+        foreach (var user in _userManager.GetAllUsers())
+        {
+            if (user.Name == Username && user.Password == Password)
+            {
+                Response.Cookies.Append("LogIn", Username, new CookieOptions
+                {
+                    Expires = DateTimeOffset.UtcNow.AddMinutes(1),
+                    HttpOnly = true,
+                    Secure = true
+                });
+                return RedirectToPage("/Index");
+            }
+        }
 
-        [Required(ErrorMessage = "Password is required.")]
-        [MinLength(6, ErrorMessage = "Password must be at least 6 characters long.")]
-        public string Password { get; set; }
+        ErrorMessage = "Invalid username or password";
+        return Page();
     }
+    
 }
