@@ -6,81 +6,85 @@
 @{
     var message = ViewData["Message"]?.ToString();
 }
+<form method="post">
+    <h1 class="text-black fw-bold p-2">Manage Roles</h1>
+    <div class="container p-3 w-75" style="background-color: #DEDEDE;">
+        <div class="row align-items-start">
+            <div class="col-md-10">
+                <input type="text" class="form-control rounded-pill px-3" placeholder="Enter user here..." style="background-color: #FE99A5; border-color: #ffb6c1;">
+            </div>
+            <!-- w100 is needed to make button normal size, not mobile friendly yet, change later to make mobile friendly-->
+            <div class="col-md-2">
+                <button class="btn text-white w-100" style="background-color: #D90429; border-color: #D90429;">Search</button>
+            </div>
+        </div>
 
-<h1 class="text-black fw-bold p-2">Manage Roles</h1>
-<div class="container p-3 w-75" style="background-color: #DEDEDE;">
-    <div class="row align-items-start">
-        <div class="col-md-10">
-            <input type="text" class="form-control rounded-pill px-3" placeholder="Enter user here..." style="background-color: #FE99A5; border-color: #ffb6c1;">
+        <!-- Blue rectangle for containing column names -->
+        <div class="row mt-3">
+            <div class="col-12 " style="background-color: #606485; height: 50px; display: flex; justify-content: space-around; align-items: center;">
+                <h5 class="text-black" style="margin: 0;">People</h5>
+                <h5 class="text-black" style="margin: 0;">Role</h5>
+                <h5 class="text-black" style="margin: 0;">Activity</h5>
+            </div>
         </div>
-        <!-- w100 is needed to make button normal size, not mobile friendly yet, change later to make mobile friendly-->
-        <div class="col-md-2">
-            <button class="btn text-white w-100" style="background-color: #D90429; border-color: #D90429;">Search</button>
-        </div>
-    </div>
 
-    <!-- Blue rectangle for containing column names -->
-    <div class="row mt-3">
-        <div class="col-12 " style="background-color: #606485; height: 50px; display: flex; justify-content: space-around; align-items: center;">
-            <h5 class="text-black" style="margin: 0;">People</h5>
-            <h5 class="text-black" style="margin: 0;">Role</h5>
-            <h5 class="text-black" style="margin: 0;">Activity</h5>
-        </div>
-    </div>
-
-    <div class="row mt-2">
-        <div class="col-md-4">
-            <div class="p-2" style="background-color: transparent; border: none;">Person...</div>
-        </div>
-        <div class="col-md-4">
-            <div class="p-2" style="background-color: transparent; border: none;">Role...</div>
-        </div>
-        <div class="col-md-3">
-            <div class="p-2" style="background-color: transparent; border: none;">Last active...</div>
-        </div>
-        <div class="col-md-1">
-            <div class="p-2" style="background-color: transparent; border: none;">
-                <div class="dropdown">
-                    <button class="btn btn-light p-2 rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-three-dots"></i> <!-- Bootstrap icon for three dots -->
-                    </button>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Change Role</a></li>
-                        <li><a class="dropdown-item" href="#">Remove User</a></li>
-                    </ul>
+        <div class="row mt-2">
+            @foreach (var user in Model.Users)
+            {
+                <div class="col-md-4">
+                    <div class="p-2" style="background-color: transparent; border: none;">@user.Name</div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-2" style="background-color: transparent; border: none;">Roles...</div>
+                </div>
+                <div class="col-md-3">
+                    <div class="p-2" style="background-color: transparent; border: none;">Last active...</div>
+                </div>
+            }
+            <div class="col-md-1">
+                <div class="p-2" style="background-color: transparent; border: none;">
+                    <div class="dropdown">
+                        <button class="btn btn-light p-2 rounded-circle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-three-dots"></i> <!-- Bootstrap icon for three dots -->
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Change Role</a></li>
+                            <li><a class="dropdown-item" href="#">Remove User</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="row align-items-start">
-        <div class="col-md-8">
-            <input type="text" class="form-control rounded-pill px-3" placeholder="Add new user here..." style="background-color: #FE99A5; border-color: #ffb6c1;">
-        </div>
-        <div class="col-md-2">
-            <select class="form-select w-100" style="background-color: #D90429; color: white; border: none;">
-                <option value="" disabled selected>Select Role</option>
-                <option value="administrator">Administrator</option>
-                <option value="developer">Developer</option>
-                <option value="user">User</option>
-            </select>
-        </div>
-        <!-- w100 is needed to make button normal size, not mobile friendly yet, change later to make mobile friendly-->
-        <div class="col-md-2">
-            <button class="btn text-white w-100" style="background-color: #D90429; border-color: #D90429;">Add User</button>
-        </div>
-    </div>
-    @if (!string.IsNullOrWhiteSpace(message))
-    {
-            <div class="alert alert-success" role="alert">
-            @message
+        <div class="row align-items-start">
+            <div class="col-md-8">
+                <input type="text" class="form-control rounded-pill px-3" placeholder="Add new user here..." style="background-color: #FE99A5; border-color: #ffb6c1;">
             </div>
-    }
-    else if (!ViewData.ModelState.IsValid)
-    {
-            <div class="alert alert-danger">
-            @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
+            <div class="col-md-2">
+                <select class="form-select w-100" style="background-color: #D90429; color: white; border: none;">
+                    <option value="" disabled selected>Select Role</option>
+                    <option value="administrator">Administrator</option>
+                    <option value="developer">Developer</option>
+                    <option value="user">User</option>
+                </select>
             </div>
-    }
+            <!-- w100 is needed to make button normal size, not mobile friendly yet, change later to make mobile friendly-->
+            <div class="col-md-2">
+                <button class="btn text-white w-100" style="background-color: #D90429; border-color: #D90429; margin-bottom: 20px;">Add User</button>
+            </div>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+                <div class="alert alert-success" role="alert">
+                @message
+                </div>
+        }
+        else if (!ViewData.ModelState.IsValid)
+        {
+                <div class="alert alert-danger">
+                @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
+                </div>
+        }
 
-</div>
+    </div>
+</form>

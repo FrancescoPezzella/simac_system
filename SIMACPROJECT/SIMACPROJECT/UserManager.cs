@@ -4,20 +4,26 @@ namespace SIMACPROJECT;
 
 public class UserManager
 {
-    List<User> _users = new();
+    List<UserModel> _users = new();
 
-    public void AddUser(User user)
+    public void AddUser(UserModel user)
     {
         _users.Add(user);
     }
 
-    public void RemoveUser(User user)
+    public void RemoveUser(UserModel user)
     {
         _users.Remove(user);
     }
 
-    public User[] GetAllUsers()
+    public UserModel[] GetAllUsers()
     {
         return _users.ToArray();
     }
+
+    public UserModel GetUserByUsername(string username)
+    {
+        return _users.FirstOrDefault(u => u.Name == username);
+    }
+
 }
