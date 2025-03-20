@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.InteropServices.JavaScript;
-
+using BCrypt.Net;
 
 namespace SIMACPROJECT.Pages;
 
@@ -28,6 +28,7 @@ public class SignUp : PageModel
 
     [BindProperty]
     public string ConfirmPassword { get; set; }
+    public string HashedPassword { get; set; }
     
     
     public void OnGet()
@@ -57,7 +58,8 @@ public class SignUp : PageModel
             return Page();
         }
 
-        _userManager.AddUser(new User {Name = Username, Email = Email, Password = Password});
+        HashedPassword = BCrypt.Net.BCrypt.HashPassword(Password);
+        _userManager.AddUser(new User {Name = Username, Email = Email, Password = HashedPassword});
         return RedirectToPage("/LogIn");
     }
 }

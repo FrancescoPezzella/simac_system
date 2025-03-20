@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using SIMACPROJECT;
+using BCrypt.Net;
 
 public class LogInModel : PageModel
 {
@@ -33,7 +34,7 @@ public class LogInModel : PageModel
 
         foreach (var user in _userManager.GetAllUsers())
         {
-            if (user.Name == Username && user.Password == Password)
+            if (user.Name == Username && BCrypt.Net.BCrypt.Verify(Password, user.Password))
             {
                 Response.Cookies.Append("LogIn", Username, new CookieOptions
                 {
