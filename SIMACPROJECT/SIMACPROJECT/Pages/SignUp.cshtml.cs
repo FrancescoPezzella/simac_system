@@ -43,7 +43,7 @@ public class SignUp : PageModel
             return Page();
         }
 
-        foreach (User user in _userManager.GetAllUsers())
+        foreach (UserModel user in _userManager.GetAllUsers())
         {
             if (user.Name == Username)
             {
@@ -59,7 +59,7 @@ public class SignUp : PageModel
         }
 
         HashedPassword = BCrypt.Net.BCrypt.HashPassword(Password);
-        _userManager.AddUser(new User {Name = Username, Email = Email, Password = HashedPassword});
+        _userManager.AddUser(new UserModel {Name = Username, Email = Email, Password = HashedPassword});
         return RedirectToPage("/LogIn");
     }
 }
