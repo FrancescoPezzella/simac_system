@@ -3,7 +3,8 @@ using SIMACPROJECT;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
-builder.Services.AddSingleton<UserManager>(); 
+builder.Services.AddSingleton<UserManager>();
+builder.Services.AddSingleton<RoleManager>();
 
 var app = builder.Build();
 
