@@ -43,7 +43,7 @@ public class SignUp : PageModel
             return Page();
         }
 
-        foreach (UserModel user in _userManager.GetAllUsers())
+        foreach (var user in _userManager.GetAllUsers())
         {
             if (user.Name == Username)
             {
