@@ -1,0 +1,31 @@
+﻿body {
+}
+.btn-primary {
+    background-color: #36246d; 
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+}
+    .btn-primary:hover {
+        background-color: #643fb1; 
+    }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    background-color: #c9aef2;
+}
+
+    table th {
+        background-color: #9c5eeb !important;
+        color: white; 
+        padding: 15px;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+
+
