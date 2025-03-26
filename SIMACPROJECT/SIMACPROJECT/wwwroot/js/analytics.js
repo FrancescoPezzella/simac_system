@@ -1,101 +1,88 @@
 ﻿document.addEventListener('DOMContentLoaded', function () {
-    initializeGPUMonitorChart();
+    // Initialize with default dataset (GPU)
+    loadChartData('gpu');
+
+    // Setup dropdown listeners
+    document.querySelectorAll('[data-metric]').forEach(item => {
+        item.addEventListener('click', function (e) {
+            e.preventDefault();
+            loadChartData(this.dataset.metric);
+        });
+    });
 });
 
-function initializeGPUMonitorChart() {
-    const ctx = document.getElementById('lineChart').getContext('2d');
-    window.gpuChart = new Chart(ctx, getGPUChartConfig());
+async function loadChartData(metricType) {
+    try {
+        const response = await fetch(`?handler=MetricData&metricType=${metricType}`);
+        if (!response.ok) throw new Error('Failed to load data');
+
+        const result = await response.json();
+        renderChart(result);
+    } catch (error) {
+        console.error('Javascript error:', error);
+        renderChart({
+            labels: generateTimeLabels(),
+            data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // Zero data as fallback
+            unit: metricType === 'temperature' ? '°C' :
+                metricType === 'disk' ? 'MB/s' : '%',
+            average: 0
+        });
+    }
 }
 
-function getGPUChartConfig() {
-    // Get current hour (24h format)
-    const now = new Date();
-    const currentHour = now.getHours();
+function renderChart({ labels, data, unit, average }) {
+    const ctx = document.getElementById('lineChart').getContext('2d');
 
-    // Generate labels for last 6 hours (e.g., ["18:00", "19:00", ... "23:00"])
-    const labels = Array.from({ length: 6 }, (_, i) => {
-        const hour = currentHour - 5 + i;
-        return `${hour < 0 ? 24 + hour : hour}:00`;
-    });
+    // Destroy previous chart if exists
+    if (window.metricChart) {
+        window.metricChart.destroy();
+    }
 
-    // Mock GPU utilization data (percentages)
-    const gpuData = [65, 72, 68, 55, 60, 75]; // Last 6 hours data
-
-    return {
+    // Chart configuration (minimal, with C# providing most data)
+    window.metricChart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: labels,
             datasets: [{
-                label: 'GPU Utilization %',
-                data: gpuData,
-                backgroundColor: 'rgba(75, 192, 192, 0.2)',
-                borderColor: 'rgba(75, 192, 192, 1)',
+                label: `Usage (${unit})`,
+                data: data,
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                borderColor: 'rgba(54, 162, 235, 1)',
                 borderWidth: 2,
                 tension: 0.1,
-                fill: true,
-                pointBackgroundColor: 'rgba(75, 192, 192, 1)',
-                pointRadius: 5,
-                pointHoverRadius: 7,
-                pointBorderColor: '#fff'
+                fill: true
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: {
-                    position: 'top',
-                },
+                legend: { position: 'top' },
                 tooltip: {
                     callbacks: {
-                        label: function (context) {
-                            return `${context.dataset.label}: ${context.raw}%`;
-                        }
+                        label: (ctx) => `${ctx.raw}${unit}`
                     }
                 },
                 annotation: {
                     annotations: {
                         avgLine: {
                             type: 'line',
-                            yMin: average(gpuData),
-                            yMax: average(gpuData),
+                            yMin: average,
+                            yMax: average,
                             borderColor: 'rgb(255, 99, 132)',
                             borderWidth: 2,
                             borderDash: [6, 6],
                             label: {
-                                content: `Average: ${average(gpuData).toFixed(1)}%`,
-                                enabled: true,
-                                position: 'right'
+                                content: `Avg: ${average.toFixed(1)}${unit}`,
+                                enabled: true
                             }
                         }
                     }
                 }
             },
             scales: {
-                y: {
-                    min: 0,
-                    max: 100,
-                    ticks: {
-                        callback: function (value) {
-                            return value + '%';
-                        }
-                    },
-                    grid: {
-                        drawOnChartArea: true,
-                        color: 'rgba(0, 0, 0, 0.05)'
-                    }
-                },
-                x: {
-                    grid: {
-                        drawOnChartArea: false
-                    }
-                }
+                y: { beginAtZero: true }
             }
         }
-    };
-}
-
-// Helper function to calculate average
-function average(arr) {
-    return arr.reduce((a, b) => a + b, 0) / arr.length;
+    });
 }

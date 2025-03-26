@@ -5,39 +5,76 @@ namespace SIMACPROJECT.Pages
 {
     public class AnalyticsModel : PageModel
     {
+        private readonly Random _random = new Random();
+
         public void OnGet()
         {
         }
-
-        public JsonResult OnGetGpuData()
+        public JsonResult OnGetMetricData(string metricType)
         {
-            // Get current hour (24h format)
-            var now = DateTime.Now;
-            var currentHour = now.Hour;
+            // Generate time labels (reusable for all metrics)
+            var labels = GenerateTimeLabels();
 
-            // Generate labels for last 6 hours
-            var labels = new string[6];
-            for (int i = 0; i < 6; i++)
+            // Get data based on requested metric type
+            var (data, unit) = metricType.ToLower() switch
             {
-                var hour = currentHour - 5 + i;
-                labels[i] = $"{(hour < 0 ? 24 + hour : hour):00}:00";
-            }
-
-            // Mock GPU utilization data (percentages)
-            var random = new Random();
-            var gpuData = new int[6];
-            for (int i = 0; i < 6; i++)
-            {
-                // Base value between 50-80% with some randomness
-                gpuData[i] = random.Next(50, 81);
-            }
+                "temperature" => (GenerateTemperatureData(), "°C"),
+                "disk" => (GenerateDiskData(), "MB/s"),
+                _ => (GenerateGpuData(), "%") // Default to GPU
+            };
 
             return new JsonResult(new
             {
                 labels,
-                gpuData,
-                average = CalculateAverage(gpuData)
+                data,
+                unit,
+                average = CalculateAverage(data)
             });
+
+        }
+        private string[] GenerateTimeLabels()
+        {
+            var now = DateTime.Now;
+            var currentHour = now.Hour;
+            var labels = new string[10];
+
+            for (int i = 0; i < 10; i++)
+            {
+                var hour = currentHour - 9 + i;
+                labels[i] = $"{(hour < 0 ? 24 + hour : hour):00}:00";
+            }
+
+            return labels;
+        }
+
+        private int[] GenerateGpuData()
+        {
+            var data = new int[10];
+            for (int i = 0; i < 10; i++)
+            {
+                data[i] = _random.Next(1, 101); // 1-100%
+            }
+            return data;
+        }
+
+        private int[] GenerateTemperatureData()
+        {
+            var data = new int[10];
+            for (int i = 0; i < 10; i++)
+            {
+                data[i] = _random.Next(0, 101); // 0-100°C
+            }
+            return data;
+        }
+
+        private int[] GenerateDiskData()
+        {
+            var data = new int[10];
+            for (int i = 0; i < 10; i++)
+            {
+                data[i] = _random.Next(50, 201); // 50-200 MB/s
+            }
+            return data;
         }
 
         private double CalculateAverage(int[] values)
