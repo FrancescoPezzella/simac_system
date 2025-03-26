@@ -4,8 +4,6 @@ using SIMACPROJECT.Data;
 using SIMACPROJECT.ModelsHere.Domain;
 using SIMACPROJECT.ModelsHere.ViewModels;
 
-namespace SIMACPROJECT.Pages.AccountCreation;
-
 public class SignUpModel : PageModel
 {
     //With Entity Framework
