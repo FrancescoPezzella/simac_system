@@ -1,0 +1,45 @@
+﻿@page
+@model LogInModel
+@{
+    ViewData["Title"] = "Log In";
+    // UGLY
+    //Layout = "Shared/_LayoutLogIn";
+}
+@{
+    var message = ViewData["Message"]?.ToString();
+}
+
+<form method="post">
+    <div class="login-container">
+        <h2>Enter your details</h2>
+
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+                <div class="alert alert-success" role="alert">
+                @message
+                </div>
+        }
+        else if (!ViewData.ModelState.IsValid)
+        {
+                <div class="alert alert-danger">
+                @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
+                </div>
+        }
+
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" asp-for="AddNewLogInRequest.Username" />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" asp-for="AddNewLogInRequest.Password" />
+        </div>
+
+        <button type="submit" class="btn-login">Log In</button>
+
+        <div>
+            <a asp-page="/AccountCreation/SignUp">No account? Make one here.</a>
+        </div>
+    </div>
+</form>

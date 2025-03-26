@@ -1,4 +1,4 @@
-﻿namespace SIMACPROJECT
+﻿namespace SIMACPROJECT.ModelsHere.WrongStuff
 {
     // This is not used for anything, yet
 

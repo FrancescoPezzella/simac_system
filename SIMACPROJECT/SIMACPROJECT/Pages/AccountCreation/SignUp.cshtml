@@ -1,0 +1,57 @@
+@page
+@model SignUpModel
+
+@{
+    // I hate your ugly ass Layout, we ain't using this
+    //Layout = "Shared/_LayoutSignUp";
+    ViewData["Title"] = "Create Account";
+}
+@{
+    var message = ViewData["Message"]?.ToString();
+}
+
+
+<form method="post">
+    <div class="login-container">
+        <h2>Enter your details</h2>
+
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+                <div class="alert alert-success" role="alert">
+                @message
+                </div>
+        }
+        else if (!ViewData.ModelState.IsValid)
+        {
+                <div class="alert alert-danger">
+                @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
+                </div>
+        }
+
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control" asp-for="AddNewUserRequest.Username"/>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="text" class="form-control" asp-for="AddNewUserRequest.Email"/>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" asp-for="AddNewUserRequest.Password"/>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" asp-for="AddNewUserRequest.ConfirmPassword"/>
+        </div>
+
+        <button type="submit" class="btn-login">Sign Up</button>
+
+        <div>
+            <a asp-page="/AccountCreation/LogIn">Already have an account?</a>
+        </div>
+    </div>
+</form>
