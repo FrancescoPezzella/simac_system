@@ -1,4 +1,4 @@
-﻿namespace SIMACPROJECT
+﻿namespace SIMACPROJECT.Enums
 {
     // This is not used for anything, yet
 
