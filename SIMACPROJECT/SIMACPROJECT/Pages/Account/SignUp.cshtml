@@ -2,8 +2,7 @@
 @model SignUpModel
 
 @{
-    // I hate your ugly ass Layout, we ain't using this
-    //Layout = "Shared/_LayoutSignUp";
+    Layout = "Shared/_LayoutSimple";
     ViewData["Title"] = "Create Account";
 }
 @{
@@ -51,7 +50,7 @@
         <button type="submit" class="btn-login">Sign Up</button>
 
         <div>
-            <a asp-page="/AccountCreation/LogIn">Already have an account?</a>
+            <a asp-page="/Account/LogIn">Already have an account?</a>
         </div>
     </div>
 </form>

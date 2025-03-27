@@ -2,8 +2,7 @@
 @model LogInModel
 @{
     ViewData["Title"] = "Log In";
-    // UGLY
-    //Layout = "Shared/_LayoutLogIn";
+    Layout = "Shared/_LayoutSimple";
 }
 @{
     var message = ViewData["Message"]?.ToString();
@@ -39,7 +38,7 @@
         <button type="submit" class="btn-login">Log In</button>
 
         <div>
-            <a asp-page="/AccountCreation/SignUp">No account? Make one here.</a>
+            <a asp-page="/Account/SignUp">No account? Make one here.</a>
         </div>
     </div>
 </form>
