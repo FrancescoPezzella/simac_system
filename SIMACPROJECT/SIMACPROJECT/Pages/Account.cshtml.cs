@@ -5,23 +5,28 @@ namespace SIMACPROJECT.Pages
 {
     public class AccountModel : PageModel
     {
-        [BindProperty]
-        public string Username { get; set; }
-
-        [BindProperty]
-        public string Email { get; set; }
-
-        [BindProperty]
-        public string NewPassword { get; set; }
-
-        [BindProperty]
-        public string PhoneNumber { get; set; }
+        public string Username { get; set; } = "john_doe";
+        public string Email { get; set; } = "john@example.com";
+        public string PhoneNumber { get; set; } = "+1 555 123 4567";
 
         [BindProperty]
         public NotificationPreferences Notifications { get; set; } = new NotificationPreferences();
 
+        public class NotificationPreferences
+        {
+            public bool Push { get; set; }
+            public bool Email { get; set; }
+            public bool SMS { get; set; }
+        }
+
         public void OnGet()
         {
+            Notifications = new NotificationPreferences
+            {
+                Push = true,
+                Email = false,
+                SMS = true
+            };
         }
 
         public IActionResult OnPost()
@@ -31,15 +36,8 @@ namespace SIMACPROJECT.Pages
                 return Page();
             }
 
-            ViewData["Message"] = "Settings updated successfully!";
+            ViewData["Message"] = "Preferences saved successfully!";
             return Page();
-        }
-
-        public class NotificationPreferences
-        {
-            public bool Email { get; set; }
-            public bool SMS { get; set; }
-            public bool Push { get; set; }
         }
     }
 }
