@@ -1,0 +1,35 @@
+﻿window.onload = function () {
+    let buttons = document.querySelectorAll('.nav-button');
+    let path = window.location.pathname; // Get current page URL
+
+    // Define URL patterns for each tab
+    if (path.includes("Status-System")) {
+        buttons[0].classList.add("active");
+    } else if (path.includes("Roles")) {
+        buttons[1].classList.add("active");
+    } else if (path.includes("History")) {
+        buttons[2].classList.add("active");
+    } else if (path.includes("Analytics")) {
+        buttons[3].classList.add("active");
+    }
+};
+
+// Function to store active tab when clicking a button
+function switchTab(index) {
+    localStorage.setItem("activeTab", index); 
+    switch (index) {
+        case 0:
+            window.location.href = "/Status-System"; 
+            break;
+        case 1:
+            window.location.href = "/Roles";
+            break;
+        case 2:
+            window.location.href = "/History";
+            break;
+        case 3:
+            window.location.href = "/Analytics";
+            break;
+    }
+}
+
