@@ -2,6 +2,7 @@
 @model SIMACPROJECT.Pages.ProfileModel
 @{
     ViewData["Title"] = "Account Settings";
+    Layout = "Shared/_LayoutContent";
     var message = ViewData["Message"]?.ToString();
     bool editing = Model.IsEditMode;
 }
@@ -65,7 +66,7 @@
             }
             else
             {
-                <a asp-page="/Account" asp-route-IsEditMode="true" class="btn btn-secondary mb-4">Edit</a>
+                <a asp-page="/Profile" asp-route-IsEditMode="true" class="btn btn-secondary mb-4">Edit</a>
             }
         </div>
 
