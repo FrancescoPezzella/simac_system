@@ -3,14 +3,25 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace SIMACPROJECT.Pages
 {
-    public class AccountModel : PageModel
+    public class ProfileModel : PageModel
     {
-        public string Username { get; set; } = "john_doe";
-        public string Email { get; set; } = "john@example.com";
-        public string PhoneNumber { get; set; } = "+1 555 123 4567";
+        [BindProperty]
+        public string Username { get; set; } = "francesco_pezzella";
+        
+        [BindProperty]
+        public string Email { get; set; } = "francesco.pezzella15@gmail.com";
+        
+        [BindProperty]
+        public string PhoneNumber { get; set; } = "+31 6 1234567";
+
+        [BindProperty]
+        public string Password { get; set; } = "";
 
         [BindProperty]
         public NotificationPreferences Notifications { get; set; } = new NotificationPreferences();
+
+        [BindProperty(SupportsGet = true)]
+        public bool IsEditMode { get; set; }
 
         public class NotificationPreferences
         {
@@ -23,9 +34,9 @@ namespace SIMACPROJECT.Pages
         {
             Notifications = new NotificationPreferences
             {
-                Push = true,
+                Push = false,
                 Email = false,
-                SMS = true
+                SMS = false
             };
         }
 
@@ -36,7 +47,10 @@ namespace SIMACPROJECT.Pages
                 return Page();
             }
 
-            ViewData["Message"] = "Preferences saved successfully!";
+            //halo halo, please save changes to database here 
+
+            ViewData["Message"] = "Changes saved successfully!";
+            IsEditMode = false;
             return Page();
         }
     }
