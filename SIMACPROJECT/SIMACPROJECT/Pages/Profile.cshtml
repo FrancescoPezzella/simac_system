@@ -1,0 +1,84 @@
+﻿@page
+@model SIMACPROJECT.Pages.ProfileModel
+@{
+    ViewData["Title"] = "Account Settings";
+    Layout = "Shared/_LayoutContent";
+    var message = ViewData["Message"]?.ToString();
+    bool editing = Model.IsEditMode;
+}
+
+<h1 class="text-black fw-bold p-2">Account Settings</h1>
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Edit your data here</h2>
+
+    <form method="post">
+        <div class="row mb-3">
+            <div class="col-md-3 fw-semibold">Username</div>
+            <div class="col-md-9">
+                <input class="form-control" asp-for="Username" readonly="@(!editing)" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-semibold">Email</div>
+            <div class="col-md-9">
+                <input class="form-control" asp-for="Email" readonly="@(!editing)" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-semibold">Password</div>
+            <div class="col-md-9">
+                <input type="password" class="form-control" asp-for="Password" readonly="@(!editing)" value="********" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-semibold">Phone Number</div>
+            <div class="col-md-9">
+                <input class="form-control" asp-for="PhoneNumber" readonly="@(!editing)" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-semibold">Notifications</div>
+            <div class="col-md-9">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" asp-for="Notifications.Push" disabled="@(!editing)" />
+                    <label class="form-check-label">Push</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" asp-for="Notifications.Email" disabled="@(!editing)" />
+                    <label class="form-check-label">Email</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" asp-for="Notifications.SMS" disabled="@(!editing)" />
+                    <label class="form-check-label">SMS</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 text-end">
+            @if (editing)
+            {
+                <button type="submit" class="btn text-white px-4" style="background-color: #D90429;">Save</button>
+            }
+            else
+            {
+                <a asp-page="/Profile" asp-route-IsEditMode="true" class="btn btn-secondary mb-4">Edit</a>
+            }
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(message))
+        {
+            <div class="alert alert-success mt-3">@message</div>
+        }
+        else if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger mt-3">
+                @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
+            </div>
+        }
+    </form>
+</div>

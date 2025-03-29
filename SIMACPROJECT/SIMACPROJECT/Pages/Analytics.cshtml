@@ -1,0 +1,46 @@
+﻿@page
+@model SIMACPROJECT.Pages.AnalyticsModel
+@{
+    ViewData["Title"] = "Analytics Dashboard";
+    Layout = "Shared/_LayoutContent";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Activity Trend</h5>
+            </div>
+            <div class="dropdown ms-2">
+                <button class="btn btn-sm btn-outline-light dropdown-toggle" 
+                        type="button" 
+                        data-bs-toggle="dropdown">
+                    <i class="fas fa-chart-bar me-1"></i> Metric
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#" data-metric="gpu">GPU Usage</a></li>
+                    <li><a class="dropdown-item" href="#" data-metric="temperature">Temperature</a></li>
+                    <li><a class="dropdown-item" href="#" data-metric="disk">Disk I/O</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="chart-container" style="position: relative; height:400px; width:100%">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+        <div class="card-footer text-muted">
+            <small>Last updated: @DateTime.Now.ToString("MMMM dd, yyyy")</small>
+        </div>
+    </div>
+</div>
+
+@section AnalyticsStyles {
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+}
+
+@section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@2.1.1/dist/chartjs-plugin-annotation.min.js"></script>
+        <script src="~/js/analytics.js" asp-append-version="true"></script>
+}
