@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace SIMACPROJECT.Pages
+namespace SIMACPROJECT.Pages.System
 {
     public class AnalyticsModel : PageModel
     {
