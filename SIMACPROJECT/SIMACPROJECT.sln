@@ -5,6 +5,10 @@ VisualStudioVersion = 17.12.35506.116
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SIMACPROJECT", "SIMACPROJECT\SIMACPROJECT.csproj", "{C6EC94D6-AFDF-412E-9097-F91C15F39D30}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogicLayer", "BusinessLogicLayer\BusinessLogicLayer.csproj", "{7C27C149-1D47-464A-8ED3-D68890ABA02B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataLogicLayer", "DataLogicLayer\DataLogicLayer.csproj", "{3358F15E-62DB-4BFB-BB45-846B408B29FE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +19,14 @@ Global
 		{C6EC94D6-AFDF-412E-9097-F91C15F39D30}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C6EC94D6-AFDF-412E-9097-F91C15F39D30}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C6EC94D6-AFDF-412E-9097-F91C15F39D30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C27C149-1D47-464A-8ED3-D68890ABA02B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C27C149-1D47-464A-8ED3-D68890ABA02B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C27C149-1D47-464A-8ED3-D68890ABA02B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C27C149-1D47-464A-8ED3-D68890ABA02B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3358F15E-62DB-4BFB-BB45-846B408B29FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3358F15E-62DB-4BFB-BB45-846B408B29FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3358F15E-62DB-4BFB-BB45-846B408B29FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3358F15E-62DB-4BFB-BB45-846B408B29FE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
