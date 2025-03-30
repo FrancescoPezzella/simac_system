@@ -1,15 +1,12 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using SIMACPROJECT.Data;
-using SIMACPROJECT.ModelsHere.WrongStuff;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<MyDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("MyDbContext")));
-//builder.Services.AddSingleton<UserManager>();
-builder.Services.AddSingleton<RoleManager>();
 
 // These are cookies
 // Add authentication services

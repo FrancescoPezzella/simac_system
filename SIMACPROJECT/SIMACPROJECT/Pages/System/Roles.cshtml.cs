@@ -1,42 +1,46 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using SIMACPROJECT.Data;
+using SIMACPROJECT.ModelsHere.ViewModels;
 
 namespace SIMACPROJECT.Pages.System
 {
     public class RolesModel : PageModel
     {
-        //private readonly UserManager userManager;
-        //private readonly RoleManager roleManager; // This is not used for anything, yet
-        //public List<UserModel> Users { get; set; } = new List<UserModel>();
-        ////public List<string> ManagedUsers { get; set; } = new List<string>();
-        //public string NewUserRole { get; set; }
+        private readonly MyDbContext _dbContext;
 
-        //public RolesModel(UserManager _userManager, RoleManager _roleManager)
-        //{
-        //    this.userManager = _userManager;
-        //    this.roleManager = _roleManager;
-        //}
+        public List<AddUserToRoleList> UsersInList { get; set; } = new List<AddUserToRoleList>();
 
-        //public void OnGet()
-        //{
-        //    Users = userManager.GetAllUsers().ToList();
-        //    //ManagedUsers = 
-        //}
 
-        //public IActionResult OnPost(string Username, string UserRole)
-        //{
-        //    // Check if the user exists using UserManager
-        //    var existingUser = userManager.GetUserByUsername(Username);
+        public RolesModel(MyDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
 
-        //    if (existingUser == null)
-        //    {
-        //        ModelState.AddModelError(string.Empty, "This user does not exist.");
-        //        return Page();
-        //    }
+        public void OnGet()
+        {
+            try
+            {
+                UsersInList = _dbContext.AppUser
+                    .Select(g => new AddUserToRoleList
+                    {
+                        Username = g.Username,
+                        UserRole = "Admin", // This is a placeholder
+                        LastLogin = g.LastLogin
+                    })
+                    .ToList();
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, "The data won't load if you're not connected to the database!");
+            }
+        }
 
-        //    Users.Add(existingUser);
+        public IActionResult OnPost()
+        {
+            // Add functionality later
 
-        //    return Page();
-
-        //}
+            return Page();
+        }
     }
 }
