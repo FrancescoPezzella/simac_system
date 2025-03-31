@@ -1,4 +1,4 @@
-USE [dbi563434] /* REPLACE THIS WITH UR INUMBER!!!*/
+USE [dbi556150] /* REPLACE THIS WITH UR INUMBER!!!*/
 GO
 /****** Object:  Table [dbo].[AppUser]    Script Date: 29.03.2025 14:26:05 ******/
 SET ANSI_NULLS ON
