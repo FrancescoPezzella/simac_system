@@ -41,6 +41,8 @@ public class SignUpModel : PageModel
             return Page();
         }
 
+        var hashedPassword = BCrypt.Net.BCrypt.HashPassword(AddNewUserRequest.Password);
+
         // Check if the username
         var existingUser = myDbContext.AppUser
             .FirstOrDefault(u => u.Username == AddNewUserRequest.Username);
@@ -66,7 +68,7 @@ public class SignUpModel : PageModel
         {
             Username = AddNewUserRequest.Username,
             Email = AddNewUserRequest.Email,
-            Password = AddNewUserRequest.Password
+            Password = hashedPassword
         };
 
         myDbContext.AppUser.Add(usersDomainModel);

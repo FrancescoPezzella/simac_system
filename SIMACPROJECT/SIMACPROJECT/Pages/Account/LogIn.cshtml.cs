@@ -35,7 +35,7 @@ public class LogInModel : PageModel
         var user = await _dbContext.AppUser
             .FirstOrDefaultAsync(u => u.Username == AddNewLogInRequest.Username);
 
-        if (user == null || user.Password != AddNewLogInRequest.Password) // Replace with hashed password check in production
+        if (user == null || !BCrypt.Net.BCrypt.Verify(AddNewLogInRequest.Password, user.Password))
         {
             ModelState.AddModelError(string.Empty, "Invalid username or password.");
             return Page();
