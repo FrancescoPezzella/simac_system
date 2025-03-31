@@ -21,7 +21,7 @@ public class SignUpModel : PageModel
     {
 
     }
-    private bool PasswordsMatch()
+    public bool PasswordsMatch()
     {
         return AddNewUserRequest.Password == AddNewUserRequest.ConfirmPassword;
     }
