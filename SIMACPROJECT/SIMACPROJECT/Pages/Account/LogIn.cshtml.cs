@@ -50,7 +50,8 @@ public class LogInModel : PageModel
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var authProperties = new AuthenticationProperties
         {
-            // You can set properties like IsPersistent, ExpiresUtc, etc.
+            ExpiresUtc = DateTimeOffset.UtcNow.AddDays(1),
+            IsPersistent = true // Cookies remain after browser is closed
         };
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
