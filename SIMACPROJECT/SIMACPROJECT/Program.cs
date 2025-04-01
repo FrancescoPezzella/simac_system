@@ -34,7 +34,30 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication(); // was missing
 app.UseAuthorization();
+
+// If user has cookies, still updates Last Login time
+app.Use(async (context, next) =>
+{
+    await next();
+
+    // Only proceed if user is authenticated aka Cookies
+    if (context.User.Identity?.IsAuthenticated == true)
+    {
+        var db = context.RequestServices.GetRequiredService<MyDbContext>();
+        var username = context.User.Identity.Name;
+
+        if (!string.IsNullOrEmpty(username))
+        {
+            // Simple update without any time checks
+            await db.AppUser
+                .Where(u => u.Username == username)
+                .ExecuteUpdateAsync(u =>
+                    u.SetProperty(x => x.LastLogin, DateTime.UtcNow));
+        }
+    }
+});
 
 app.MapRazorPages();
 

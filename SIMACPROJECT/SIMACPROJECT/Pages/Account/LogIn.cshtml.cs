@@ -41,6 +41,11 @@ public class LogInModel : PageModel
             return Page();
         }
 
+        // Update last login timestamp
+        user.LastLogin = DateTime.Now;
+        _dbContext.AppUser.Update(user);
+        await _dbContext.SaveChangesAsync();
+
         // Create claims for the authenticated user
         var claims = new List<Claim>
         {
