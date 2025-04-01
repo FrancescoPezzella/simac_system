@@ -2,7 +2,7 @@
 @model ProfileModel
 @{
     ViewData["Title"] = "Account Settings";
-    Layout = "Shared/_LayoutContent";
+    Layout = "Shared/_LayoutSystem";
     var message = ViewData["Message"]?.ToString();
     bool editing = Model.IsEditMode;
 }
