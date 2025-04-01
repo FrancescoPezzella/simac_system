@@ -58,7 +58,7 @@ public class LogInModel : PageModel
 
         ViewData["Message"] = $"Successfully logged in as {user.Username}";
 
-        return RedirectToPage("/Index");
+        return RedirectToPage("/System/Status-System");
 
     }
 }
