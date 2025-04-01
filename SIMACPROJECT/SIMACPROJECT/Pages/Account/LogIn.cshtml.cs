@@ -35,7 +35,7 @@ public class LogInModel : PageModel
         var user = await _dbContext.AppUser
             .FirstOrDefaultAsync(u => u.Username == AddNewLogInRequest.Username);
 
-        if (user == null || user.Password != AddNewLogInRequest.Password) // Replace with hashed password check in production
+        if (user == null || !BCrypt.Net.BCrypt.Verify(AddNewLogInRequest.Password, user.Password))
         {
             ModelState.AddModelError(string.Empty, "Invalid username or password.");
             return Page();
@@ -50,7 +50,8 @@ public class LogInModel : PageModel
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var authProperties = new AuthenticationProperties
         {
-            // You can set properties like IsPersistent, ExpiresUtc, etc.
+            ExpiresUtc = DateTimeOffset.UtcNow.AddDays(1),
+            IsPersistent = true // Cookies remain after browser is closed
         };
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);

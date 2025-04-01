@@ -1,16 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace SIMACPROJECT.Pages
+namespace SIMACPROJECT.Pages.Account
 {
     public class ProfileModel : PageModel
     {
         [BindProperty]
         public string Username { get; set; } = "francesco_pezzella";
-        
+
         [BindProperty]
         public string Email { get; set; } = "francesco.pezzella15@gmail.com";
-        
+
         [BindProperty]
         public string PhoneNumber { get; set; } = "+31 6 1234567";
 

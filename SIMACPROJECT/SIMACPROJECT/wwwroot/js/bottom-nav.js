@@ -19,16 +19,16 @@ function switchTab(index) {
     localStorage.setItem("activeTab", index); 
     switch (index) {
         case 0:
-            window.location.href = "/Status-System"; 
+            window.location.href = "/System/Status-System"; 
             break;
         case 1:
-            window.location.href = "/Roles";
+            window.location.href = "/System/Roles";
             break;
         case 2:
-            window.location.href = "/History";
+            window.location.href = "/System/History";
             break;
         case 3:
-            window.location.href = "/Analytics";
+            window.location.href = "/System/Analytics";
             break;
     }
 }
