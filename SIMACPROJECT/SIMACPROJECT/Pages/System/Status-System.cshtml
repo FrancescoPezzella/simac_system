@@ -2,7 +2,7 @@
 @model SIMACPROJECT.Pages.System.Status_System
 
 @{
-    Layout = "Shared/_LayoutStatus-System";
+    Layout = "Shared/_LayoutSystem";
 }
 
 <h1 class="header">Current status of the system</h1>
@@ -56,3 +56,7 @@
         </div>
     </div>
 </div>
+
+@section StatusStyles {
+        <link rel="stylesheet" href="~/css/status-system.css" />
+}
