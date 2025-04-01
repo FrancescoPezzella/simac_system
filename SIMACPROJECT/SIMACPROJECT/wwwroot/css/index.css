@@ -1,18 +1,13 @@
 ﻿/* index.css */
 
-body {
-    background-color: #EDF2F4; /* Light Blue */
-    color: white;
-    text-align: center;
-    font-size: 24px;
-}
-
-
-.container-index {
+.box-index {
     background: linear-gradient(to bottom, red, blue);
     padding: 20px;
     border-radius: 10px;
     width: 50%;
     max-width: 900px;
     margin: 150px auto 0;
+    color: white;
+    text-align: center;
+    font-size: 24px;
 }
