@@ -21,7 +21,7 @@ public class SignUpModel : PageModel
     {
 
     }
-    private bool PasswordsMatch()
+    public bool PasswordsMatch()
     {
         return AddNewUserRequest.Password == AddNewUserRequest.ConfirmPassword;
     }
@@ -40,6 +40,8 @@ public class SignUpModel : PageModel
             ModelState.AddModelError(string.Empty, "Passwords do not match.");
             return Page();
         }
+
+        var hashedPassword = BCrypt.Net.BCrypt.HashPassword(AddNewUserRequest.Password);
 
         // Check if the username
         var existingUser = myDbContext.AppUser
@@ -66,7 +68,7 @@ public class SignUpModel : PageModel
         {
             Username = AddNewUserRequest.Username,
             Email = AddNewUserRequest.Email,
-            Password = AddNewUserRequest.Password
+            Password = hashedPassword
         };
 
         myDbContext.AppUser.Add(usersDomainModel);
