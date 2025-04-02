@@ -4,9 +4,20 @@
     ViewData["Title"] = "Index Page";
 }
 
-<div class="container-index">
-    <p class="text-white">Welcome to our Security/Notification/Role management system</p>
+<div class="box-index">
+    <p class="text-white">Welcome to Camis - Security & Awareness</p>
 </div>
+
+<form method="post" asp-page-handler="IndexPage">
+    <div class="text-center my-4">
+        <button type="submit" class="btn btn-primary px-4 py-2 rounded-pill fw-bold">
+            Check the system
+        </button>
+    </div>
+</form>
+@*<div>
+    <h2><a asp-page="/System/Status-System">Already logged in? Check the system</a></h2>
+</div>*@
 
 @section IndexStyles {
         <link rel="stylesheet" href="~/css/index.css" />

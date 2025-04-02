@@ -5,7 +5,6 @@ body {
     color: white;
     text-align: center;
     font-size: 24px;
-    
 }
 
 
@@ -16,4 +15,7 @@ body {
     width: 50%;
     max-width: 900px;
     margin: 150px auto 0;
+    color: white;
+    text-align: center;
+    font-size: 24px;
 }
