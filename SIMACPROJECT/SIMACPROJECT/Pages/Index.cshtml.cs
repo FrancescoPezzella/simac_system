@@ -1,6 +1,6 @@
+using DataLogicLayer.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using SIMACPROJECT.Data;
 
 namespace SIMACPROJECT.Pages
 {

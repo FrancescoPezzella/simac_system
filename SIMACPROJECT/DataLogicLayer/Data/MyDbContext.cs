@@ -1,9 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Core.Enums;
+using DataLogicLayer.Domain;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using SIMACPROJECT.Enums;
-using SIMACPROJECT.ModelsHere.Domain;
 
-namespace SIMACPROJECT.Data
+
+namespace DataLogicLayer.Data
 {
     public class MyDbContext : DbContext
     {
@@ -39,10 +40,10 @@ namespace SIMACPROJECT.Data
                     .OnDelete(DeleteBehavior.Cascade);
 
                 // AppProjectModel (not implemented) to AppRoleManager relationship
-                entity.HasOne(a => a.Project_Id)
+                /*entity.HasOne(a => a.Project_Id)
                     .WithMany()
                     .HasForeignKey(a => a.Project_Id)
-                    .OnDelete(DeleteBehavior.Cascade);
+                    .OnDelete(DeleteBehavior.Cascade);*/
             });
 
             modelBuilder.Entity<AppRoleModel>()

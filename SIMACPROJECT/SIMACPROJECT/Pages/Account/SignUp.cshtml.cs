@@ -1,7 +1,7 @@
+using DataLogicLayer.Data;
+using DataLogicLayer.Domain;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using SIMACPROJECT.Data;
-using SIMACPROJECT.ModelsHere.Domain;
 using SIMACPROJECT.ModelsHere.ViewModels;
 
 public class SignUpModel : PageModel

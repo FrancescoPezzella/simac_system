@@ -1,10 +1,10 @@
 using System.Security.Claims;
+using DataLogicLayer.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using SIMACPROJECT.Data;
 using SIMACPROJECT.ModelsHere.ViewModels;
 
 public class LogInModel : PageModel

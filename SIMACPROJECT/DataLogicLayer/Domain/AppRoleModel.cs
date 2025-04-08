@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using SIMACPROJECT.Enums;
+using Core.Enums;
 
-namespace SIMACPROJECT.ModelsHere.Domain
+namespace DataLogicLayer.Domain
 {
     public class AppRoleModel
     {

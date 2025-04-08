@@ -1,4 +1,4 @@
-﻿namespace SIMACPROJECT.Enums
+﻿namespace Core.Enums
 {
     public enum AppUserRole
     {

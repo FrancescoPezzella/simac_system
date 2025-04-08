@@ -1,6 +1,6 @@
+using DataLogicLayer.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
-using SIMACPROJECT.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

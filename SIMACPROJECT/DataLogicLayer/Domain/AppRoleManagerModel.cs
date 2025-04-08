@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace SIMACPROJECT.ModelsHere.Domain
+namespace DataLogicLayer.Domain
 {
     public class AppRoleManagerModel
     {

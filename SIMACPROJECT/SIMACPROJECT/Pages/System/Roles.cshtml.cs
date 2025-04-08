@@ -1,6 +1,6 @@
+using DataLogicLayer.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using SIMACPROJECT.Data;
 using SIMACPROJECT.ModelsHere.ViewModels;
 
 namespace SIMACPROJECT.Pages.System
@@ -34,21 +34,21 @@ namespace SIMACPROJECT.Pages.System
                 ModelState.AddModelError(string.Empty, $"Error: {ex}");
             }
 
-            using (var transaction = _dbContext.Database.BeginTransaction())
-            {
-                try
-                {
-                    var
+            //using (var transaction = _dbContext.Database.BeginTransaction())
+            //{
+            //    try
+            //    {
+            //        var
 
 
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    ModelState.AddModelError(string.Empty, $"Transaction error: {ex}");
-                }
-            }
+            //        transaction.Commit();
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        transaction.Rollback();
+            //        ModelState.AddModelError(string.Empty, $"Transaction error: {ex}");
+            //    }
+            //}
         }
 
         public IActionResult OnPost()
