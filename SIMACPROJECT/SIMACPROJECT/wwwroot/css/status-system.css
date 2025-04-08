@@ -1,14 +1,19 @@
-/*ADD NAVBAR CSS*/
 
-/*END OF NAVBAR*/
-
-.header{
-    text-align: center;
-    font-size: 3rem;
+body {
+    background-color: #F2F1F1;
+    font-family: Arial, sans-serif;
 }
 
-.cards-container{
-    /*border: 1px solid black;*/
+/* Header styling */
+.header {
+    text-align: center;
+    font-size: 3rem;
+    color: #2B4A73;
+    margin-bottom: 2rem;
+}
+
+/* Cards container styling (grid layout) */
+.cards-container {
     margin-top: 2rem;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -17,36 +22,70 @@
     grid-gap: 2rem;
 }
 
-.card{
-    width: 75%;
+/* Individual card styling */
+.card {
+    width: 90%; 
+    max-width: 400px;
     display: flex;
-    border-radius: 0.8rem;
+    flex-direction: column;
+    border-radius: 1rem;
+    background-color: #FFFFFF;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.card-title{
+/* Title of each card */
+.card-title {
     text-align: center;
-    background: lightgray;
+    background: #6F4F96; 
+    color: white;
     font-size: 1.7rem;
-    border-top-left-radius: 0.7rem;
-    border-top-right-radius: 0.7rem;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    padding: 1rem;
 }
 
-.stats-info{
-    width: 80%;
+
+.stats-info {
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
+    padding: 1.5rem 2rem;
     align-items: center;
-    padding: 1rem 2rem 1rem 2rem;
 }
 
-.round-stat-bar{
-    height: 10rem;   
+
+.round-stat-bar {
+    height: 10rem;
     width: 10rem;
     border-radius: 50%;
-    border: 20px solid lightgray;
+    border: 20px solid #F5C6B0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.info-list{
+    .round-stat-bar .percentage {
+        font-size: 2rem;
+        color: #2B4A73; 
+    }
+
+/* Info list below each round stat bar */
+.info-list {
     font-size: 1.4rem;
+    margin-top: 1.5rem;
+    color: #2B4A73; 
+}
+
+    .info-list li {
+        margin-bottom: 0.5rem;
+    }
+
+/* Add responsiveness */
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        width: 95%;
+    }
 }

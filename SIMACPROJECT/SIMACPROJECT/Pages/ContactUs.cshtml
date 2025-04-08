@@ -4,15 +4,41 @@
     ViewData["Title"] = "Contact Us";
 }
 
-<h1 class="text-black fw-bold p-2 text-center">@ViewData["Title"]</h1>
+<h1 class="text-black fw-bold p-2 text-center mb-4" style="font-size: 2.5rem;">@ViewData["Title"]</h1>
 
-<div class="d-flex justify-content-center align-items-center text-center">
-    <div>
-        <p class="fw-semibold">
-            Our work email: <a href="mailto:francesco.pezzella15@gmail.com">francesco.pezzella15@gmail.com</a>
-        </p>
-        <p class="text-muted">
-            Available from February 30 - February 30 every year.
-        </p>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-body text-center">
+                    <p class="fw-semibold fs-4 mb-3">
+                        Our work email: <a href="mailto:francesco.pezzella15" class="text-decoration-none text-primary">camiss@gmail.com</a>
+                    </p>
+                    <p class="text-muted fs-6 mb-4">
+                        Available every day from 9:00-16:00.
+                    </p>
+                    <button class="btn btn-primary btn-lg mb-4" data-bs-toggle="modal" data-bs-target="#locationModal">View Location on Map</button>
+                </div>
+            </div>
+        </div>
     </div>
+
+    @* Modal for Location *@
+    <div class="modal fade" id="locationModal" tabindex="-1" aria-labelledby="locationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="locationModalLabel">Our Location</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @* Embed Google Map using iframe *@
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2486.382152147943!2d5.479777200000001!3d51.4511397!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c6d9bbf31bd8fb%3A0xbb209e5872fefac8!2sFontys%20R10!5e0!3m2!1sen!2snl!4v1744057770880!5m2!1sen!2snl" 
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                           
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
