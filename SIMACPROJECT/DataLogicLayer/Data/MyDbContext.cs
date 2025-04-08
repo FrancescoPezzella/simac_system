@@ -1,8 +1,8 @@
-﻿using DataLogicLayer.Domain;
+﻿using DataAccessLayer.Domain;
 using Microsoft.EntityFrameworkCore;
 
 
-namespace DataLogicLayer.Data
+namespace DataAccessLayer.Data
 {
     public class MyDbContext : DbContext
     {

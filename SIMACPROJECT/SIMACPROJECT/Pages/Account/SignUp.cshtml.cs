@@ -1,6 +1,6 @@
 using BusinessLogicLayer.ViewModels;
-using DataLogicLayer.Data;
-using DataLogicLayer.Domain;
+using DataAccessLayer.Data;
+using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 

@@ -1,4 +1,4 @@
-using DataLogicLayer.Data;
+using DataAccessLayer.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 

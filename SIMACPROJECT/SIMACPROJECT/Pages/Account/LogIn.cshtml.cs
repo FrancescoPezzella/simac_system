@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using BusinessLogicLayer.ViewModels;
-using DataLogicLayer.Data;
+using DataAccessLayer.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
