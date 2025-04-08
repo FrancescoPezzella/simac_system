@@ -11,7 +11,6 @@ namespace SIMACPROJECT.Pages.System
 
         public List<AddUserToRoleList> UsersInList { get; set; } = new List<AddUserToRoleList>();
 
-
         public RolesModel(MyDbContext dbContext)
         {
             _dbContext = dbContext;
@@ -32,7 +31,23 @@ namespace SIMACPROJECT.Pages.System
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError(string.Empty, "The data won't load if you're not connected to the database!");
+                ModelState.AddModelError(string.Empty, $"Error: {ex}");
+            }
+
+            using (var transaction = _dbContext.Database.BeginTransaction())
+            {
+                try
+                {
+                    var
+
+
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    ModelState.AddModelError(string.Empty, $"Transaction error: {ex}");
+                }
             }
         }
 

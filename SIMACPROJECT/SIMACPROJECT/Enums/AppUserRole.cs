@@ -1,11 +1,10 @@
 ﻿namespace SIMACPROJECT.Enums
 {
-    // This is not used for anything, yet
-
-    public enum UserRole
+    public enum AppUserRole
     {
         Administrator,
+        SimacAdministrator,
         Developer,
-        User
+        Reporter
     }
 }
