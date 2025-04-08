@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace SIMACPROJECT.ModelsHere.Domain
+namespace DataAccessLayer.Domain
 {
     public class AppUserModel
     {
