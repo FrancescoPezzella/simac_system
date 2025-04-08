@@ -51,7 +51,7 @@ public class LogInModel : PageModel
         {
             new Claim(ClaimTypes.Name, user.Username)
         };
-
+        
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var authProperties = new AuthenticationProperties
         {

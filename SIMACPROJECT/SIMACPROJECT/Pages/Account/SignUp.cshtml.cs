@@ -76,7 +76,7 @@ public class SignUpModel : PageModel
 
         ViewData["Message"] = $"Successfully created account {AddNewUserRequest.Username}";
 
-        return Page();
+        return RedirectToPage("/Account/LogIn");
     }
 }
 
