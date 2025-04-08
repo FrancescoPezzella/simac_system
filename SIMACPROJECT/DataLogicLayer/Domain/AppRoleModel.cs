@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Core.Enums;
 
 namespace DataLogicLayer.Domain
 {
@@ -9,7 +8,7 @@ namespace DataLogicLayer.Domain
         [Key] // Primary key
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)] // Auto-increment
         public int Id { get; set; }
-        public AppUserRole Name { get; set; } // I made this an ENUM! [F]
+        public string Name { get; set; }
         public string Description { get; set; }
 
     }

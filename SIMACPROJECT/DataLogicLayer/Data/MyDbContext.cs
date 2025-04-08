@@ -1,7 +1,5 @@
-﻿using Core.Enums;
-using DataLogicLayer.Domain;
+﻿using DataLogicLayer.Domain;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 
 namespace DataLogicLayer.Data
@@ -25,7 +23,7 @@ namespace DataLogicLayer.Data
             modelBuilder.Entity<AppRoleManagerModel>(entity =>
             {
                 // Composite primary key
-                entity.HasKey(a => new { a.User_Id, a.Role_Id });
+                entity.HasKey(a => new { a.User_Id, a.Project_Id });
 
                 // AppUserModel to AppRoleManagerModel relationship
                 entity.HasOne(a => a.AppUser)
@@ -46,9 +44,10 @@ namespace DataLogicLayer.Data
                     .OnDelete(DeleteBehavior.Cascade);*/
             });
 
-            modelBuilder.Entity<AppRoleModel>()
-                .Property(r => r.Name)
-                .HasConversion(new EnumToStringConverter<AppUserRole>());
+            // Maybe needed - depends on our setup
+            //modelBuilder.Entity<AppRoleModel>()
+            //    .Property(r => r.Name)
+            //    .HasConversion(new EnumToStringConverter<AppUserRole>());
         }
     }
 }

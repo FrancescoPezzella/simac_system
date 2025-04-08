@@ -1,25 +1,25 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DataLogicLayer.Domain
 {
     public class AppRoleManagerModel
     {
-        [ForeignKey("AppUser")]
+        // Composite PK
+        [Key, Column(Order = 0)]
         public int User_Id { get; set; }
+
+        [Key, Column(Order = 1)]
+        public int Project_Id { get; set; }
+
+        public int Role_Id { get; set; }
+
+
         [ForeignKey("User_Id")]
         public AppUserModel AppUser { get; set; }
-
-        [ForeignKey("AppRole")]
-        public int Role_Id { get; set; }
         [ForeignKey("Role_Id")]
         public AppRoleModel AppRole { get; set; }
-
-        // Not implemented, keep it for scalability
-        [ForeignKey("AppProject")]
-        public int Project_Id { get; set; }
-        [ForeignKey("Project_Id")]
-        public int AppProject { get; set; } = 1; // Default project ID
-
-
+        //[ForeignKey("Project_Id")]
+        //public int AppProject { get; set; } = 1; // Hasn't been implemented
     }
 }
