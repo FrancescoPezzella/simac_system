@@ -1,11 +1,11 @@
 using System.Security.Claims;
+using BusinessLogicLayer.ViewModels;
 using DataLogicLayer.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using SIMACPROJECT.ModelsHere.ViewModels;
 
 public class LogInModel : PageModel
 {
@@ -51,7 +51,7 @@ public class LogInModel : PageModel
         {
             new Claim(ClaimTypes.Name, user.Username)
         };
-        
+
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var authProperties = new AuthenticationProperties
         {

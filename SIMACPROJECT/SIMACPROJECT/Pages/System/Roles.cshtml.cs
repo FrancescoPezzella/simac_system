@@ -1,7 +1,7 @@
+using BusinessLogicLayer.ViewModels;
 using DataLogicLayer.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using SIMACPROJECT.ModelsHere.ViewModels;
 
 namespace SIMACPROJECT.Pages.System
 {

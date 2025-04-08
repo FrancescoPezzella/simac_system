@@ -1,4 +1,4 @@
-﻿using SIMACPROJECT.ModelsHere.ViewModels;
+﻿using BusinessLogicLayer.ViewModels;
 
 namespace SimacProject.UnitTesting
 {

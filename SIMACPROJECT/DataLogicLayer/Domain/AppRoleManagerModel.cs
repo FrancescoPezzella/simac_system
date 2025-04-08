@@ -11,7 +11,7 @@ namespace DataLogicLayer.Domain
 
         [ForeignKey("AppRole")]
         public int Role_Id { get; set; }
-        [ForeignKey("User_Id")]
+        [ForeignKey("Role_Id")]
         public AppRoleModel AppRole { get; set; }
 
         // Not implemented, keep it for scalability
