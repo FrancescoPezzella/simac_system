@@ -39,6 +39,10 @@ namespace SIMACPROJECT.Pages.Account
             public bool SMS { get; set; }
         }
 
+        public void OnGet()
+        {
+        }
+
         public async Task<IActionResult> OnGetAsync()
         {
             var userProfile = await _userService.GetUserProfileAsync("francesco_pezzella"); // Replace with actual user
