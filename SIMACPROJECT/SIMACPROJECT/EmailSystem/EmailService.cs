@@ -1,8 +1,8 @@
 ﻿using MailKit.Net.Smtp;
-using MailKit.Net.Imap;
+using MailKit.Security;
 using MimeKit;
-using MailKit.Search;
-using MailKit;
+using System;
+using System.Diagnostics;
 
 namespace SIMACPROJECT.EmailSystem
 {
@@ -15,51 +15,59 @@ namespace SIMACPROJECT.EmailSystem
             _configuration = configuration;
         }
 
-        public async Task SendEmailAsync(string toEmail, string subject, string body)
+        public async Task<bool> SendEmailAsync(string toEmail, string subject, string body)
         {
-            var message = new MimeMessage();
-            message.From.Add(new MailboxAddress("Your App", _configuration["SmtpSettings:FromEmail"]));
-            message.To.Add(new MailboxAddress("Recipient", toEmail));
-            message.Subject = subject;
-            message.Body = new TextPart("html") { Text = body };
+            try
+            {
+                var message = new MimeMessage();
 
-            using var client = new SmtpClient();
-            await client.ConnectAsync(
-                _configuration["SmtpSettings:Server"],
-                int.Parse(_configuration["SmtpSettings:Port"]),
-                bool.Parse(_configuration["SmtpSettings:EnableSsl"]));
+                message.From.Add(new MailboxAddress("Sender Name", _configuration["SmtpSettings:FromEmail"])); // your Gmail
+                message.To.Add(new MailboxAddress("Receiver Name", toEmail));  // test recipient
+                message.Subject = subject;
+                message.Body = new TextPart("html") { Text = body };
 
-            await client.AuthenticateAsync(
-                _configuration["SmtpSettings:Username"],
-                _configuration["SmtpSettings:Password"]);
+                using var client = new SmtpClient();
+                int port = Int32.Parse(_configuration["SmtpSettings:Port"]);
+                await client.ConnectAsync(_configuration["SmtpSettings:Server"], port, SecureSocketOptions.StartTls);
 
-            await client.SendAsync(message);
-            await client.DisconnectAsync(true);
+                await client.AuthenticateAsync(
+                    _configuration["SmtpSettings:Username"],
+                    _configuration["SmtpSettings:Password"]);
+
+                await client.SendAsync(message);
+                await client.DisconnectAsync(true);
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
         }
 
-        public List<MimeMessage> FetchInboxEmails(int maxCount = 10)
+
+        public async Task<(int successful, List<string> failed)> SendBulkEmailAsync(List<string> toEmails, string subject, string body)
         {
-            using var client = new ImapClient();
-            client.Connect(
-                _configuration["ImapSettings:Server"],
-                int.Parse(_configuration["ImapSettings:Port"]),
-                bool.Parse(_configuration["ImapSettings:UseSsl"]));
+            int successful = 0;
+            var failed = new List<string>();
 
-            client.Authenticate(
-                _configuration["ImapSettings:Username"],
-                _configuration["ImapSettings:Password"]);
-
-            client.Inbox.Open(FolderAccess.ReadOnly);
-            var messages = new List<MimeMessage>();
-
-            foreach (var uid in client.Inbox.Search(SearchQuery.All).Take(maxCount))
+            foreach (var email in toEmails)
             {
-                var message = client.Inbox.GetMessage(uid);
-                messages.Add(message);
+                bool result = await SendEmailAsync(email, subject, body);
+                if (result)
+                {
+                    successful++;
+                }
+                else
+                {
+                    failed.Add(email);
+                }
+
+                // Small delay to avoid overwhelming the server
+                await Task.Delay(100);
             }
 
-            client.Disconnect(true);
-            return messages;
+            return (successful, failed);
         }
     }
 }

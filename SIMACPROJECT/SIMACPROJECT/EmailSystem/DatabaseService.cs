@@ -1,7 +1,6 @@
-﻿using System.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 using Dapper;
-using Microsoft.Data.SqlClient;
-
+using System.Diagnostics;
 namespace SIMACPROJECT.EmailSystem
 {
     public class DatabaseService
@@ -10,14 +9,17 @@ namespace SIMACPROJECT.EmailSystem
 
         public DatabaseService(IConfiguration config)
         {
-            _connectionString = config.GetConnectionString("DefaultConnection");
+            _connectionString = config.GetConnectionString("MyDbContext");
         }
 
-        public async Task<List<string>> GetSubscribedUsersAsync()
+        public async Task<List<string>> GetAllUserEmailsAsync()
         {
             using var connection = new SqlConnection(_connectionString);
+            await connection.OpenAsync();
+
             var emails = await connection.QueryAsync<string>(
-                "SELECT Email FROM Users WHERE IsSubscribed = 1");
+                "SELECT Email FROM AppUser");
+            //Debug.WriteLine(emails.ToList()[0]);
             return emails.ToList();
         }
     }

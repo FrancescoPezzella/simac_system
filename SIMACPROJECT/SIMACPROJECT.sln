@@ -5,11 +5,11 @@ VisualStudioVersion = 17.12.35506.116
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SIMACPROJECT", "SIMACPROJECT\SIMACPROJECT.csproj", "{C6EC94D6-AFDF-412E-9097-F91C15F39D30}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogicLayer", "BusinessLogicLayer\BusinessLogicLayer.csproj", "{7C27C149-1D47-464A-8ED3-D68890ABA02B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BusinessLogicLayer", "BusinessLogicLayer\BusinessLogicLayer.csproj", "{7C27C149-1D47-464A-8ED3-D68890ABA02B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataLogicLayer", "DataLogicLayer\DataLogicLayer.csproj", "{3358F15E-62DB-4BFB-BB45-846B408B29FE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataLogicLayer", "DataLogicLayer\DataLogicLayer.csproj", "{3358F15E-62DB-4BFB-BB45-846B408B29FE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimacProject.UnitTesting", "SimacProject.UnitTesting\SimacProject.UnitTesting.csproj", "{26C9374D-AA9B-45F3-9588-17B7CEE0AA54}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SimacProject.UnitTesting", "SimacProject.UnitTesting\SimacProject.UnitTesting.csproj", "{26C9374D-AA9B-45F3-9588-17B7CEE0AA54}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
