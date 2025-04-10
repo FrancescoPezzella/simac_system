@@ -50,7 +50,8 @@ namespace SIMACPROJECT.Pages.Account
                 return NotFound();
             }
 
-            // Update only the notification fields from the bound model.
+            // Update the Phone Number field and notification settings from the bound model.
+            existingProfile.PhoneNumber = UserProfile.PhoneNumber;
             existingProfile.PushNotifications = UserProfile.PushNotifications;
             existingProfile.EmailNotifications = UserProfile.EmailNotifications;
             existingProfile.SMSNotifications = UserProfile.SMSNotifications;
@@ -58,16 +59,15 @@ namespace SIMACPROJECT.Pages.Account
             // Now update the database.
             await _userService.UpdateUserProfileAsync(existingProfile);
 
-            // Optionally refresh the profile to confirm changes.
+            // Refresh the profile to confirm changes.
             var profile = await _userService.GetUserProfileAsync(currentUser);
             if (profile == null)
             {
                 return NotFound();
             }
             UserProfile = profile;
-            ViewData["Message"] = "Notification settings updated successfully.";
+            ViewData["Message"] = "Settings updated successfully.";
             return Page();
         }
-
     }
 }
