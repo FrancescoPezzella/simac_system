@@ -31,6 +31,12 @@ namespace SIMACPROJECT.Pages.Account
                 return NotFound();
             }
             UserProfile = profile;
+
+            if (TempData["Message"] != null)
+            {
+                ViewData["Message"] = TempData["Message"];
+            }
+
             return Page();
         }
 
@@ -66,8 +72,8 @@ namespace SIMACPROJECT.Pages.Account
                 return NotFound();
             }
             UserProfile = profile;
-            ViewData["Message"] = "Settings updated successfully.";
-            return Page();
+            TempData["Message"] = "Settings updated successfully.";
+            return RedirectToPage("/Account/Profile");
         }
     }
 }
