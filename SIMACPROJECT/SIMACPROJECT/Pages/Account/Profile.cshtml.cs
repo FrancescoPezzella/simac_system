@@ -14,27 +14,60 @@ namespace SIMACPROJECT.Pages.Account
             _userService = userService;
         }
 
-        // Use a single property to hold all profile data.
+        [BindProperty]
         public UserProfileDTO UserProfile { get; set; } = new UserProfileDTO();
 
         public async Task<IActionResult> OnGetAsync()
         {
-            // Retrieve the current logged-in username.
             var currentUser = User.Identity?.Name;
             if (string.IsNullOrEmpty(currentUser))
             {
                 return NotFound();
             }
 
-            // Retrieve profile based on the current username.
             var profile = await _userService.GetUserProfileAsync(currentUser);
             if (profile == null)
             {
                 return NotFound();
             }
-
             UserProfile = profile;
             return Page();
         }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            // Get the current logged-in username.
+            var currentUser = User.Identity?.Name;
+            if (string.IsNullOrEmpty(currentUser))
+            {
+                return NotFound();
+            }
+
+            // Load the existing profile from the DB.
+            var existingProfile = await _userService.GetUserProfileAsync(currentUser);
+            if (existingProfile == null)
+            {
+                return NotFound();
+            }
+
+            // Update only the notification fields from the bound model.
+            existingProfile.PushNotifications = UserProfile.PushNotifications;
+            existingProfile.EmailNotifications = UserProfile.EmailNotifications;
+            existingProfile.SMSNotifications = UserProfile.SMSNotifications;
+
+            // Now update the database.
+            await _userService.UpdateUserProfileAsync(existingProfile);
+
+            // Optionally refresh the profile to confirm changes.
+            var profile = await _userService.GetUserProfileAsync(currentUser);
+            if (profile == null)
+            {
+                return NotFound();
+            }
+            UserProfile = profile;
+            ViewData["Message"] = "Notification settings updated successfully.";
+            return Page();
+        }
+
     }
 }

@@ -10,6 +10,7 @@
 <div class="container py-4">
     <h2 class="fw-bold mb-4">Profile Information</h2>
 
+    <!-- Display profile information (static text) -->
     <div class="row mb-3">
         <div class="col-md-3 fw-semibold">Username</div>
         <div class="col-md-9">@Model.UserProfile.Username</div>
@@ -30,12 +31,29 @@
         <div class="col-md-9">********</div>
     </div>
 
-    <div class="row mb-3">
-        <div class="col-md-3 fw-semibold">Notifications</div>
-        <div class="col-md-9">
-            <div>Push: @(Model.UserProfile.PushNotifications ? "Enabled" : "Disabled")</div>
-            <div>Email: @(Model.UserProfile.EmailNotifications ? "Enabled" : "Disabled")</div>
-            <div>SMS: @(Model.UserProfile.SMSNotifications ? "Enabled" : "Disabled")</div>
+    <!-- Editable notifications section -->
+    <form method="post">
+        <!-- Include a hidden input for the username to identify the record -->
+        <input type="hidden" asp-for="UserProfile.Username" />
+
+        <div class="row mb-3">
+            <div class="col-md-3 fw-semibold">Notifications</div>
+            <div class="col-md-9">
+                <div class="form-check">
+                    <input class="form-check-input" asp-for="UserProfile.PushNotifications" type="checkbox" />
+                    <label class="form-check-label">Push Notifications</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" asp-for="UserProfile.EmailNotifications" type="checkbox" />
+                    <label class="form-check-label">Email Notifications</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" asp-for="UserProfile.SMSNotifications" type="checkbox" />
+                    <label class="form-check-label">SMS Notifications</label>
+                </div>
+                <!-- Save button triggers POST -->
+                <button type="submit" class="btn btn-primary mt-3">Save</button>
+            </div>
         </div>
-    </div>
+    </form>
 </div>
