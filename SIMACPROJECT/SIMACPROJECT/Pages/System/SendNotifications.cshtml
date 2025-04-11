@@ -1,0 +1,64 @@
+﻿@page
+@model SIMACPROJECT.Pages.System.SendNotificationModel
+@{
+    ViewData["Title"] = "Send Notification";
+}
+
+<div class="container">
+    <h2>Send Notification to All Users</h2>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            @Model.StatusMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-header">
+            User Information
+        </div>
+        <div class="card-body">
+            <p>Total users with email addresses: <strong>@Model.UserCount</strong></p>
+
+            <form method="post" asp-page-handler="TestEmail">
+                <button type="submit" class="btn btn-outline-primary btn-sm">
+                    Send Test Email
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            Compose Notification
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label asp-for="Subject" class="form-label">Subject</label>
+                    <input asp-for="Subject" class="form-control" />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Message" class="form-label">Message Content</label>
+                    <textarea asp-for="Message" class="form-control" rows="10"></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                    <small class="form-text text-muted">
+                        You can use HTML tags for formatting if needed.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Send to All Users (@Model.UserCount)
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
