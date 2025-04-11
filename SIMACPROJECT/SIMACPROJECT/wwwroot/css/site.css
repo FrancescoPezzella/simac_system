@@ -24,8 +24,9 @@ html {
 }
 body {
     margin-bottom: 60px;
-    font-family: 'Inria Sans'
+    font-family: 'Inria Sans';
 }
+
 
 
 footer {
@@ -126,16 +127,16 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #5a5d86;
-    padding: 10px 20px;
-    color: white;
+    background-image: linear-gradient(to right, #354ead 60%, red); 
+    padding: 3px 13px;
 }
 
-.nav-left .logo {
-    font-size: 1.5rem;
+.nav-left .logo { 
+    font-size: 2.5rem;
     font-weight: bold;
     color: white;
     text-decoration: none;
+    letter-spacing: 0.7rem;
 }
 
 .nav-right {
@@ -146,7 +147,7 @@ a {
     .nav-right .nav-link {
         color: white;
         text-decoration: none;
-        font-size: 1rem;
+        font-size: 1.3rem;
         transition: color 0.3s ease;
     }
 
