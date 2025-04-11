@@ -1,21 +1,41 @@
 ﻿/* index.css */
 
-body {
-    background-color: #EDF2F4; /* Light Blue */
-    color: white;
-    text-align: center;
-    font-size: 24px;
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-section {
+    position: relative;
+    width: 100vw;
+    height: 85vh;
+    margin-left: calc(-50vw + 50%); /* This centers it outside the container */
+    background-image: url('/images/security-bg2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 
-.box-index {
-    background: linear-gradient(to bottom, red, blue);
-    padding: 20px;
-    border-radius: 10px;
-    width: 50%;
-    max-width: 900px;
-    margin: 150px auto 0;
-    color: white;
-    text-align: center;
-    font-size: 24px;
+.overlay {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    margin-bottom: 45px;
+    border-radius: 1.5rem;
 }
+
+.btn-light {
+    background-color: #ffffffcc;
+    color: #000;
+}
+
+    .btn-light:hover {
+        background-color: #f0f0f0;
+    }

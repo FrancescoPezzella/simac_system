@@ -4,21 +4,18 @@
     ViewData["Title"] = "Index Page";
 }
 
-<div class="box-index">
-    <p class="text-white">Welcome to Camis - Security & Awareness</p>
+<div class="hero-section d-flex flex-column justify-content-center align-items-center text-center">
+    <div class="overlay p-4 rounded">
+        <h1 class="display-4 text-white mb-3 fw-bold">Welcome to Camis</h1>
+        <p class="lead text-white-50">Security & Awareness starts here.</p>
+        <form method="post" asp-page-handler="IndexPage" class="mt-4">
+            <button type="submit" class="btn btn-lg btn-light px-5 py-3 rounded-pill shadow-sm fw-semibold">
+                🔍 Check the system
+            </button>
+        </form>
+    </div>
 </div>
 
-<form method="post" asp-page-handler="IndexPage">
-    <div class="text-center my-4">
-        <button type="submit" class="btn btn-primary px-4 py-2 rounded-pill fw-bold">
-            Check the system
-        </button>
-    </div>
-</form>
-@*<div>
-    <h2><a asp-page="/System/Status-System">Already logged in? Check the system</a></h2>
-</div>*@
-
 @section IndexStyles {
-        <link rel="stylesheet" href="~/css/index.css" />
+    <link rel="stylesheet" href="~/css/index.css" />
 }
