@@ -2,15 +2,19 @@ using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using SIMACPROJECT.EmailSystem;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<MyDbContext>(options =>
-options.UseSqlServer(builder.Configuration.GetConnectionString("MyDbContext")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("MyDbContext")));
 
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<UserService>();
+
+builder.Services.AddSingleton<EmailService>();
+builder.Services.AddScoped<DatabaseService>();
 
 // These are cookies
 // Add authentication services
