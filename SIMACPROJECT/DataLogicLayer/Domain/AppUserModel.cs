@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace SIMACPROJECT.ModelsHere.Domain
+namespace DataAccessLayer.Domain
 {
     public class AppUserModel
     {
@@ -10,7 +10,13 @@ namespace SIMACPROJECT.ModelsHere.Domain
         public int Id { get; set; }
         public string Username { get; set; }
         public string Email { get; set; }
+        public string? PhoneNumber { get; set; }
         public string Password { get; set; }
+
+        public bool? PushNotifications { get; set; }
+        public bool? EmailNotifications { get; set; }
+        public bool? SMSNotifications { get; set; }
+        
         public DateTime? LastLogin { get; set; } = DateTime.UtcNow;
     }
 }

@@ -7,7 +7,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SIMACPROJECT", "SIMACPROJEC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogicLayer", "BusinessLogicLayer\BusinessLogicLayer.csproj", "{7C27C149-1D47-464A-8ED3-D68890ABA02B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataLogicLayer", "DataLogicLayer\DataLogicLayer.csproj", "{3358F15E-62DB-4BFB-BB45-846B408B29FE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataLogicLayer\DataAccessLayer.csproj", "{3358F15E-62DB-4BFB-BB45-846B408B29FE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SimacProject.UnitTesting", "SimacProject.UnitTesting\SimacProject.UnitTesting.csproj", "{26C9374D-AA9B-45F3-9588-17B7CEE0AA54}"
 EndProject

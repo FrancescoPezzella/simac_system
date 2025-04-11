@@ -1,84 +1,77 @@
 ﻿@page
-@model ProfileModel
+@model SIMACPROJECT.Pages.Account.ProfileModel
 @{
     ViewData["Title"] = "Account Settings";
     Layout = "Shared/_LayoutSystem";
-    var message = ViewData["Message"]?.ToString();
-    bool editing = Model.IsEditMode;
 }
 
-<h1 class="text-black fw-bold p-2">Account Settings</h1>
-
-<div class="container py-4">
-    <h2 class="fw-bold mb-4">Edit your data here</h2>
-
-    <form method="post">
-        <div class="row mb-3">
-            <div class="col-md-3 fw-semibold">Username</div>
-            <div class="col-md-9">
-                <input class="form-control" asp-for="Username" readonly="@(!editing)" />
-            </div>
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <!-- Card Header -->
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">Account Settings</h2>
         </div>
+        <!-- Card Body -->
+        <div class="card-body">
+            <h4 class="card-title mb-4">Profile Information</h4>
 
-        <div class="row mb-3">
-            <div class="col-md-3 fw-semibold">Email</div>
-            <div class="col-md-9">
-                <input class="form-control" asp-for="Email" readonly="@(!editing)" />
+            <!-- Display non-editable fields -->
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">Username:</div>
+                <div class="col-md-9">@Model.UserProfile.Username</div>
             </div>
-        </div>
-
-        <div class="row mb-3">
-            <div class="col-md-3 fw-semibold">Password</div>
-            <div class="col-md-9">
-                <input type="password" class="form-control" asp-for="Password" readonly="@(!editing)" value="********" />
+            <div class="row mb-3">
+                <div class="col-md-3 fw-bold">Email:</div>
+                <div class="col-md-9">@Model.UserProfile.Email</div>
             </div>
-        </div>
 
-        <div class="row mb-3">
-            <div class="col-md-3 fw-semibold">Phone Number</div>
-            <div class="col-md-9">
-                <input class="form-control" asp-for="PhoneNumber" readonly="@(!editing)" />
-            </div>
-        </div>
+            <!-- Start form for editable fields -->
+            <form method="post">
+                <!-- Hidden field for Username so the record is identified -->
+                <input type="hidden" asp-for="UserProfile.Username" />
 
-        <div class="row mb-3">
-            <div class="col-md-3 fw-semibold">Notifications</div>
-            <div class="col-md-9">
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" asp-for="Notifications.Push" disabled="@(!editing)" />
-                    <label class="form-check-label">Push</label>
+                <!-- Editable Phone Number -->
+                <div class="row mb-3">
+                    <div class="col-md-3 fw-bold">Phone Number:</div>
+                    <div class="col-md-9">
+                        <input type="text" class="form-control" asp-for="UserProfile.PhoneNumber" autocomplete="off" />
+                    </div>
                 </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" asp-for="Notifications.Email" disabled="@(!editing)" />
-                    <label class="form-check-label">Email</label>
-                </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" asp-for="Notifications.SMS" disabled="@(!editing)" />
-                    <label class="form-check-label">SMS</label>
-                </div>
-            </div>
-        </div>
 
-        <div class="mt-4 text-end">
-            @if (editing)
-            {
-                <button type="submit" class="btn text-white px-4" style="background-color: #D90429;">Save</button>
-            }
-            else
-            {
-                <a asp-page="/Profile" asp-route-IsEditMode="true" class="btn btn-secondary mb-4">Edit</a>
-            }
-        </div>
+                <hr />
 
-        @if (!string.IsNullOrWhiteSpace(message))
-        {
-            <div class="alert alert-success mt-3">@message</div>
-        }
-        else if (!ViewData.ModelState.IsValid)
-        {
-            <div class="alert alert-danger mt-3">
-                @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
-            </div>
-        }
-    </form>
+                <!-- Editable Notifications Section -->
+                <h4 class="card-title mb-3">Notification Settings</h4>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" asp-for="UserProfile.PushNotifications" type="checkbox" id="pushNotifications" />
+                        <label class="form-check-label" for="pushNotifications">Push Notifications</label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" asp-for="UserProfile.EmailNotifications" type="checkbox" id="emailNotifications" />
+                        <label class="form-check-label" for="emailNotifications">Email Notifications</label>
+                    </div>
+                </div>
+                <div class="mb-5">
+                    <div class="form-check">
+                        <input class="form-check-input" asp-for="UserProfile.SMSNotifications" type="checkbox" id="smsNotifications" />
+                        <label class="form-check-label" for="smsNotifications">SMS Notifications</label>
+                    </div>
+                </div>
+
+                @if (ViewData["Message"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                        @ViewData["Message"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <!-- Save Button -->
+                <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
 </div>

@@ -10,23 +10,13 @@
 
 <form method="post">
     <h1 class="text-black fw-bold p-2">Manage Roles</h1>
-    <div class="container p-3 w-100" style="background-color: #FFE7D9;">
-        <div class="row align-items-start">
-            <div class="col-md-10">
-                <input type="text" class="form-control rounded-pill px-3" placeholder="Search" style="background-color: #FFCACA; border-color: #ffb6c1;">
-            </div>
-            <!-- w100 is needed to make button normal size, not mobile friendly yet, change later to make mobile friendly-->
-            <div class="col-md-2">
-                <button class="btn text-white w-100" style="background-color: #542C7E; ">Search</button>
-            </div>
-        </div>
-
+    <div class="container w-100" style="background-color: #FFE7D9;">
         <!-- Blue rectangle for containing column names -->
-        <div class="row mt-3">
+        <div class="row">
             <div class="col-12 d-flex" style="background-color: #9476B4; height: 50px; align-items: center;">
-                <div class="text-black text-start" style="flex: 0 0 34%; margin-left: 10px;">People</div>
-                <div class="text-black text-start" style="flex: 0 0 34%">Role</div>
-                <div class="text-black text-start" style="flex: 0 0 30%; margin-left: 10px;">Activity</div>
+                <div class="text-black text-start" style="flex: 0 0 34%; margin-left: 10px;">User</div>
+                <div class="text-black text-start" style="flex: 0 0 34%">Project</div>
+                <div class="text-black text-start" style="flex: 0 0 30%; margin-left: 10px;">Role</div>
             </div>
         </div>
 
@@ -45,26 +35,35 @@
         }
 
         <div class="row mt-2">
-            @foreach (var user in Model.UsersInList)
+            @foreach (var user in Model.AllUsersWithRoles)
             {
                 <div class="col-md-4">
                     <div class="p-2" style="background-color: transparent; border: none;">@user.Username</div>
                 </div>
                 <div class="col-md-4">
-                    <div class="p-2" style="background-color: transparent; border: none;">@user.UserRole</div>
+                    <div class="p-2" style="background-color: transparent; border: none;">@user.ProjectName</div>
                 </div>
                 <div class="col-md-3">
-                    <div class="p-2" style="background-color: transparent; border: none;">@user.LastLogin</div>
+                    <div class="p-2" style="background-color: transparent; border: none;">@user.RoleName</div>
                 </div>
                 <div class="col-md-1">
                     <div class="p-2" style="background-color: transparent; border: none;">
                         <div class="dropdown">
-                            <button class="btn p-2 rounded-circle" style="background-color: #9476B4" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button class="btn p-2 rounded-circle" 
+                                    style="background-color: #9476B4" 
+                                    type="button" 
+                                    data-bs-toggle="dropdown" 
+                                    aria-expanded="false">
                                 <i class="bi bi-three-dots"></i> <!-- Bootstrap icon for three dots -->
                             </button>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Change Role</a></li>
-                                <li><a class="dropdown-item" href="#">Remove User</a></li>
+                                <li>
+                                    <form method="post" asp-page-handler="DeleteUser">
+                                        <input type="hidden" name="username" value="@user.Username" />
+                                        <input type="hidden" name="projectId" value="@user.Project_Id" />
+                                        <button type="submit" class="dropdown-item">Remove User</button>
+                                    </form>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -72,22 +71,32 @@
             }
         </div>
 
-        <div class="row align-items-start">
-            <div class="col-md-8">
-                <input type="text" class="form-control rounded-pill px-3" placeholder="Add new user here..." style="background-color: #FFCACA; border-color: #ffb6c1;">
+        <form method="post">
+            <div class="row align-items-start">
+                <div class="col-md-8">
+                    <input type="text" class="form-control rounded-pill px-3"
+                           name="username"  
+                           placeholder="Add new user here..."
+                           style="background-color: #FFCACA; border-color: #ffb6c1;">
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select w-100"
+                            name="roleId"
+                            style="background-color: #542C7E; color: white; border: none;">
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="1">Administrator</option>
+                        <option value="2">Simac Administrator</option>
+                        <option value="3">Developer</option>
+                        <option value="4">Reporter</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn text-white w-100"
+                            style="background-color: #542C7E; margin-bottom: 20px;">
+                        Add User
+                    </button>
+                </div>
             </div>
-            <div class="col-md-2">
-                <select class="form-select w-100" style="background-color: #542C7E; color: white; border: none;">
-                    <option value="" disabled selected>Select Role</option>
-                    <option value="administrator">Administrator</option>
-                    <option value="developer">Developer</option>
-                    <option value="user">User</option>
-                </select>
-            </div>
-            <!-- w100 is needed to make button normal size, not mobile friendly yet, change later to make mobile friendly-->
-            <div class="col-md-2">
-                <button class="btn text-white w-100" style="background-color: #542C7E; margin-bottom: 20px;">Add User</button>
-            </div>
-        </div>
+        </form>
     </div>
 </form>

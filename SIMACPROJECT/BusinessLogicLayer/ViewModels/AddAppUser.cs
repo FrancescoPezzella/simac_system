@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace SIMACPROJECT.ModelsHere.ViewModels
+namespace BusinessLogicLayer.ViewModels
 {
     public class AddAppUser
     {
