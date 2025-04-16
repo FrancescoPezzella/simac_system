@@ -18,7 +18,7 @@ namespace BusinessLogicLayer.Services.EmailServices
             await connection.OpenAsync();
 
             var emails = await connection.QueryAsync<string>(
-                "SELECT Email FROM AppUser");
+                "SELECT Email FROM Account");
             //Debug.WriteLine(emails.ToList()[0]);
             return emails.ToList();
         }
