@@ -1,7 +1,4 @@
-﻿body {
-}
-
-.btn-primary {
+﻿.btn-primary {
     background-color: #36246d; 
     border: none;
     color: white;
@@ -27,6 +24,3 @@ table {
         font-size: 1.1rem;
         font-weight: bold;
     }
-
-
-

@@ -1,6 +1,5 @@
-﻿using BusinessLogicLayer.ViewModels.DTOs;
-using DataAccessLayer.Data;
-using System.Threading.Tasks;
+﻿using BusinessLogicLayer.Models.DTOs;
+using DataAccessLayer.Repositories;
 
 namespace BusinessLogicLayer.Services
 {

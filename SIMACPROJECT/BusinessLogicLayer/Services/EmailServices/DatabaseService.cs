@@ -1,7 +1,7 @@
-﻿using Microsoft.Data.SqlClient;
-using Dapper;
-using System.Diagnostics;
-namespace SIMACPROJECT.EmailSystem
+﻿using Dapper;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+namespace BusinessLogicLayer.Services.EmailServices
 {
     public class DatabaseService
     {
@@ -18,7 +18,7 @@ namespace SIMACPROJECT.EmailSystem
             await connection.OpenAsync();
 
             var emails = await connection.QueryAsync<string>(
-                "SELECT Email FROM AppUser");
+                "SELECT Email FROM Account");
             //Debug.WriteLine(emails.ToList()[0]);
             return emails.ToList();
         }

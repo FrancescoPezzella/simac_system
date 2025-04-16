@@ -1,4 +1,4 @@
-using BusinessLogicLayer.ViewModels.DTOs;
+using BusinessLogicLayer.Models.DTOs;
 using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;

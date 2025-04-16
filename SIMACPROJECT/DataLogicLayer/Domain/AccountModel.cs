@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DataAccessLayer.Domain
 {
-    public class AppUserModel
+    public class AccountModel
     {
         [Key] // Primary key
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)] // Auto-increment

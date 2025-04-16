@@ -6,6 +6,5 @@ public class Status_System : PageModel
 {
     public void OnGet()
     {
-
     }
 }

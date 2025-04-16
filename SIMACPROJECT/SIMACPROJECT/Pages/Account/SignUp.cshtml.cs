@@ -1,4 +1,4 @@
-using BusinessLogicLayer.ViewModels;
+using BusinessLogicLayer.Models;
 using DataAccessLayer.Data;
 using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Mvc;
@@ -6,11 +6,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 public class SignUpModel : PageModel
 {
-    //With Entity Framework
     private readonly MyDbContext myDbContext;
 
     [BindProperty]
-    public AddAppUser AddNewUserRequest { get; set; }
+    public AddAccount AddNewUserRequest { get; set; } = default!;
 
     public SignUpModel(MyDbContext myDbContext)
     {
@@ -28,8 +27,6 @@ public class SignUpModel : PageModel
 
     public IActionResult OnPost()
     {
-        //With Entity Framework
-
         if (!ModelState.IsValid)
         {
             return Page();
@@ -44,34 +41,34 @@ public class SignUpModel : PageModel
         var hashedPassword = BCrypt.Net.BCrypt.HashPassword(AddNewUserRequest.Password);
 
         // Check if the username
-        var existingUser = myDbContext.AppUser
+        var existingUser = myDbContext.Account
             .FirstOrDefault(u => u.Username == AddNewUserRequest.Username);
 
         if (existingUser != null)
         {
             ModelState.AddModelError(string.Empty, "This username already exists.");
-            return Page(); // Return the page to show the error
+            return Page();
         }
 
         // Check if the email already exists
-        var existingEmail = myDbContext.AppUser
+        var existingEmail = myDbContext.Account
             .FirstOrDefault(e => e.Email == AddNewUserRequest.Email);
 
         if (existingEmail != null)
         {
             ModelState.AddModelError(string.Empty, "This email has already been used.");
-            return Page(); // Return the page to show the error
+            return Page();
         }
 
         // Convert ViewModel to DomainModel
-        var usersDomainModel = new AppUserModel
+        var usersDomainModel = new AccountModel
         {
             Username = AddNewUserRequest.Username,
             Email = AddNewUserRequest.Email,
             Password = hashedPassword
         };
 
-        myDbContext.AppUser.Add(usersDomainModel);
+        myDbContext.Account.Add(usersDomainModel);
         myDbContext.SaveChanges();
 
         ViewData["Message"] = $"Successfully created account {AddNewUserRequest.Username}";

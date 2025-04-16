@@ -1,6 +1,6 @@
-﻿namespace BusinessLogicLayer.ViewModels.DTOs
+﻿namespace BusinessLogicLayer.Models.DTOs
 {
-    public class AppRoleManagerDTO
+    public class RoleManagerDTO
     {
         public int User_Id { get; set; }
         public string Username { get; set; }

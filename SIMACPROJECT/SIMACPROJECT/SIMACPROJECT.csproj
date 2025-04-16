@@ -29,8 +29,4 @@
     <ProjectReference Include="..\BusinessLogicLayer\BusinessLogicLayer.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="ModelsHere\delete this parent pls\" />
-  </ItemGroup>
-
 </Project>

@@ -1,4 +1,4 @@
-using BusinessLogicLayer.ViewModels.DTOs;
+using BusinessLogicLayer.Models.DTOs;
 using DataAccessLayer.Data;
 using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Authorization;
@@ -12,8 +12,8 @@ namespace SIMACPROJECT.Pages.System
     {
         private readonly MyDbContext _dbContext;
 
-        private AppRoleManagerDTO AppRoleManagerDTO { get; set; } = new AppRoleManagerDTO();
-        public List<AppRoleManagerDTO> AllUsersWithRoles { get; set; } = new List<AppRoleManagerDTO>();
+        private RoleManagerDTO AppRoleManagerDTO { get; set; } = new RoleManagerDTO();
+        public List<RoleManagerDTO> AllUsersWithRoles { get; set; } = new List<RoleManagerDTO>();
 
         public RolesModel(MyDbContext dbContext)
         {
@@ -24,13 +24,13 @@ namespace SIMACPROJECT.Pages.System
         {
             try
             {
-                AllUsersWithRoles = _dbContext.AppRoleManager
-                    .Select(g => new AppRoleManagerDTO
+                AllUsersWithRoles = _dbContext.RoleManager
+                    .Select(g => new RoleManagerDTO
                     {
                         User_Id = g.User_Id,
-                        Username = g.AppUser.Username,
+                        Username = g.Account.Username,
                         Role_Id = g.Role_Id,
-                        RoleName = g.AppRole.Name,
+                        RoleName = g.Role.Name,
                         Project_Id = g.Project_Id,
                         ProjectName = "Default Project" // Change later if we have more projects
                     })
@@ -51,7 +51,7 @@ namespace SIMACPROJECT.Pages.System
             }
 
             // Find the user by the entered username
-            var user = _dbContext.AppUser
+            var user = _dbContext.Account
                 .Where(u => u.Username == username)
                 .Select(u => new { u.Id, u.Username })
                 .FirstOrDefault();
@@ -66,24 +66,24 @@ namespace SIMACPROJECT.Pages.System
             {
                 try
                 {
-                    var existingRole = _dbContext.AppRoleManager
+                    var existingRole = _dbContext.RoleManager
                         .FirstOrDefault(u => u.User_Id == user.Id && u.Project_Id == 1);
 
                     if (existingRole == null)
                     {
-                        var newRoleToUser = new AppRoleManagerModel
+                        var newRoleToUser = new RoleManagerModel
                         {
                             User_Id = user.Id,
                             Role_Id = roleId,
                             Project_Id = 1 // Default project ID
                         };
 
-                        _dbContext.AppRoleManager.Add(newRoleToUser);
+                        _dbContext.RoleManager.Add(newRoleToUser);
                     }
                     else
                     {
                         existingRole.Role_Id = roleId;
-                        _dbContext.AppRoleManager.Update(existingRole);
+                        _dbContext.RoleManager.Update(existingRole);
                     }
 
                     _dbContext.SaveChanges();
@@ -103,7 +103,7 @@ namespace SIMACPROJECT.Pages.System
         public IActionResult OnPostDeleteUser(string username, int projectId)
         {
             // Find the user in AppUser table
-            var user = _dbContext.AppUser
+            var user = _dbContext.Account
                 .FirstOrDefault(u => u.Username == username);
 
             if (user == null)
@@ -117,12 +117,12 @@ namespace SIMACPROJECT.Pages.System
                 try
                 {
                     // Find and remove the role assignment
-                    var roleAssignment = _dbContext.AppRoleManager
+                    var roleAssignment = _dbContext.RoleManager
                         .FirstOrDefault(ar => ar.User_Id == user.Id && ar.Project_Id == projectId);
 
                     if (roleAssignment != null)
                     {
-                        _dbContext.AppRoleManager.Remove(roleAssignment);
+                        _dbContext.RoleManager.Remove(roleAssignment);
                         _dbContext.SaveChanges();
                         transaction.Commit();
                         return RedirectToPage("/System/Roles");
