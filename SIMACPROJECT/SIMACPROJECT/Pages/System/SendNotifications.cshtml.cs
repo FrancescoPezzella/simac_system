@@ -1,7 +1,7 @@
+using System.ComponentModel.DataAnnotations;
+using BusinessLogicLayer.Services.EmailServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using SIMACPROJECT.EmailSystem;
-using System.ComponentModel.DataAnnotations;
 
 namespace SIMACPROJECT.Pages.System
 {

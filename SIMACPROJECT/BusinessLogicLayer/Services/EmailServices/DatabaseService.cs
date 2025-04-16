@@ -1,7 +1,7 @@
-﻿using Microsoft.Data.SqlClient;
-using Dapper;
-using System.Diagnostics;
-namespace SIMACPROJECT.EmailSystem
+﻿using Dapper;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+namespace BusinessLogicLayer.Services.EmailServices
 {
     public class DatabaseService
     {

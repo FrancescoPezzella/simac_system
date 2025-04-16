@@ -1,10 +1,9 @@
 ﻿using MailKit.Net.Smtp;
 using MailKit.Security;
+using Microsoft.Extensions.Configuration;
 using MimeKit;
-using System;
-using System.Diagnostics;
 
-namespace SIMACPROJECT.EmailSystem
+namespace BusinessLogicLayer.Services.EmailServices
 {
     public class EmailService
     {
@@ -27,7 +26,7 @@ namespace SIMACPROJECT.EmailSystem
                 message.Body = new TextPart("html") { Text = body };
 
                 using var client = new SmtpClient();
-                int port = Int32.Parse(_configuration["SmtpSettings:Port"]);
+                int port = int.Parse(_configuration["SmtpSettings:Port"]);
                 await client.ConnectAsync(_configuration["SmtpSettings:Server"], port, SecureSocketOptions.StartTls);
 
                 await client.AuthenticateAsync(

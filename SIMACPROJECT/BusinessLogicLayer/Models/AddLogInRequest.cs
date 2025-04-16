@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace BusinessLogicLayer.ViewModels
+namespace BusinessLogicLayer.Models
 {
-    public class AddLoginRequest
+    public class AddLogInRequest
     {
         [Required(ErrorMessage = "Username is required.")]
         public string Username { get; set; }

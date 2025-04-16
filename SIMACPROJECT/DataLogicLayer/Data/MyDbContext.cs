@@ -10,9 +10,9 @@ namespace DataAccessLayer.Data
         {
         }
 
-        public DbSet<AppUserModel> AppUser { get; set; }
-        public DbSet<AppRoleManagerModel> AppRoleManager { get; set; }
-        public DbSet<AppRoleModel> AppRole { get; set; }
+        public DbSet<AccountModel> Account { get; set; }
+        public DbSet<RoleManagerModel> RoleManager { get; set; }
+        public DbSet<RoleModel> Role { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -20,19 +20,19 @@ namespace DataAccessLayer.Data
 
             // Relationships
 
-            modelBuilder.Entity<AppRoleManagerModel>(entity =>
+            modelBuilder.Entity<RoleManagerModel>(entity =>
             {
                 // Composite primary key
                 entity.HasKey(a => new { a.User_Id, a.Project_Id });
 
                 // AppUserModel to AppRoleManagerModel relationship
-                entity.HasOne(a => a.AppUser)
+                entity.HasOne(a => a.Account)
                     .WithMany()
                     .HasForeignKey(a => a.User_Id)
                     .OnDelete(DeleteBehavior.Cascade);
 
                 // AppRoleModel to AppRoleManagerModel relationship
-                entity.HasOne(a => a.AppRole)
+                entity.HasOne(a => a.Role)
                     .WithMany()
                     .HasForeignKey(a => a.Role_Id)
                     .OnDelete(DeleteBehavior.Cascade);
@@ -44,7 +44,7 @@ namespace DataAccessLayer.Data
                     .OnDelete(DeleteBehavior.Cascade);*/
             });
 
-            // Maybe needed - depends on our setup
+            // Add this if we want to add Custom Roles, then it needs to be adjusted also of course
             //modelBuilder.Entity<AppRoleModel>()
             //    .Property(r => r.Name)
             //    .HasConversion(new EnumToStringConverter<AppUserRole>());

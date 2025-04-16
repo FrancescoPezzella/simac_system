@@ -2,29 +2,26 @@
 @model SignUpModel
 @{
     ViewData["Title"] = "Create Account";
-}
-@{
     var message = ViewData["Message"]?.ToString();
 }
 
+<div class="login-container">
+    <h2>Enter your details</h2>
 
-<form method="post">
-    <div class="login-container">
-        <h2>Enter your details</h2>
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+            <div class="alert alert-success" role="alert">
+            @message
+            </div>
+    }
+    else if (!ViewData.ModelState.IsValid)
+    {
+            <div class="alert alert-danger">
+            @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
+            </div>
+    }
 
-        @if (!string.IsNullOrWhiteSpace(message))
-        {
-                <div class="alert alert-success" role="alert">
-                @message
-                </div>
-        }
-        else if (!ViewData.ModelState.IsValid)
-        {
-                <div class="alert alert-danger">
-                @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
-                </div>
-        }
-
+    <form method="post">
         <div class="form-group">
             <label class="form-label">Username</label>
             <input type="text" class="form-control" asp-for="AddNewUserRequest.Username"/>
@@ -50,5 +47,5 @@
         <div>
             <a asp-page="/Account/LogIn">Already have an account?</a>
         </div>
-    </div>
-</form>
+    </form>
+</div>

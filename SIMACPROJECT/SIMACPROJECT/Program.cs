@@ -1,8 +1,9 @@
 using BusinessLogicLayer.Services;
+using BusinessLogicLayer.Services.EmailServices;
 using DataAccessLayer.Data;
+using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
-using SIMACPROJECT.EmailSystem;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,23 +11,21 @@ builder.Services.AddRazorPages();
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MyDbContext")));
 
-builder.Services.AddScoped<UserRepository>();
+// Services
 builder.Services.AddScoped<UserService>();
-
-builder.Services.AddSingleton<EmailService>();
 builder.Services.AddScoped<DatabaseService>();
+builder.Services.AddSingleton<EmailService>();
+// Repositories
+builder.Services.AddScoped<UserRepository>();
 
-// These are cookies
-// Add authentication services
+// Authentication services aka Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
         options.LoginPath = "/Account/LogIn";
-        options.LogoutPath = "/Account/LogOut"; // this doesn't exist, maybe add log out option
-        options.AccessDeniedPath = "/AccessDenied";    // so people CANNOT access the /System pages
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Ensure cookies are sent only over HTTPS
-        options.ExpireTimeSpan = TimeSpan.FromDays(1); // Cookie expires after 1 day
-        options.SlidingExpiration = false; // DO NOT reset expiration on every request
+        options.ExpireTimeSpan = TimeSpan.FromDays(7);
+        options.SlidingExpiration = false; // Do not reset expiration on every request
     });
 
 var app = builder.Build();
@@ -42,7 +41,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthentication(); // was missing
+app.UseAuthentication();
 app.UseAuthorization();
 
 // If user has cookies, still updates Last Login time
@@ -59,7 +58,7 @@ app.Use(async (context, next) =>
         if (!string.IsNullOrEmpty(username))
         {
             // Simple update without any time checks
-            await db.AppUser
+            await db.Account
                 .Where(u => u.Username == username)
                 .ExecuteUpdateAsync(u =>
                     u.SetProperty(x => x.LastLogin, DateTime.UtcNow));

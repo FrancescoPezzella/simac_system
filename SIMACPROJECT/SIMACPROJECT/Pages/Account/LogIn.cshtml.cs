@@ -1,5 +1,5 @@
 using System.Security.Claims;
-using BusinessLogicLayer.ViewModels;
+using BusinessLogicLayer.Models;
 using DataAccessLayer.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -9,11 +9,10 @@ using Microsoft.EntityFrameworkCore;
 
 public class LogInModel : PageModel
 {
-    //With Entity Framework
     private readonly MyDbContext _dbContext;
 
     [BindProperty]
-    public AddLoginRequest AddNewLogInRequest { get; set; }
+    public AddLogInRequest AddNewLogInRequest { get; set; } = default!;
 
     public LogInModel(MyDbContext myDbContext)
     {
@@ -32,7 +31,7 @@ public class LogInModel : PageModel
         }
 
         // Check if the user exists in the database
-        var user = await _dbContext.AppUser
+        var user = await _dbContext.Account
             .FirstOrDefaultAsync(u => u.Username == AddNewLogInRequest.Username);
 
         if (user == null || !BCrypt.Net.BCrypt.Verify(AddNewLogInRequest.Password, user.Password))
@@ -43,7 +42,7 @@ public class LogInModel : PageModel
 
         // Update last login timestamp
         user.LastLogin = DateTime.Now;
-        _dbContext.AppUser.Update(user);
+        _dbContext.Account.Update(user);
         await _dbContext.SaveChangesAsync();
 
         // Create claims for the authenticated user
@@ -55,7 +54,7 @@ public class LogInModel : PageModel
         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var authProperties = new AuthenticationProperties
         {
-            ExpiresUtc = DateTimeOffset.UtcNow.AddDays(1),
+            ExpiresUtc = DateTimeOffset.UtcNow.AddDays(7),
             IsPersistent = true // Cookies remain after browser is closed
         };
 

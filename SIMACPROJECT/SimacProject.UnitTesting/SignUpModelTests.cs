@@ -1,4 +1,4 @@
-﻿using BusinessLogicLayer.ViewModels;
+﻿using BusinessLogicLayer.Models;
 
 namespace SimacProject.UnitTesting
 {
@@ -11,7 +11,7 @@ namespace SimacProject.UnitTesting
             // Arrange
             var signUpModel = new SignUpModel(null)
             {
-                AddNewUserRequest = new AddAppUser
+                AddNewUserRequest = new AddAccount
                 {
                     Password = "test123",
                     ConfirmPassword = "test123"

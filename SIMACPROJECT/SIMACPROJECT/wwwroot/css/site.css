@@ -1,7 +1,16 @@
 ﻿/* site.css */
 
+body {
+    margin-bottom: 60px;
+    background-color: #F2F1F1;
+    font-family: 'Inria Sans';
+}
+
 html {
     font-size: 14px;
+    position: relative;
+    min-height: 100%;
+    height: 100%;
 }
 
 input:focus, textarea:focus, select:focus {
@@ -16,35 +25,6 @@ input:focus, textarea:focus, select:focus {
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-    position: relative;
-    min-height: 100%;
-}
-body {
-    margin-bottom: 60px;
-    font-family: 'Inria Sans';
-}
-
-
-
-footer {
-    font-size: 16px;
-    font-weight: 600;
-    background-color: #b8bfd9;
-    padding: 10px;
-    font-family: 'Inria Sans' text-align: center;
-    width: 100%;
-    position: absolute;
-    bottom: 0;
-}
-
-
-/*LogIn Page*/
-body {
-    background-color: #F2F1F1; 
-    font-family: Arial, sans-serif;
 }
 
 /* Form container */
@@ -120,9 +100,7 @@ a {
     color: #721c24;
 }
 
-
-
-
+/* Navbar styling */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -141,7 +119,8 @@ a {
 
 .nav-right {
     display: flex;
-    gap: 15px;
+    gap: 30px;
+    padding: 15px;
 }
 
     .nav-right .nav-link {
@@ -154,3 +133,14 @@ a {
         .nav-right .nav-link:hover {
             color: #f28e8c;
         }
+
+/* Footer styling */
+footer {
+    background-image: linear-gradient(to right, #354ead 60%, red);
+    color: white;
+    text-align: center;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    line-height: 60px;
+}

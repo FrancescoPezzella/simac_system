@@ -1,0 +1,17 @@
+﻿.form-select, .form-select, .btn {
+    height: 100%;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+
+.rounded-pill {
+    border-radius: 1.5rem !important;
+}
+
+.dropdown-menu {
+    min-width: auto !important;
+}
+
+.dropdown button {
+    width: 100%;
+}

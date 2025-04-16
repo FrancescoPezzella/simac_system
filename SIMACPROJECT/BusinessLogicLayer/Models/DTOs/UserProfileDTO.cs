@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace BusinessLogicLayer.ViewModels.DTOs
+﻿namespace BusinessLogicLayer.Models.DTOs
 {
     public class UserProfileDTO
     {

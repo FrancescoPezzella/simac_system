@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace DataAccessLayer.Domain
 {
-    public class AppRoleManagerModel
+    public class RoleManagerModel
     {
         // Composite PK
         [Key, Column(Order = 0)]
@@ -16,9 +16,9 @@ namespace DataAccessLayer.Domain
 
 
         [ForeignKey("User_Id")]
-        public AppUserModel AppUser { get; set; }
+        public AccountModel Account { get; set; }
         [ForeignKey("Role_Id")]
-        public AppRoleModel AppRole { get; set; }
+        public RoleModel Role { get; set; }
         //[ForeignKey("Project_Id")]
         //public int AppProject { get; set; } = 1; // Hasn't been implemented
     }
