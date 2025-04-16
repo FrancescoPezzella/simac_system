@@ -139,8 +139,14 @@ footer {
     background-image: linear-gradient(to right, #354ead 60%, red);
     color: white;
     text-align: center;
-    position: absolute;
+    position: fixed;
     bottom: 0;
     width: 100%;
+    height: 60px;
     line-height: 60px;
+}
+
+/* This ensures nothing is hidden behind container */
+.container {
+    padding-bottom: 30px; 
 }
