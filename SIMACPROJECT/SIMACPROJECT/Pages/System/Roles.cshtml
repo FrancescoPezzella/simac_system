@@ -1,85 +1,77 @@
 ﻿@page
 @model SIMACPROJECT.Pages.System.RolesModel
 @{
-	ViewData["Title"] = "Manage Roles";
+    ViewData["Title"] = "Manage Roles";
     Layout = "Shared/_LayoutSystem";
 }
 @{
     var message = ViewData["Message"]?.ToString();
 }
 
-
 <h1 class="text-black fw-bold p-2">Manage Roles</h1>
-<div class="container w-100" style="background-color: #FFE7D9;">
-    <!-- Blue rectangle for containing column names -->
-    <div class="row">
-        <div class="col-12 d-flex" style="background-color: #9476B4; height: 50px; align-items: center;">
-            <div class="text-black text-start" style="flex: 0 0 34%; margin-left: 10px;">User</div>
-            <div class="text-black text-start" style="flex: 0 0 34%">Project</div>
-            <div class="text-black text-start" style="flex: 0 0 30%; margin-left: 10px;">Role</div>
-        </div>
+<div class="container-fluid px-2" style="background-color: #FFE7D9;">
+
+    <!-- Column headers (hidden on mobile) -->
+    <div class="row d-none d-md-flex" style="background-color: #9476B4; height: 50px; align-items: center;">
+        <div class="col-md-4 text-black ps-3">User</div>
+        <div class="col-md-4 text-black">Project</div>
+        <div class="col-md-4 text-black ps-2">Role</div>
     </div>
 
-    <!-- Display message for those who forget to connect to DB -->
+    <!-- Display messages -->
     @if (!string.IsNullOrWhiteSpace(message))
     {
-                <div class="alert alert-success" role="alert">
-            @message
-                </div>
+        <div class="alert alert-success mt-2" role="alert">@message</div>
     }
     else if (!ViewData.ModelState.IsValid)
     {
-                <div class="alert alert-danger">
+        <div class="alert alert-danger mt-2">
             @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
-                </div>
+        </div>
     }
 
-    <div class="row mt-2">
-        @foreach (var user in Model.AllUsersWithRoles)
-        {
-            <div class="col-md-4">
-                <div class="p-2" style="background-color: transparent; border: none;">@user.Username</div>
+    <!-- Users list -->
+    @foreach (var user in Model.AllUsersWithRoles)
+    {
+        <div class="row border-bottom py-2">
+            <div class="col-12 col-md-4">
+                <strong>User:</strong> @user.Username
             </div>
-            <div class="col-md-4">
-                <div class="p-2" style="background-color: transparent; border: none;">@user.ProjectName</div>
+            <div class="col-12 col-md-4">
+                <strong>Project:</strong> @user.ProjectName
             </div>
-            <div class="col-md-3">
-                <div class="p-2" style="background-color: transparent; border: none;">@user.RoleName</div>
+            <div class="col-10 col-md-3">
+                <strong>Role:</strong> @user.RoleName
             </div>
-            <div class="col-md-1">
-                <div class="p-2" style="background-color: transparent; border: none;">
-                    <div class="dropdown">
-                        <button class="btn p-2 rounded-circle" 
-                                style="background-color: #9476B4" 
-                                type="button" 
-                                data-bs-toggle="dropdown" 
-                                aria-expanded="false">
-                            <i class="bi bi-three-dots"></i> <!-- Bootstrap icon for three dots -->
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <form method="post" asp-page-handler="DeleteUser">
-                                    <input type="hidden" name="username" value="@user.Username" />
-                                    <input type="hidden" name="projectId" value="@user.Project_Id" />
-                                    <button type="submit" class="dropdown-item">Remove User</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
+            <div class="col-2 col-md-1 d-flex justify-content-end align-items-start">
+                <div class="dropdown">
+                    <button class="btn p-1 rounded-circle" style="background-color: #9476B4" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-three-dots"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <form method="post" asp-page-handler="DeleteUser">
+                                <input type="hidden" name="username" value="@user.Username" />
+                                <input type="hidden" name="projectId" value="@user.Project_Id" />
+                                <button type="submit" class="dropdown-item">Remove User</button>
+                            </form>
+                        </li>
+                    </ul>
                 </div>
             </div>
-        }
-    </div>
+        </div>
+    }
 
-    <form method="post">
-        <div class="row align-items-start">
-            <div class="col-md-8">
-                <input type="text" class="form-control rounded-pill px-3"
-                        name="username"  
-                        placeholder="Add new user here..."
-                        style="background-color: #FFCACA; border-color: #ffb6c1;">
+    <!-- Add user form -->
+    <form method="post" class="mt-4">
+        <div class="row g-2">
+            <div class="col-12">
+                <input type="text" class="form-control rounded-pill px-3 w-100"
+                       name="username"
+                       placeholder="Add new user here..."
+                       style="background-color: #FFCACA; border-color: #ffb6c1;">
             </div>
-            <div class="col-md-2">
+            <div class="col-12 col-md-6">
                 <select class="form-select w-100"
                         name="roleId"
                         style="background-color: #542C7E; color: white; border: none;">
@@ -90,12 +82,38 @@
                     <option value="4">Reporter</option>
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-12 col-md-6">
                 <button type="submit" class="btn text-white w-100"
-                        style="background-color: #542C7E; margin-bottom: 20px;">
+                        style="background-color: #542C7E;">
                     Add User
                 </button>
             </div>
         </div>
     </form>
 </div>
+
+<style>
+   
+    .form-select, .btn {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .rounded-pill {
+        border-radius: 1.5rem !important;
+    }
+
+    .dropdown-menu {
+        min-width: auto !important;
+    }
+
+    .dropdown button {
+        width: 100%;
+    }
+
+    .form-control {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+}
+</style>
