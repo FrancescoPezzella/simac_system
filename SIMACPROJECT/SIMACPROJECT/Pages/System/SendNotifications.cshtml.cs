@@ -1,0 +1,94 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using SIMACPROJECT.EmailSystem;
+using System.ComponentModel.DataAnnotations;
+
+namespace SIMACPROJECT.Pages.System
+{
+    public class SendNotificationModel : PageModel
+    {
+        private readonly DatabaseService _databaseService;
+        private readonly EmailService _emailService;
+
+        public int UserCount { get; private set; }
+
+        [TempData]
+        public string StatusMessage { get; set; }
+
+        [BindProperty]
+        [Required(ErrorMessage = "Subject is required")]
+        public string Subject { get; set; }
+
+        [BindProperty]
+        [Required(ErrorMessage = "Message content is required")]
+        public string Message { get; set; }
+
+        public SendNotificationModel(DatabaseService db, EmailService es)
+        {
+            _databaseService = db;
+            _emailService = es;
+        }
+
+        public async Task OnGetAsync()
+        {
+            var emails = await _databaseService.GetAllUserEmailsAsync();
+            UserCount = emails.Count;
+        }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            var emails = await _databaseService.GetAllUserEmailsAsync();
+            UserCount = emails.Count;
+
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
+            if (UserCount == 0)
+            {
+                StatusMessage = "No users found to notify.";
+                return RedirectToPage();
+            }
+
+            // Send emails in bulk
+            var (sent, failed) = await _emailService.SendBulkEmailAsync(emails, Subject, Message);
+
+            if (sent > 0 && failed.Count == 0)
+            {
+                StatusMessage = $"Success! Notification sent to all {sent} users.";
+            }
+            else if (sent > 0 && failed.Count > 0)
+            {
+                StatusMessage = $"Partial success: Sent to {sent} users. Failed to send to {failed.Count} users.";
+            }
+            else
+            {
+                StatusMessage = "Failed to send notifications. Check your email settings.";
+            }
+
+            return RedirectToPage();
+        }
+
+        public async Task<IActionResult> OnPostTestEmailAsync() //test email
+        {
+            string testEmail = "kseniia15@gmail.com";
+
+            bool result = await _emailService.SendEmailAsync(
+                testEmail,
+                "Test Notification from SIMAC Project",
+                "This is a test email to verify that the notification system is working correctly.");
+
+            if (result)
+            {
+                StatusMessage = $"Test email sent successfully to {testEmail}";
+            }
+            else
+            {
+                StatusMessage = $"Failed to send test email to {testEmail}. Check your email settings.";
+            }
+
+            return RedirectToPage();
+        }
+    }
+}
