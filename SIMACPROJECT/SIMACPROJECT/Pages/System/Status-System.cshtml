@@ -57,6 +57,16 @@
     </div>
 </div>
 
+<!-- API stubbing example -->
+<h2>CPU Usage</h2>
+
+<p>Timestamp: @Model.CpuData.Timestamp</p>
+<p>Usage: @Model.CpuData.UsagePercentage %</p>
+<p>Cores: @Model.CpuData.Cores</p>
+<p>Critical: @(Model.CpuData.Critical ? "Yes" : "No")</p>
+<br />
+<br />
+
 @section StatusStyles {
         <link rel="stylesheet" href="~/css/status-system.css" />
 }

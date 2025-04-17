@@ -15,8 +15,21 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
+
+var configuration = builder.Configuration;
+
+builder.Services.AddHttpClient<CpuUsageService>(client =>
+{
+    var baseUrl = configuration["StubApi:BaseUrl"];
+    client.BaseAddress = new Uri(baseUrl!);
+});
+
 // Repositories
 builder.Services.AddScoped<UserRepository>();
+
+// API Stubbing
+builder.Services.AddControllers();
+
 
 // Authentication services aka Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -67,5 +80,7 @@ app.Use(async (context, next) =>
 });
 
 app.MapRazorPages();
+
+app.MapControllers();
 
 app.Run();
