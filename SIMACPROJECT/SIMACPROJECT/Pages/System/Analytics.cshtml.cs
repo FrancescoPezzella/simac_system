@@ -5,11 +5,31 @@ namespace SIMACPROJECT.Pages.System
 {
     public class AnalyticsModel : PageModel
     {
-        private readonly Random _random = new Random();
+        private readonly HttpClient _httpClient;
+        private readonly IConfiguration _config;
 
-        public void OnGet()
+        public AnalyticsModel(HttpClient httpClient, IConfiguration config)
         {
+            _httpClient = httpClient;
+            _config = config;
         }
+
+        public async Task<JsonResult> OnGetMetricData(string metricType)
+        {
+            try
+            {
+                var apiUrl = _config["ApiEndpoints:Metrics"];
+                var response = await _httpClient.GetFromJsonAsync<dynamic>($"{apiUrl}/{metricType}");
+                return new JsonResult(response);
+            }
+            catch (Exception ex)
+            {
+                return new JsonResult(new { error = ex.Message });
+            }
+        }
+        /*
+         * 
+        private readonly Random _random = new Random();
         public JsonResult OnGetMetricData(string metricType)
         {
             // Generate time labels (reusable for all metrics)
@@ -88,6 +108,6 @@ namespace SIMACPROJECT.Pages.System
                 sum += value;
             }
             return sum / values.Length;
-        }
+        }*/
     }
 }

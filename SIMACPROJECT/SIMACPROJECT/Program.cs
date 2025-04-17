@@ -11,6 +11,9 @@ builder.Services.AddRazorPages();
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MyDbContext")));
 
+// API stubbing
+builder.Services.AddHttpClient();
+builder.Services.AddControllers();
 // Services
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
