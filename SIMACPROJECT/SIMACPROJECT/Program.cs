@@ -15,7 +15,15 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
-builder.Services.AddHttpClient<CpuUsageService>();
+
+var configuration = builder.Configuration;
+
+builder.Services.AddHttpClient<CpuUsageService>(client =>
+{
+    var baseUrl = configuration["StubApi:BaseUrl"];
+    client.BaseAddress = new Uri(baseUrl!);
+});
+
 
 // Repositories
 builder.Services.AddScoped<UserRepository>();

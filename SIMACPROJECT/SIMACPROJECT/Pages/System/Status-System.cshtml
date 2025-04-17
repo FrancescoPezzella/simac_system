@@ -57,6 +57,14 @@
     </div>
 </div>
 
+<h2>CPU Usage</h2>
+
+<p>Usage: @Model.CpuData.UsagePercentage %</p>
+<p>Timestamp: @Model.CpuData.Timestamp</p>
+<p>Cores: @Model.CpuData.Cores</p>
+<p>Critical: @(Model.CpuData.Critical ? "Yes" : "No")</p>
+<br />
+
 @section StatusStyles {
         <link rel="stylesheet" href="~/css/status-system.css" />
 }
