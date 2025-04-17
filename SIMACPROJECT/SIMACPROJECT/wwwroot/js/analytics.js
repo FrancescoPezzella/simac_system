@@ -13,7 +13,7 @@
 
 async function loadChartData(metricType) {
     try {
-        const response = await fetch(`?handler=MetricData&metricType=${metricType}`);
+        const response = await fetch(`/api/metrics/${metricType}`);
         if (!response.ok) throw new Error('Failed to load data');
 
         const result = await response.json();

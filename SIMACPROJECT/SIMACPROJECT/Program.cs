@@ -21,10 +21,6 @@ builder.Services.AddSingleton<EmailService>();
 // Repositories
 builder.Services.AddScoped<UserRepository>();
 
-// API Stubbing
-builder.Services.AddControllers();
-
-
 // Authentication services aka Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
