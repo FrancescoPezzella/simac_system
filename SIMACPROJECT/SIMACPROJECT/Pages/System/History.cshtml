@@ -35,26 +35,22 @@
         <thead>
             <tr>
                 <th>Activity</th>
-                <th>Reason</th>
+                <th>User</th>
                 <th>Time</th>
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>Maintenance</td>
-                <td>Server update</td>
-                <td>14:00 - 15:00 11/3/2025</td>
-            </tr>
-            <tr>
-                <td>Update</td>
-                <td>System upgrade</td>
-                <td>10:00 - 11:00 10/3/2025</td>
-            </tr>
-            <tr>
-                <td>Repair</td>
-                <td>Hardware fix</td>
-                <td>12:00 - 13:00 09/3/2025</td>
-            </tr>
+        @if (Model.Logs != null)
+        {
+            @foreach (var log in Model.Logs)
+            {
+                <tr>
+                    <td>@log.Action</td>
+                    <td>@log.Account_Id</td>
+                    <td>@log.LogTime</td>
+                </tr>
+            }
+        }
         </tbody>
     </table>
 </div>
