@@ -42,11 +42,11 @@ public class StatusMockDataService
         
         return statusMockData;
     }
+    private readonly Random _random = new Random();
     
     public double generateRandomPercentage()
     {
-        Random random = new Random();
-        return Math.Round(random.NextDouble() * 100, 2);
+        return Math.Round(_random.NextDouble() * 100, 2);
     }
 
     public List<string> GenerateRandomComments(double percentage)
@@ -55,32 +55,98 @@ public class StatusMockDataService
         
         if (percentage < 25)
         {
-            comments.Add("Low CPU Usage");    
+            comments.Add("Low Usage");    
             comments.Add("Low Temperature");    
             comments.Add("All good!");    
         }
         
         else if (percentage > 25 && percentage < 50)
         {
-            comments.Add("Moderate CPU Usage");    
+            comments.Add("Moderate Usage");    
             comments.Add("Medium Temperature");    
             comments.Add("All good!");    
         }
         
         else if (percentage > 50 && percentage < 75)
         {
-            comments.Add("High CPU Usage");    
+            comments.Add("High Usage");    
             comments.Add("Higher Temperature");    
             comments.Add("All good!");    
         }
         
         else if (percentage > 75)
         {
-            comments.Add("Extreme CPU Usage");    
+            comments.Add("Extreme Usage");    
             comments.Add("Very High Temperature");    
             comments.Add("ALERT!");    
         }
         
         return comments;
+    }
+
+    public List<StatusMockData> SortUsage(string parameter)
+    {
+        var mockDataObj = GetStatusMockData();
+        List<StatusMockData> sortedMockData = new List<StatusMockData>();
+
+        if (parameter == "very-high")
+        {
+            foreach (var obj in mockDataObj)
+            {
+                if (obj.Percentage > 75)
+                {
+                    sortedMockData.Add(obj);
+                }
+            }
+        }
+        else if (parameter == "high")
+        {
+            foreach (var obj in mockDataObj)
+            {
+                if (obj.Percentage > 50 && obj.Percentage < 75)
+                {
+                    sortedMockData.Add(obj);
+                }
+            }
+        }
+        else if (parameter == "medium")
+        {
+            foreach (var obj in mockDataObj)
+            {
+                if (obj.Percentage > 25 && obj.Percentage < 50)
+                {
+                    sortedMockData.Add(obj);
+                }
+            }
+        }
+        else
+        {
+            foreach (var obj in mockDataObj)
+            {
+                if (obj.Percentage < 25)
+                {
+                    sortedMockData.Add(obj);
+                }
+            }   
+        }
+        
+        return sortedMockData;
+    }
+    
+    public List<StatusMockData> SortAlphabetically(string parameter)
+    {
+        var mockDataObj = GetStatusMockData();
+        List<StatusMockData> sortedMockData = new List<StatusMockData>();
+
+        if (parameter == "asc")
+        {
+            sortedMockData = mockDataObj.OrderBy(x => x.Name).ToList();
+        }
+        else
+        {
+            sortedMockData = mockDataObj.OrderByDescending(x => x.Name).ToList();
+        }
+        
+        return sortedMockData;
     }
 }

@@ -8,7 +8,68 @@
 
 <h1 class="header">Current status of the system</h1>
 
-@if (Model.StatusMockData != null)
+<div class="d-flex justify-content-center align-items-center mb-4 gap-4">
+    <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            Usage
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+            <li>
+                <form method="post" asp-page-handler="Sort">
+                    <input type="hidden" name="sortType" value="usage" />
+                    <input type="hidden" name="parameter" value="very-high" />
+                    <button type="submit" class="dropdown-item">Very High</button>
+                </form>
+            </li>
+            <li>
+                <form method="post" asp-page-handler="Sort">
+                    <input type="hidden" name="sortType" value="usage" />
+                    <input type="hidden" name="parameter" value="high" />
+                    <button type="submit" class="dropdown-item">High</button>
+                </form>
+            </li>
+            <li>
+                <form method="post" asp-page-handler="Sort">
+                    <input type="hidden" name="sortType" value="usage" />
+                    <input type="hidden" name="parameter" value="medium" />
+                    <button type="submit" class="dropdown-item">Medium</button>
+                </form>
+            </li>
+            <li>
+                <form method="post" asp-page-handler="Sort">
+                    <input type="hidden" name="sortType" value="usage" />
+                    <input type="hidden" name="parameter" value="low" />
+                    <button type="submit" class="dropdown-item">Low</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            Alphabetically
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+            <li>
+                <form method="post" asp-page-handler="Sort">
+                    <input type="hidden" name="sortType" value="alpha" />
+                    <input type="hidden" name="parameter" value="asc" />
+                    <button type="submit" class="dropdown-item">A-Z</button>
+                </form>
+            </li>
+            <li>
+                <form method="post" asp-page-handler="Sort">
+                    <input type="hidden" name="sortType" value="alpha" />
+                    <input type="hidden" name="parameter" value="desc" />
+                    <button type="submit" class="dropdown-item">Z-A</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+@if (Model?.StatusMockData != null && Model.StatusMockData.Any())
 {
     <div class="cards-container">
         
@@ -29,17 +90,23 @@
         }
     </div> 
 }
+else
+{
+    <p class="text-danger">TEOOOOO</p>
+}
 
+
+@* THIS IS COMMENTED TEMPORARILY *@
 <!-- API stubbing example -->
-<h2>CPU Usage</h2>
 
+<!-- <h2>CPU Usage</h2>
 <p>Timestamp: @Model.CpuData.Timestamp</p>
 <p>Usage: @Model.CpuData.UsagePercentage %</p>
 <p>Cores: @Model.CpuData.Cores</p>
 <p>Critical: @(Model.CpuData.Critical ? "Yes" : "No")</p>
 <br />
-<br />
+<br /> -->
 
 @section StatusStyles {
-        <link rel="stylesheet" href="~/css/status-system.css" />
+        <link rel="stylesheet" href="~/css/status.css"/>
 }

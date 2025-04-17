@@ -3,7 +3,7 @@
     let path = window.location.pathname; // Get current page URL
 
     // Define URL patterns for each tab
-    if (path.includes("Status-System")) {
+    if (path.includes("Status")) {
         buttons[0].classList.add("active");
     } else if (path.includes("Roles")) {
         buttons[1].classList.add("active");
@@ -19,7 +19,7 @@ function switchTab(index) {
     localStorage.setItem("activeTab", index); 
     switch (index) {
         case 0:
-            window.location.href = "/System/Status-System"; 
+            window.location.href = "/System/Status"; 
             break;
         case 1:
             window.location.href = "/System/Roles";
