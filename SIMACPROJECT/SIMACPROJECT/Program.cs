@@ -24,12 +24,6 @@ builder.Services.AddHttpClient<CpuUsageService>(client =>
     client.BaseAddress = new Uri(baseUrl!);
 });
 
-//builder.Services.AddHttpClient<CpuUsageService>(client =>
-//{
-//    client.BaseAddress = new Uri("https://localhost:7146");
-//});
-
-
 // Repositories
 builder.Services.AddScoped<UserRepository>();
 
