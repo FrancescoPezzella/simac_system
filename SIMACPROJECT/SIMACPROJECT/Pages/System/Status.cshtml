@@ -1,0 +1,45 @@
+@page
+@using Org.BouncyCastle.Crypto.Engines
+@model SIMACPROJECT.Pages.System.Status
+@{
+    ViewData["Title"] = "System";
+    Layout = "Shared/_LayoutSystem";
+}
+
+<h1 class="header">Current status of the system</h1>
+
+@if (Model.StatusMockData != null)
+{
+    <div class="cards-container">
+        
+        @foreach (var status in Model.StatusMockData)
+        {
+            <div class="card">
+                <div class="card-title">@status.Name</div>
+                <div class="stats-info">
+                    <div class="round-stat-bar">@status.Percentage%</div>
+                    <ul class="info-list">
+                        @foreach (var comment in status.Comments)
+                        {
+                            <li>@comment</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    </div> 
+}
+
+<!-- API stubbing example -->
+<h2>CPU Usage</h2>
+
+<p>Timestamp: @Model.CpuData.Timestamp</p>
+<p>Usage: @Model.CpuData.UsagePercentage %</p>
+<p>Cores: @Model.CpuData.Cores</p>
+<p>Critical: @(Model.CpuData.Critical ? "Yes" : "No")</p>
+<br />
+<br />
+
+@section StatusStyles {
+        <link rel="stylesheet" href="~/css/status-system.css" />
+}

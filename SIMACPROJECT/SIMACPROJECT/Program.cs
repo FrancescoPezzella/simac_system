@@ -18,6 +18,7 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
+builder.Services.AddSingleton<StatusMockDataService>();
 
 var configuration = builder.Configuration;
 
