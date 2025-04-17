@@ -17,9 +17,17 @@ async function loadChartData(metricType) {
         if (!response.ok) throw new Error('Failed to load data');
 
         const result = await response.json();
+        document.getElementById('chart-error').classList.add('d-none');
         renderChart(result);
-    } catch (error) {
+    }
+    catch (error) {
         console.error('Javascript error:', error);
+
+        // Show error message
+        const errorDiv = document.getElementById('chart-error');
+        errorDiv.textContent = `Simulating errors: Unable to load ${metricType} data. Showing fallback (This is intentional)`;
+        errorDiv.classList.remove('d-none');
+
         renderChart({
             labels: generateTimeLabels(),
             data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // Zero data as fallback

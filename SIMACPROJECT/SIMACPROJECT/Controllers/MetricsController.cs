@@ -12,6 +12,12 @@ namespace SIMACPROJECT.Controllers
         [HttpGet("{metricType}")]
         public IActionResult Get(string metricType)
         {
+            // This would add errors, but we need to design fail cases for these errors first
+            if (_random.Next(1, 11) > 8)  // 20% chance of failure
+            {
+                return StatusCode(500, new { error = "Internal Server Error" });
+            }
+
             var labels = GenerateTimeLabels();
             var (data, unit) = GetMetricData(metricType);
 
@@ -53,7 +59,7 @@ namespace SIMACPROJECT.Controllers
             var data = new int[10];
             for (int i = 0; i < 10; i++)
             {
-                data[i] = _random.Next(1, 101); // 1-100%
+                data[i] = _random.Next(5, 101); // 5-100%
             }
             return data;
         }
@@ -61,9 +67,11 @@ namespace SIMACPROJECT.Controllers
         private int[] GenerateTemperatureData()
         {
             var data = new int[10];
+            int baseTemp = 10;  // Average temperature 10°C
             for (int i = 0; i < 10; i++)
             {
-                data[i] = _random.Next(0, 101); // 0-100°C
+                // Adding a random fluctuation of -3 to +3 degrees
+                data[i] = baseTemp + _random.Next(-3, 4);
             }
             return data;
         }

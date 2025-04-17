@@ -4,6 +4,9 @@
     ViewData["Title"] = "Analytics";
     Layout = "Shared/_LayoutSystem";
 }
+@{
+    var message = ViewData["Message"]?.ToString();
+}
 
 <div class="container mt-4">
     <div class="card shadow-sm">
@@ -25,6 +28,20 @@
             </div>
         </div>
         <div class="card-body">
+            <!-- Display page class messages -->
+            @if (!string.IsNullOrWhiteSpace(message))
+            {
+                <div class="alert alert-success mt-2" role="alert">@message</div>
+            }
+            else if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger mt-2">
+                    @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
+                </div>
+            }
+            <!-- Display javascript messages -->
+            <div id="chart-error" class="alert alert-danger mt-3 d-none"></div>
+
             <div class="chart-container" style="position: relative; height:400px; width:100%">
                 <canvas id="lineChart"></canvas>
             </div>
