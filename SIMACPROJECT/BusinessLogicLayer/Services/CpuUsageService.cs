@@ -20,7 +20,11 @@ namespace BusinessLogicLayer.Services
             if (!response.IsSuccessStatusCode) return null;
 
             var json = await response.Content.ReadAsStringAsync();
-            return JsonSerializer.Deserialize<CpuUsageViewModel>(json);
+            return JsonSerializer.Deserialize<CpuUsageViewModel>(json, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+
         }
     }
 }
