@@ -18,6 +18,10 @@ builder.Services.AddSingleton<EmailService>();
 // Repositories
 builder.Services.AddScoped<UserRepository>();
 
+// API Stubbing
+builder.Services.AddControllers();
+
+
 // Authentication services aka Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -67,5 +71,7 @@ app.Use(async (context, next) =>
 });
 
 app.MapRazorPages();
+
+app.MapControllers();
 
 app.Run();
