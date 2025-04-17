@@ -15,6 +15,8 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
+builder.Services.AddHttpClient<CpuUsageService>();
+
 // Repositories
 builder.Services.AddScoped<UserRepository>();
 
