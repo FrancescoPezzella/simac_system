@@ -18,6 +18,15 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
+
+var configuration = builder.Configuration;
+
+builder.Services.AddHttpClient<CpuUsageService>(client =>
+{
+    var baseUrl = configuration["StubApi:BaseUrl"];
+    client.BaseAddress = new Uri(baseUrl!);
+});
+
 // Repositories
 builder.Services.AddScoped<UserRepository>();
 

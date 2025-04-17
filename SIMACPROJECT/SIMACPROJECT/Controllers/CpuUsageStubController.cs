@@ -12,7 +12,7 @@ namespace SIMACPROJECT.Controllers
         {
             var cpuData = new
             {
-                TimeStamp = DateTime.Now,
+                Timestamp = DateTime.Now,
                 UsagePercentage = 68.5,
                 Cores = 4,
                 Critical = false
