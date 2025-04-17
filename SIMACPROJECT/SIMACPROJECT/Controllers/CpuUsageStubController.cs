@@ -4,7 +4,7 @@ namespace SIMACPROJECT.Controllers
 {
 
     [ApiController]
-    [Route("api/[put_controler_here_baby]")]
+    [Route("api/[controller]")]
     public class CpuUsageStubController : ControllerBase
     {
         [HttpGet]
