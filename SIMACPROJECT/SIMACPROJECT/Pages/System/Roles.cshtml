@@ -40,13 +40,13 @@
         {
             <div class="row border-bottom py-2">
                 <div class="col-12 col-sm-4">
-                    <span class="d-inline d-sm-none mobile-title-text">User:</span> @user.Username
+                    <span class="d-inline d-sm-none mobile-title-text">User:</span> @user.Account.Username
                 </div>
                 <div class="col-12 col-sm-4">
-                    <span class="d-inline d-sm-none mobile-title-text">Project:</span> @user.ProjectName
+                    <span class="d-inline d-sm-none mobile-title-text">Project:</span> "Default Project"
                 </div>
                 <div class="col-10 col-sm-3">
-                    <span class="d-inline d-sm-none mobile-title-text">Role:</span> @user.RoleName
+                    <span class="d-inline d-sm-none mobile-title-text">Role:</span> @user.Role.Name
                 </div>
                 <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
                     <div class="dropdown">
@@ -56,7 +56,7 @@
                         <ul class="dropdown-menu">
                             <li>
                                 <form method="post" asp-page-handler="DeleteUser">
-                                    <input type="hidden" name="username" value="@user.Username" />
+                                    <input type="hidden" name="username" value="@user.Account.Username" />
                                     <input type="hidden" name="projectId" value="@user.Project_Id" />
                                     <button type="submit" class="dropdown-item">Remove User</button>
                                 </form>

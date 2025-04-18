@@ -21,7 +21,28 @@ function sortTable(tableId, columnIndex, headerId) {
         const aValue = aCell ? aCell.textContent.trim().toLowerCase() : '';
         const bValue = bCell ? bCell.textContent.trim().toLowerCase() : '';
 
-        return isAscending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+        if (columnIndex === 2) {
+            // Change this if more roles are added
+            const roleOrder = {
+                'role: administrator': 1,
+                'role: simacadministrator': 2,
+                'role: developer': 3,
+                'role: reporter': 4
+            };
+
+            // Get the priority for each value (default to high number if not found)
+            const aPriority = roleOrder[aValue] || 99;
+            const bPriority = roleOrder[bValue] || 99;
+
+            console.log(`Role comparison: 
+                "${aValue}" (priority ${aPriority}) vs 
+                "${bValue}" (priority ${bPriority})`);
+
+            return isAscending ? aPriority - bPriority : bPriority - aPriority;
+        }
+        else {
+            return isAscending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+        }
     });
 
     // Update sorted state
