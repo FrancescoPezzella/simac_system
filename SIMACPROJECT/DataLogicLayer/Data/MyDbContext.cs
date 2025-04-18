@@ -13,6 +13,7 @@ namespace DataAccessLayer.Data
         public DbSet<AccountModel> Account { get; set; }
         public DbSet<RoleManagerModel> RoleManager { get; set; }
         public DbSet<RoleModel> Role { get; set; }
+        public DbSet<LogModel> Log { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -43,6 +44,14 @@ namespace DataAccessLayer.Data
                     .HasForeignKey(a => a.Project_Id)
                     .OnDelete(DeleteBehavior.Cascade);*/
             });
+            
+            modelBuilder.Entity<LogModel>()
+                .HasOne(l => l.Account)
+                .WithMany() // Adjust with `.WithMany(a => a.Logs)` if you want a collection in AccountModel
+                .HasForeignKey(l => l.Account_Id)
+                .OnDelete(DeleteBehavior.Cascade);
+
+
 
             // Add this if we want to add Custom Roles, then it needs to be adjusted also of course
             //modelBuilder.Entity<AppRoleModel>()

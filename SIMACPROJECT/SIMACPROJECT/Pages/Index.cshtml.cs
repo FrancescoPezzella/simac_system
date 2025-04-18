@@ -37,7 +37,7 @@ namespace SIMACPROJECT.Pages
                 return RedirectToPage("/Account/LogIn");
             }
 
-            return RedirectToPage("/System/Status-System");
+            return RedirectToPage("/System/Status");
         }
     }
 }
