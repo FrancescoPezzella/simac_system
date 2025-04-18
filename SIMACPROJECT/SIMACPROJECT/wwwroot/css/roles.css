@@ -15,3 +15,11 @@
 .dropdown button {
     width: 100%;
 }
+
+.mobile-title-text {
+    font-weight: 600;
+}
+
+.column-custom {
+    cursor: pointer;
+}
