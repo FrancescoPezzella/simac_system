@@ -20,25 +20,30 @@ namespace SIMACPROJECT.Pages.System
             _dbContext = dbContext;
         }
 
+        private List<RoleManagerDTO> LoadUsersWithRoles()
+        {
+            return _dbContext.RoleManager
+                .Select(g => new RoleManagerDTO
+                {
+                    User_Id = g.User_Id,
+                    Username = g.Account.Username,
+                    Role_Id = g.Role_Id,
+                    RoleName = g.Role.Name,
+                    Project_Id = g.Project_Id,
+                    ProjectName = "Default Project"
+                })
+                .ToList();
+        }
+
         public void OnGet()
         {
             try
             {
-                AllUsersWithRoles = _dbContext.RoleManager
-                    .Select(g => new RoleManagerDTO
-                    {
-                        User_Id = g.User_Id,
-                        Username = g.Account.Username,
-                        Role_Id = g.Role_Id,
-                        RoleName = g.Role.Name,
-                        Project_Id = g.Project_Id,
-                        ProjectName = "Default Project" // Change later if we have more projects
-                    })
-                    .ToList();
+                AllUsersWithRoles = LoadUsersWithRoles();
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError(string.Empty, $"Error (Are you connected to a Database?): {ex}");
+                TempData["Error"] = $"Error (Are you connected to a Database?): {ex}";
             }
         }
 
@@ -46,8 +51,9 @@ namespace SIMACPROJECT.Pages.System
         {
             if (roleId <= 0)
             {
-                ModelState.AddModelError(string.Empty, "Please select a valid role");
-                return Page();
+                TempData["Error"] = "Please select a valid role";
+                AllUsersWithRoles = LoadUsersWithRoles();
+                return RedirectToPage();
             }
 
             // Find the user by the entered username
@@ -58,8 +64,9 @@ namespace SIMACPROJECT.Pages.System
 
             if (user == null)
             {
-                ModelState.AddModelError(string.Empty, $"User '{username}' not found.");
-                return Page();
+                TempData["Error"] = $"User '{username}' not found.";
+                AllUsersWithRoles = LoadUsersWithRoles();
+                return RedirectToPage();
             }
 
             using (var transaction = _dbContext.Database.BeginTransaction())
@@ -88,16 +95,16 @@ namespace SIMACPROJECT.Pages.System
 
                     _dbContext.SaveChanges();
                     transaction.Commit();
-                    return RedirectToPage("/System/Roles");
+                    return RedirectToPage();
                 }
                 catch (Exception ex)
                 {
                     transaction.Rollback();
-                    ModelState.AddModelError(string.Empty, $"Transaction error: {ex}");
+                    TempData["Error"] = $"Transaction error: {ex}";
+                    AllUsersWithRoles = LoadUsersWithRoles();
+                    return RedirectToPage();
                 }
             }
-
-            return Page();
         }
 
         public IActionResult OnPostDeleteUser(string username, int projectId)
@@ -108,8 +115,9 @@ namespace SIMACPROJECT.Pages.System
 
             if (user == null)
             {
-                ModelState.AddModelError(string.Empty, "User not found");
-                return Page();
+                TempData["Error"] = $"User '{username}' not found.";
+                AllUsersWithRoles = LoadUsersWithRoles();
+                return RedirectToPage();
             }
 
             using (var transaction = _dbContext.Database.BeginTransaction())
@@ -125,22 +133,22 @@ namespace SIMACPROJECT.Pages.System
                         _dbContext.RoleManager.Remove(roleAssignment);
                         _dbContext.SaveChanges();
                         transaction.Commit();
-                        return RedirectToPage("/System/Roles");
                     }
                     else
                     {
-                        ModelState.AddModelError(string.Empty, "Role assignment not found");
+                        TempData["Error"] = "Role assignment not found";
                         transaction.Rollback();
                     }
+                    return RedirectToPage();
                 }
                 catch (Exception ex)
                 {
                     transaction.Rollback();
-                    ModelState.AddModelError(string.Empty, $"Error removing user: {ex.Message}");
+                    TempData["Error"] = $"Error removing user: {ex.Message}";
+                    AllUsersWithRoles = LoadUsersWithRoles();
+                    return RedirectToPage();
                 }
             }
-
-            return Page();
         }
     }
 }

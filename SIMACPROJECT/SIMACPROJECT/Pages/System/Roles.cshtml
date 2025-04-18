@@ -4,9 +4,6 @@
     ViewData["Title"] = "Manage Roles";
     Layout = "Shared/_LayoutSystem";
 }
-@{
-    var message = ViewData["Message"]?.ToString();
-}
 
 <h1 class="text-black fw-bold p-2">Manage Roles</h1>
 <div class="container-fluid px-2" style="background-color: #FFE7D9;">
@@ -19,15 +16,13 @@
     </div>
 
     <!-- Display messages -->
-    @if (!string.IsNullOrWhiteSpace(message))
+    @if (TempData["Error"] != null)
     {
-        <div class="alert alert-success mt-2" role="alert">@message</div>
+        <div class="alert alert-danger mt-2">@TempData["Error"]</div>
     }
-    else if (!ViewData.ModelState.IsValid)
+    @if (TempData["Success"] != null)
     {
-        <div class="alert alert-danger mt-2">
-            @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
-        </div>
+        <div class="alert alert-success mt-2">@TempData["Success"]</div>
     }
 
     <!-- Users list -->
