@@ -176,7 +176,7 @@
 
         if (result.success) {
             alert(result.message);
-            localStorage.Clear();
+            localStorage.clear();
             document.querySelectorAll(".username-btn.active").forEach(btn => btn.classList.remove("active"));
         } else {
             alert("Error: " + result.message);
