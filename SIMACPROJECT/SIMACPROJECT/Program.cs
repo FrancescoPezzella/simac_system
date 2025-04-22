@@ -1,9 +1,12 @@
+using BusinessLogicLayer.Interfaces;
 using BusinessLogicLayer.Services;
 using BusinessLogicLayer.Services.EmailServices;
 using DataAccessLayer.Data;
 using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using SIMACPROJECT.Hubs;
+using SIMACPROJECT.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +22,17 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddSingleton<StatusMockDataService>();
+
+//builder.Services.AddSingleton<NotificationService>();
+//builder.Services.AddSignalR();
+//builder.Services.AddScoped<INotificationBroadcaster, SignalRNotificationBroadcaster>();
+//builder.Services.AddScoped<NotificationService>();
+//builder.Services.AddHostedService<FixedNotificationService>(); // Register the hosted service
+builder.Services.AddSignalR(); // Register SignalR
+builder.Services.AddHostedService<FixedNotificationService>(); // Register the hosted service
+builder.Services.AddSingleton<INotificationBroadcaster, SignalRNotificationBroadcaster>(); // Add your broadcaster service
+builder.Services.AddSingleton<NotificationService>(); // Register the NotificationService (handles adding and broadcasting notifications)
+
 
 var configuration = builder.Configuration;
 
@@ -81,6 +95,7 @@ app.Use(async (context, next) =>
 });
 
 app.MapRazorPages();
+app.MapHub<NotificationHub>("/notificationHub");
 
 app.MapControllers();
 

@@ -53,6 +53,7 @@
             @RenderBody()
         </main>
     </div>
+    <div id="toastContainer" style="position: fixed; top: 90px; right: 20px; z-index: 1000;"></div>
 
     <partial name="_BottomNav" />
 
@@ -60,6 +61,29 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/bottom-nav.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/notifications.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script>
+        // Make sure the SignalR connection persists across pages
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/notificationHub") // Make sure the Hub URL is correct
+            .build();
+
+        // Start the connection when the page is loaded
+        connection.start()
+            .then(() => {
+                console.log("SignalR connected.");
+            })
+            .catch(err => console.error("Error while starting connection: " + err));
+
+        // Listen for 'ReceiveNotification' event
+        connection.on("ReceiveNotification", function (message) {
+            showToast(message); // Show the message as a toast pop-up
+        });
+
+    </script>
+
+
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

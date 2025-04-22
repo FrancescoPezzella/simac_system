@@ -1,0 +1,22 @@
+﻿@page
+@model SIMACPROJECT.Pages.System.NotificationsModel
+@{
+	ViewData["Title"] = "Notifications";
+
+}
+<h2>Notifications</h2>
+
+<form method="get">
+    <label for="dateFilter">Filter by date:</label>
+    <input type="date" name="dateFilter" value="@Model.DateFilter?.ToString("yyyy-MM-dd")" />
+    <button type="submit">Filter</button>
+</form>
+
+<ul>
+    @foreach (var notification in Model.Notifications)
+    {
+        <li>
+            <strong>@notification.Timestamp.ToString("g")</strong> - @notification.Message
+        </li>
+    }
+</ul>

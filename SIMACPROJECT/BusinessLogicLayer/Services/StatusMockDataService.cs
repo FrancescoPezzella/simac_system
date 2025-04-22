@@ -1,9 +1,16 @@
+using BusinessLogicLayer.Interfaces;
 using BusinessLogicLayer.Models;
 
 namespace BusinessLogicLayer.Services;
 
 public class StatusMockDataService
 {
+    private readonly NotificationService _notificationService;
+    public StatusMockDataService(NotificationService notificationService)
+    {
+        _notificationService = notificationService;
+    }
+
     public List<StatusMockData> GetStatusMockData()
     {
         List<StatusMockData> statusMockData = new List<StatusMockData>();
@@ -39,7 +46,21 @@ public class StatusMockDataService
             Percentage = percentage,
             Comments = GenerateRandomComments(percentage)
         });
-        
+
+        // Check for "ALERT!" in the comments and add to the notifications list
+        foreach (var status in statusMockData)
+        {
+            foreach (var comment in status.Comments)
+            {
+                if (comment.Contains("ALERT", StringComparison.OrdinalIgnoreCase)) // Case insensitive match
+                {
+                    // Add an automatic notification to the list
+                    string alertMessage = $"ALERT: {status.Name} - {comment}";
+                    _notificationService.AddNotification(alertMessage);
+                }
+            }
+        }
+
         return statusMockData;
     }
     private readonly Random _random = new Random();
