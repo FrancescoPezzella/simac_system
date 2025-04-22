@@ -22,5 +22,27 @@ namespace BusinessLogicLayer.Services.EmailServices
             //Debug.WriteLine(emails.ToList()[0]);
             return emails.ToList();
         }
+        
+        public async Task<List<string>> GetAllUsernamesAsync()
+        {
+            using var connection = new SqlConnection(_connectionString);
+            await connection.OpenAsync();
+
+            var usernames = await connection.QueryAsync<string>(
+                "SELECT Username FROM Account");
+            return usernames.ToList();
+        }
+        
+        public async Task<List<string>> GetEmailsByUsernamesAsync(List<string> usernames)
+        {
+            using var connection = new SqlConnection(_connectionString);
+            await connection.OpenAsync();
+
+            var emails = await connection.QueryAsync<string>(
+                "SELECT Email FROM Account WHERE Username IN @Usernames",
+                new { Usernames = usernames });
+
+            return emails.ToList();
+        }
     }
 }

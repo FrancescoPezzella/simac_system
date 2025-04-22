@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 using BusinessLogicLayer.Services.EmailServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Text.Json;
+using System.IO;
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -22,6 +24,7 @@ namespace SIMACPROJECT.Pages.System
         [BindProperty]
         [Required(ErrorMessage = "Message content is required")]
         public string Message { get; set; }
+        public List<string> Usernames { get; private set; }
 
         public SendNotificationModel(DatabaseService db, EmailService es)
         {
@@ -33,6 +36,7 @@ namespace SIMACPROJECT.Pages.System
         {
             var emails = await _databaseService.GetAllUserEmailsAsync();
             UserCount = emails.Count;
+            Usernames = await _databaseService.GetAllUsernamesAsync();
         }
 
         public async Task<IActionResult> OnPostAsync()
@@ -89,6 +93,38 @@ namespace SIMACPROJECT.Pages.System
             }
 
             return RedirectToPage();
+        }
+
+        public async Task<IActionResult> OnPostSendEmailToSpecificUsers()
+        {
+            using var reader = new StreamReader(Request.Body);
+            var body = await reader.ReadToEndAsync();
+            var selectedUsernames = JsonSerializer.Deserialize<List<string>>(body);
+
+            if (selectedUsernames == null || !selectedUsernames.Any())
+            {
+                return new JsonResult(new { success = false, message = "No users selected." });
+            }
+
+            var emails = await _databaseService.GetEmailsByUsernamesAsync(selectedUsernames);
+
+            var (sent, failed) = await _emailService.SendBulkEmailAsync(emails,"Test Subject" , "Test Message");
+
+            string resultMessage;
+            if (sent > 0 && failed.Count == 0)
+            {
+                resultMessage = $"Emails successfully sent to {sent} users.";
+            }
+            else if (sent > 0)
+            {
+                resultMessage = $"Sent to {sent} users, failed for {failed.Count}.";
+            }
+            else
+            {
+                resultMessage = "No emails were sent.";
+            }
+
+            return new JsonResult(new { success = true, message = resultMessage });
         }
     }
 }
