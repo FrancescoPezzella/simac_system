@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using BusinessLogicLayer.Validations;
+using PhoneNumbers;
 
 namespace BusinessLogicLayer.Models
 {
@@ -13,6 +14,10 @@ namespace BusinessLogicLayer.Models
         [StringLength(100, ErrorMessage = "Email cannot exceed 100 characters.")]
         [EmailFormat]
         public string Email { get; set; }
+
+        [Required(ErrorMessage = "Phone number is required.")]
+        [PhoneNumberFormat]
+        public string PhoneNumber { get; set; }
 
         [Required(ErrorMessage = "Password is required.")]
         [MinLength(8, ErrorMessage = "Password must be at least 8 characters long.")]

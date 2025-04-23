@@ -60,11 +60,20 @@ public class SignUpModel : PageModel
             return Page();
         }
 
+        var existingPhoneNumber = myDbContext.Account
+            .FirstOrDefault(p => p.PhoneNumber == AddNewUserRequest.PhoneNumber);
+
+        if (existingPhoneNumber != null)
+        {
+            ModelState.AddModelError(string.Empty, "This phone number has already been used.");
+            return Page();
+        }
         // Convert ViewModel to DomainModel
         var usersDomainModel = new AccountModel
         {
             Username = AddNewUserRequest.Username,
             Email = AddNewUserRequest.Email,
+            PhoneNumber = AddNewUserRequest.PhoneNumber,
             Password = hashedPassword
         };
 
