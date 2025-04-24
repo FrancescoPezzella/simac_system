@@ -20,11 +20,13 @@ namespace SIMACPROJECT.Pages.System
 
         public async Task OnGetAsync(string time, string activity)
         {
+            // Aplică filtrarea pe baza activității și a datei
             FilterTime = time;
             FilterActivity = activity;
 
             var logsQuery = _logRepository.GetAllLogsAsync().Result.AsQueryable();
 
+            // Filtrare după timp (dacă este selectat un filtru de timp)
             if (!string.IsNullOrEmpty(time))
             {
                 if (DateTime.TryParse(time, out DateTime parsedDate))
@@ -33,24 +35,21 @@ namespace SIMACPROJECT.Pages.System
                 }
             }
 
+            // Filtrare după activitate (dacă este selectat un filtru de activitate)
             if (!string.IsNullOrEmpty(activity))
             {
                 logsQuery = logsQuery.Where(log => log.Action.Equals(activity, StringComparison.OrdinalIgnoreCase));
             }
 
+            // Obține logurile filtrate
             Logs = logsQuery.ToList();
 
+            // Dacă nu există loguri, afișează un mesaj corespunzător
             if (!Logs.Any())
             {
-                await _logRepository.AddLogAsync("Maintanence", 1);
-                await _logRepository.AddLogAsync("Repair", 2);
-                await _logRepository.AddLogAsync("Update", 3);
-                await _logRepository.AddLogAsync("Upgrade", 4);
-                await _logRepository.AddLogAsync("User 5 Logged in", 5);
-                await _logRepository.AddLogAsync("User 6 logged out", 6);
-
-                Logs = await _logRepository.GetAllLogsAsync();
+                ViewData["NoLogsMessage"] = "No logs found for the selected filters."; // Mesajul pentru utilizator
             }
         }
+
     }
-}
+    }
