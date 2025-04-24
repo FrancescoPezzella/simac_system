@@ -4,6 +4,7 @@ using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using BusinessLogicLayer.Services;
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -11,16 +12,19 @@ namespace SIMACPROJECT.Pages.System
     public class RolesModel : PageModel
     {
         private readonly MyDbContext _dbContext;
+        private readonly UserService _userService;
+        public string role { get; private set; }
 
         private RoleManagerDTO AppRoleManagerDTO { get; set; } = new RoleManagerDTO();
         public List<RoleManagerDTO> AllUsersWithRoles { get; set; } = new List<RoleManagerDTO>();
 
-        public RolesModel(MyDbContext dbContext)
+        public RolesModel(MyDbContext dbContext, UserService userService)
         {
             _dbContext = dbContext;
+            _userService = userService;
         }
 
-        public void OnGet()
+        public async Task<IActionResult> OnGet()
         {
             try
             {
@@ -40,6 +44,18 @@ namespace SIMACPROJECT.Pages.System
             {
                 ModelState.AddModelError(string.Empty, $"Error (Are you connected to a Database?): {ex}");
             }
+
+            var username = User.Identity?.Name;
+
+            role = await _userService.GetRoleFromUsernameAsync(username);
+            
+            if (role == "Administrator" || role == "SimacAdministrator")
+            {
+                return Page();
+            }
+
+            return RedirectToPage("/Index");
+
         }
 
         public IActionResult OnPost(string username, int roleId)
