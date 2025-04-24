@@ -14,9 +14,13 @@ namespace SIMACPROJECT.Services
             _hubContext = hubContext;
         }
 
-        public Task SendNotificationAsync(string message)
+        //public Task SendNotificationAsync(string message)
+        //{
+        //    return _hubContext.Clients.All.SendAsync("ReceiveNotification", message);
+        //}
+        public async Task SendNotificationAsync(string message)
         {
-            return _hubContext.Clients.All.SendAsync("ReceiveNotification", message);
+            await _hubContext.Clients.All.SendAsync("ReceiveNotification", "Notification", message);
         }
     }
 }

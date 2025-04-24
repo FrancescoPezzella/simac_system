@@ -1,9 +1,8 @@
 ﻿@page
 @model SIMACPROJECT.Pages.System.NotificationsModel
 @{
-	ViewData["Title"] = "Notifications";
+    ViewData["Title"] = "Notifications";
     Layout = "Shared/_LayoutSystem";
-
 }
 <h2>Notifications</h2>
 
@@ -13,16 +12,24 @@
     <button type="submit" class="btn btn-primary">Filter</button>
 </form>
 
-<ul>
+<ul class="list-unstyled">
     @foreach (var notification in Model.Notifications)
     {
-        <li>
-            <strong>@notification.Timestamp.ToString("g")</strong> - @notification.Message
+        <li class="d-flex justify-content-between align-items-center border-bottom py-2">
+            <div>
+                <strong>@notification.Timestamp.ToString("g")</strong> - @notification.Message
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm @(notification.IsRead ? "btn-outline-secondary" : "btn-secondary")">
+                    Unread
+                </button>
+                <button type="button" class="btn btn-sm @(notification.IsRead ? "btn-success" : "btn-outline-success")">
+                    Read
+                </button>
+            </div>
         </li>
     }
 </ul>
 
-
 <link rel="stylesheet" href="~/css/notifications.css" />
 <script src="~/js/notifications.js"></script>
-
