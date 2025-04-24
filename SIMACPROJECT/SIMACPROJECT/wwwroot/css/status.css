@@ -2,7 +2,7 @@
 .header {
     text-align: center;
     font-size: 3rem;
-    color: #2B4A73;
+    color: #2B4A73; /* Dark blue */
     margin-bottom: 2rem;
 }
 
@@ -14,6 +14,7 @@
     justify-items: center;
     align-items: center;
     grid-gap: 2rem;
+    background-color: #F8FAFC; /* Very light blue-white */
 }
 
 /* Individual card styling */
@@ -23,21 +24,20 @@
     display: flex;
     flex-direction: column;
     border-radius: 1rem;
-    background-color: #FFFFFF;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #FFFFFF; /* Pure white */
+    box-shadow: 0 4px 6px rgba(43, 74, 115, 0.1); /* Blue-ish shadow */
 }
 
 /* Title of each card */
 .card-title {
     text-align: center;
-    background: #6F4F96; 
+    background: #4A569D; /* Dark blue-purple */
     color: white;
     font-size: 1.7rem;
     border-top-left-radius: 1rem;
     border-top-right-radius: 1rem;
     padding: 1rem;
 }
-
 
 .stats-info {
     display: flex;
@@ -46,32 +46,60 @@
     align-items: center;
 }
 
-
 .round-stat-bar {
     height: 10rem;
     width: 10rem;
     border-radius: 50%;
-    border: 20px solid #F5C6B0; 
+    border: 20px solid #D1E0FF; /* Very light blue */
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-    .round-stat-bar .percentage {
-        font-size: 2rem;
-        color: #2B4A73; 
-    }
+.round-stat-bar .percentage {
+    font-size: 2rem;
+    color: #2B4A73; /* Dark blue */
+}
 
 /* Info list below each round stat bar */
 .info-list {
     font-size: 1.4rem;
     margin-top: 1.5rem;
-    color: #2B4A73; 
+    color: #2B4A73; /* Dark blue */
 }
 
-    .info-list li {
-        margin-bottom: 0.5rem;
-    }
+.info-list li {
+    margin-bottom: 0.5rem;
+}
+
+/* Circular progress bar styles */
+.round-stat-bar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#4A569D var(--percentage), #D1E0FF var(--percentage)); /* Dark purple-blue to light blue */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    position: relative;
+}
+
+.round-stat-bar::before {
+    content: attr(data-percentage) "%";
+    position: absolute;
+    font-weight: bold;
+    color: #2B4A73; /* Dark blue */
+}
+
+.round-stat-bar.empty {
+    background: #750dc2; /* Light blue */
+    color: #2B4A73; /* Dark blue */
+}
+
+.round-stat-bar {
+    transition: --percentage 0.5s ease;
+}
 
 /* Add responsiveness */
 @media (max-width: 768px) {
@@ -82,32 +110,4 @@
     .card {
         width: 95%;
     }
-}
-
-.round-stat-bar {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: conic-gradient(#4CAF50 var(--percentage), #e0e0e0 var(--percentage));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 15px;
-    position: relative;
-}
-
-    .round-stat-bar::before {
-        content: attr(data-percentage) "%";
-        position: absolute;
-        font-weight: bold;
-        color: #333;
-    }
-
-    .round-stat-bar.empty {
-        background: #e0e0e0;
-        color: #333;
-    }
-
-    .round-stat-bar {
-    transition: --percentage 0.5s ease;
 }
