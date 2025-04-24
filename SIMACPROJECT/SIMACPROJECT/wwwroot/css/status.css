@@ -1,4 +1,4 @@
-/* Header styling */
+﻿/* Header styling */
 .header {
     text-align: center;
     font-size: 3rem;
@@ -6,27 +6,33 @@
     margin-bottom: 2rem;
 }
 
-/* Cards container styling (grid layout) */
+/* Cards container styling using Flexbox */
 .cards-container {
     margin-top: 2rem;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    justify-items: center;
-    align-items: center;
-    grid-gap: 2rem;
-    background-color: #F8FAFC; /* Very light blue-white */
+    display: flex;
+    justify-content: space-evenly; 
+    flex-wrap: wrap;
+    gap: 2rem;
+    background-color: #F8FAFC; 
 }
 
 /* Individual card styling */
 .card {
-    width: 90%; 
-    max-width: 400px;
+    width: 100%; 
+    max-width: 300px; 
     display: flex;
     flex-direction: column;
     border-radius: 1rem;
-    background-color: #FFFFFF; /* Pure white */
-    box-shadow: 0 4px 6px rgba(43, 74, 115, 0.1); /* Blue-ish shadow */
+    background-color: #FFFFFF; 
+    box-shadow: 0 4px 6px rgba(43, 74, 115, 0.1); 
+    overflow: hidden; 
+    transition: transform 0.3s ease; 
 }
+
+    /* Hover effect for cards */
+    .card:hover {
+        transform: scale(1.05); 
+    }
 
 /* Title of each card */
 .card-title {
@@ -41,25 +47,26 @@
 
 .stats-info {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-evenly; 
     padding: 1.5rem 2rem;
     align-items: center;
+    flex-wrap: wrap; 
 }
 
 .round-stat-bar {
-    height: 10rem;
-    width: 10rem;
+    height: 6rem;
+    width: 6rem;
     border-radius: 50%;
-    border: 20px solid #D1E0FF; /* Very light blue */
+    border: 15px solid #D1E0FF; /* Very light blue */
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.round-stat-bar .percentage {
-    font-size: 2rem;
-    color: #2B4A73; /* Dark blue */
-}
+    .round-stat-bar .percentage {
+        font-size: 2rem;
+        color: #2B4A73; /* Dark blue */
+    }
 
 /* Info list below each round stat bar */
 .info-list {
@@ -68,14 +75,14 @@
     color: #2B4A73; /* Dark blue */
 }
 
-.info-list li {
-    margin-bottom: 0.5rem;
-}
+    .info-list li {
+        margin-bottom: 0.5rem;
+    }
 
 /* Circular progress bar styles */
 .round-stat-bar {
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     background: conic-gradient(#4A569D var(--percentage), #D1E0FF var(--percentage)); /* Dark purple-blue to light blue */
     display: flex;
@@ -85,29 +92,31 @@
     position: relative;
 }
 
-.round-stat-bar::before {
-    content: attr(data-percentage) "%";
-    position: absolute;
-    font-weight: bold;
-    color: #2B4A73; /* Dark blue */
-}
+    .round-stat-bar::before {
+        content: attr(data-percentage) "%";
+        position: absolute;
+        font-weight: bold;
+        color: #2B4A73; /* Dark blue */
+    }
 
-.round-stat-bar.empty {
-    background: #750dc2; /* Light blue */
-    color: #2B4A73; /* Dark blue */
-}
+    .round-stat-bar.empty {
+        background: #750dc2; /* Light blue */
+        color: #2B4A73; /* Dark blue */
+    }
 
 .round-stat-bar {
     transition: --percentage 0.5s ease;
 }
 
-/* Add responsiveness */
+/* Responsiveness for smaller screens */
 @media (max-width: 768px) {
     .cards-container {
-        grid-template-columns: 1fr;
+        flex-direction: column; 
+        align-items: center; 
     }
 
     .card {
-        width: 95%;
+        width: 95%; 
+        max-width: 100%;
     }
 }
