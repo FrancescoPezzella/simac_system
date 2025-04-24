@@ -78,7 +78,7 @@
             <div class="card">
                 <div class="card-title">@status.Name</div>
                 <div class="stats-info">
-                    <div class="round-stat-bar">@status.Percentage%</div>
+                    <div class="round-stat-bar" style="--percentage: @(status.Percentage)%" data-percentage="@status.Percentage"></div>
                     <ul class="info-list">
                         @foreach (var comment in status.Comments)
                         {

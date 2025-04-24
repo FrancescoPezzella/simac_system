@@ -83,3 +83,31 @@
         width: 95%;
     }
 }
+
+.round-stat-bar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#4CAF50 var(--percentage), #e0e0e0 var(--percentage));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    position: relative;
+}
+
+    .round-stat-bar::before {
+        content: attr(data-percentage) "%";
+        position: absolute;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .round-stat-bar.empty {
+        background: #e0e0e0;
+        color: #333;
+    }
+
+    .round-stat-bar {
+    transition: --percentage 0.5s ease;
+}
