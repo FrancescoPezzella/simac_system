@@ -31,7 +31,6 @@ namespace SIMACPROJECT.Pages.System
             catch (Exception ex)
             {
                 TempData["Error"] = $"Error (Are you connected to a Database?): {ex}";
-                ModelState.AddModelError(string.Empty, $"Error (Are you connected to a Database?): {ex}");
             }
 
             var username = User.Identity?.Name;
