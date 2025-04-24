@@ -29,7 +29,7 @@ builder.Services.AddSingleton<StatusMockDataService>();
 //builder.Services.AddScoped<NotificationService>();
 //builder.Services.AddHostedService<FixedNotificationService>(); // Register the hosted service
 builder.Services.AddSignalR(); // Register SignalR
-builder.Services.AddHostedService<FixedNotificationService>(); // Register the hosted service
+//builder.Services.AddHostedService<FixedNotificationService>(); // Register the hosted service
 builder.Services.AddSingleton<INotificationBroadcaster, SignalRNotificationBroadcaster>(); // Add your broadcaster service
 builder.Services.AddSingleton<NotificationService>(); // Register the NotificationService (handles adding and broadcasting notifications)
 

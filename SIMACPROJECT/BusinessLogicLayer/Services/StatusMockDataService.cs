@@ -6,6 +6,7 @@ namespace BusinessLogicLayer.Services;
 public class StatusMockDataService
 {
     private readonly NotificationService _notificationService;
+
     public StatusMockDataService(NotificationService notificationService)
     {
         _notificationService = notificationService;

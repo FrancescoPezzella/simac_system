@@ -19,7 +19,6 @@ namespace BusinessLogicLayer.Services
         private static List<Notification> _notifications = new()
         {
             new Notification { Id = 1, Message = "Welcome to the site!", Timestamp = DateTime.Now.AddMinutes(-15), IsRead = false },
-            new Notification { Id = 2, Message = "You have a new message.", Timestamp = DateTime.Now.AddMinutes(-5), IsRead = false },
         };
 
         public List<Notification> GetAll() => _notifications.OrderByDescending(n => n.Timestamp).ToList();
@@ -38,11 +37,11 @@ namespace BusinessLogicLayer.Services
             _broadcaster.SendNotificationAsync(message); // Send via SignalR
         }
 
-        // Add automatic notifications (like when an alert is triggered)
-        public void AddAutomaticNotification(string message)
-        {
-            // Automatically add to the list as well
-            AddNotification(message); // Reuse AddNotification to keep it in sync
-        }
+        //// Add automatic notifications (like when an alert is triggered)
+        //public void AddAutomaticNotification(string message)
+        //{
+        //    // Automatically add to the list as well
+        //    AddNotification(message); // Reuse AddNotification to keep it in sync
+        //}
     }
 }

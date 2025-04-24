@@ -2,6 +2,7 @@
 @model SIMACPROJECT.Pages.System.NotificationsModel
 @{
 	ViewData["Title"] = "Notifications";
+    Layout = "Shared/_LayoutSystem";
 
 }
 <h2>Notifications</h2>
@@ -9,7 +10,7 @@
 <form method="get">
     <label for="dateFilter">Filter by date:</label>
     <input type="date" name="dateFilter" value="@Model.DateFilter?.ToString("yyyy-MM-dd")" />
-    <button type="submit">Filter</button>
+    <button type="submit" class="btn btn-primary">Filter</button>
 </form>
 
 <ul>
@@ -20,3 +21,8 @@
         </li>
     }
 </ul>
+
+
+<link rel="stylesheet" href="~/css/notifications.css" />
+<script src="~/js/notifications.js"></script>
+
