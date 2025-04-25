@@ -93,27 +93,6 @@ namespace SIMACPROJECT.Pages.System
             return RedirectToPage();
         }
 
-        public async Task<IActionResult> OnPostTestEmailAsync() //test email
-        {
-            string testEmail = "kseniia15@gmail.com";
-
-            bool result = await _emailService.SendEmailAsync(
-                testEmail,
-                "Test Notification from SIMAC Project",
-                "This is a test email to verify that the notification system is working correctly.");
-
-            if (result)
-            {
-                StatusMessage = $"Test email sent successfully to {testEmail}";
-            }
-            else
-            {
-                StatusMessage = $"Failed to send test email to {testEmail}. Check your email settings.";
-            }
-
-            return RedirectToPage();
-        }
-
         public async Task<IActionResult> OnPostSendEmailToSpecificUsers()
         {
             using var reader = new StreamReader(Request.Body);
