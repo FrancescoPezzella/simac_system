@@ -2,6 +2,8 @@ using BusinessLogicLayer.Models.DTOs;
 using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace SIMACPROJECT.Pages.Account
 {
@@ -71,9 +73,16 @@ namespace SIMACPROJECT.Pages.Account
             {
                 return NotFound();
             }
+
             UserProfile = profile;
             TempData["Message"] = "Settings updated successfully.";
             return RedirectToPage("/Account/Profile");
+        }
+
+        public async Task<IActionResult> OnPostLogoutAsync()
+        {
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToPage("/Index");
         }
     }
 }

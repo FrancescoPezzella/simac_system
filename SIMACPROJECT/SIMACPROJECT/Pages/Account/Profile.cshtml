@@ -68,10 +68,25 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 }
-
-                <!-- Save Button -->
-                <button type="submit" class="btn btn-primary">Save</button>
             </form>
+
+            <div class="row mt-4 align-items-center">
+                <!-- Save button -->
+                <div class="col text-start">
+                    <form method="post">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </form>
+                </div>
+
+                <!-- Logout Form on the right -->
+                <div class="col text-end">
+                    <form method="post" asp-page-handler="Logout">
+                        <button type="submit" class="btn btn-outline-danger">Logout</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
+
+    <br />
 </div>
