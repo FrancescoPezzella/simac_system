@@ -1,26 +1,62 @@
-﻿.btn-primary {
-    background-color: #36246d; 
+﻿/* Filter button*/
+.btn-primary {
+    background-color: #36246d;
     border: none;
     color: white;
     cursor: pointer;
     font-size: 1rem;
+    padding: 10px 20px; 
+    margin-left: 10px; 
+    width: auto; 
 }
+
+    /* Hover effect for the buttton */
     .btn-primary:hover {
-        background-color: #643fb1; 
+        background-color: #643fb1;
     }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 1rem;
-    background-color: #c9aef2;
+/*For the filter form*/
+form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px; 
 }
 
-    table th {
-        background-color: #9c5eeb !important;
-        color: white; 
-        padding: 15px;
-        text-align: left;
-        font-size: 1.1rem;
-        font-weight: bold;
+.form-group {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+    
+    .form-group input,
+    .form-group select {
+        width: 100%; 
     }
+
+
+.col-md-4.d-flex {
+    display: flex;
+    justify-content: flex-start; 
+}
+
+
+@media (max-width: 768px) {
+    form {
+        flex-direction: column;
+        align-items: flex-start; 
+    }
+
+    .btn-primary {
+        width: auto; 
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    .transition-element {
+        transition: width 0.5s ease;
+    }
+
+}
