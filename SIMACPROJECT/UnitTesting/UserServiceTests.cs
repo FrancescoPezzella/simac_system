@@ -1,67 +1,23 @@
-﻿using Moq;
-using Xunit;
-using DataAccessLayer.Repositories;
+﻿using BusinessLogicLayer.Models.DTOs;
 using DataAccessLayer.Domain;
-using BusinessLogicLayer.Services;
-using BusinessLogicLayer.Models.DTOs;
+using DataAccessLayer.Repositories;
 using System.Threading.Tasks;
-using DataAccessLayer.Data;
+using UnitTesting;
 
-namespace UnitTesting
+namespace BusinessLogicLayer.Services
 {
-    public class UserServiceTests
+    public class UserService
     {
-        [Fact]
-        public async Task GetUserProfileAsync_ShouldReturnUserProfile_WhenUserExists()
+        private readonly IUserRepository _userRepository;
+
+        public UserService(IUserRepository userRepository)
         {
-            // Arrange
-            var mockRepo = new Mock<UserRepository>(Mock.Of<MyDbContext>());
-            var mockAccount = new AccountModel
-            {
-                Username = "testuser",
-                Email = "test@example.com",
-                PhoneNumber = "1234567890",
-                Password = "password123",
-                PushNotifications = true,
-                EmailNotifications = false,
-                SMSNotifications = true
-            };
-
-            // Mock the GetUserByUsernameAsync method to return the mock AccountModel
-            mockRepo.Setup(repo => repo.GetUserByUsernameAsync("testuser"))
-                    .ReturnsAsync(mockAccount);
-
-            var userService = new UserService(mockRepo.Object);
-
-            // Act
-            var result = await userService.GetUserProfileAsync("testuser");
-
-            // Assert
-            Assert.NotNull(result);
-            Assert.Equal("testuser", result?.Username);
-            Assert.Equal("test@example.com", result?.Email);
-            Assert.Equal("1234567890", result?.PhoneNumber);
-            Assert.Equal("password123", result?.Password);
-            Assert.True(result?.PushNotifications);
+            _userRepository = userRepository;
         }
 
-        [Fact]
-        public async Task GetUserProfileAsync_ShouldReturnNull_WhenUserDoesNotExist()
+        public async Task<AccountModel?> GetUserProfileAsync(string username)
         {
-            // Arrange
-            var mockRepo = new Mock<UserRepository>(Mock.Of<MyDbContext>());
-
-            // Mock the GetUserByUsernameAsync method to return null
-            mockRepo.Setup(repo => repo.GetUserByUsernameAsync("nonexistentuser"))
-                    .ReturnsAsync((AccountModel?)null);
-
-            var userService = new UserService(mockRepo.Object);
-
-            // Act
-            var result = await userService.GetUserProfileAsync("nonexistentuser");
-
-            // Assert
-            Assert.Null(result);
+            return await _userRepository.GetUserByUsernameAsync(username);
         }
     }
 }

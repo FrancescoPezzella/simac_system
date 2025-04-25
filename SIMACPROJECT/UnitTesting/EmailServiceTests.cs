@@ -1,13 +1,9 @@
-﻿using BusinessLogicLayer.Services.EmailServices;
+﻿using Xunit;
 using Microsoft.Extensions.Configuration;
-using System;
+using BusinessLogicLayer.Services.EmailServices;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Configuration;
 
-//not sure yet how to test this
 namespace UnitTesting
 {
     public class EmailServiceTests
@@ -16,8 +12,17 @@ namespace UnitTesting
         public async Task SendEmailAsync_ReturnsFalse_OnInvalidEmail()
         {
             // Arrange
+            var inMemorySettings = new Dictionary<string, string>
+            {
+                {"Smtp:Host", "smtp.example.com"},
+                {"Smtp:Port", "587"},
+                {"Smtp:Username", "test@example.com"},
+                {"Smtp:Password", "password123"},
+                {"Smtp:EnableSSL", "true"}
+            };
+
             var config = new ConfigurationBuilder()
-                .AddJsonFile("appsettings.json") // or add values directly if needed
+                .AddInMemoryCollection(inMemorySettings)
                 .Build();
 
             var emailService = new EmailService(config);
@@ -26,8 +31,7 @@ namespace UnitTesting
             var result = await emailService.SendEmailAsync("invalid-email", "Test", "Body");
 
             // Assert
-            Assert.False(result); // Should fail with an invalid email format
+            Assert.False(result); // Should fail because the email is invalid
         }
     }
-
 }

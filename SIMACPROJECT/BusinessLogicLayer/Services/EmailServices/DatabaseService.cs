@@ -1,26 +1,29 @@
-﻿using Dapper;
+﻿using BusinessLogicLayer.Services.EmailServices;
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Configuration;
-namespace BusinessLogicLayer.Services.EmailServices
+
+public class DatabaseService : IDatabaseService
 {
-    public class DatabaseService
+    private readonly string _connectionString;
+
+    public DatabaseService(string connectionString)
     {
-        private readonly string _connectionString;
+        _connectionString = connectionString;
+    }
 
-        public DatabaseService(IConfiguration config)
+    public async Task<List<string>> GetAllUserEmailsAsync()
+    {
+        using var connection = new SqlConnection(_connectionString);
+        await connection.OpenAsync();
+
+        var emails = new List<string>();
+
+        var command = new SqlCommand("SELECT Email FROM Account", connection);
+        using var reader = await command.ExecuteReaderAsync();
+        while (await reader.ReadAsync())
         {
-            _connectionString = config.GetConnectionString("MyDbContext");
+            emails.Add(reader.GetString(0));
         }
 
-        public async Task<List<string>> GetAllUserEmailsAsync()
-        {
-            using var connection = new SqlConnection(_connectionString);
-            await connection.OpenAsync();
-
-            var emails = await connection.QueryAsync<string>(
-                "SELECT Email FROM Account");
-            //Debug.WriteLine(emails.ToList()[0]);
-            return emails.ToList();
-        }
+        return emails;
     }
 }

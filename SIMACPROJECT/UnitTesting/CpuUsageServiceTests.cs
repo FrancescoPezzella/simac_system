@@ -1,4 +1,5 @@
 ﻿using Moq;
+using Moq.Protected;
 using Xunit;
 using BusinessLogicLayer.Services;
 using System.Net.Http;
@@ -6,6 +7,7 @@ using System.Threading.Tasks;
 using System.Net;
 using System.Text.Json;
 using BusinessLogicLayer.Models.DTOs;
+using System.Threading;
 
 namespace UnitTesting
 {
@@ -14,7 +16,7 @@ namespace UnitTesting
         [Fact]
         public async Task GetCpuUsageAsync_ShouldReturnCpuUsage_WhenSuccessful()
         {
-            var mockHttpClient = new Mock<HttpClient>();
+            // Arrange
             var cpuUsage = new CpuUsageViewModel
             {
                 Timestamp = DateTime.Now,
@@ -28,13 +30,28 @@ namespace UnitTesting
                 Content = new StringContent(JsonSerializer.Serialize(cpuUsage))
             };
 
-            mockHttpClient.Setup(client => client.GetAsync(It.IsAny<string>()))
-                          .ReturnsAsync(mockResponse);
+            var mockHandler = new Mock<HttpMessageHandler>();
 
-            var cpuUsageService = new CpuUsageService(mockHttpClient.Object);
+            mockHandler.Protected()
+                .Setup<Task<HttpResponseMessage>>(
+                    "SendAsync",
+                    ItExpr.IsAny<HttpRequestMessage>(),
+                    ItExpr.IsAny<CancellationToken>()
+                )
+                .ReturnsAsync(mockResponse);
 
+            var httpClient = new HttpClient(mockHandler.Object)
+            {
+                BaseAddress = new Uri("http://localhost")
+            };
+
+            var cpuUsageService = new CpuUsageService(httpClient);
+
+
+            // Act
             var result = await cpuUsageService.GetCpuUsageAsync();
 
+            // Assert
             Assert.NotNull(result);
             Assert.Equal(cpuUsage.UsagePercentage, result?.UsagePercentage);
             Assert.Equal(cpuUsage.Cores, result?.Cores);
@@ -44,16 +61,31 @@ namespace UnitTesting
         [Fact]
         public async Task GetCpuUsageAsync_ShouldReturnNull_WhenUnsuccessful()
         {
-            var mockHttpClient = new Mock<HttpClient>();
+            // Arrange
             var mockResponse = new HttpResponseMessage(HttpStatusCode.BadRequest);
 
-            mockHttpClient.Setup(client => client.GetAsync(It.IsAny<string>()))
-                          .ReturnsAsync(mockResponse);
+            var mockHandler = new Mock<HttpMessageHandler>();
 
-            var cpuUsageService = new CpuUsageService(mockHttpClient.Object);
+            mockHandler.Protected()
+                .Setup<Task<HttpResponseMessage>>(
+                    "SendAsync",
+                    ItExpr.IsAny<HttpRequestMessage>(),
+                    ItExpr.IsAny<CancellationToken>()
+                )
+                .ReturnsAsync(mockResponse);
 
+            var httpClient = new HttpClient(mockHandler.Object)
+            {
+                BaseAddress = new Uri("http://localhost")
+            };
+
+            var cpuUsageService = new CpuUsageService(httpClient);
+
+
+            // Act
             var result = await cpuUsageService.GetCpuUsageAsync();
 
+            // Assert
             Assert.Null(result);
         }
     }
