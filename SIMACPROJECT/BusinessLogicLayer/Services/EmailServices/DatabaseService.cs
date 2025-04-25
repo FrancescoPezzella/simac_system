@@ -1,31 +1,27 @@
-﻿namespace BusinessLogicLayer.Services.EmailServices
-using BusinessLogicLayer.Services.EmailServices;
+﻿using BusinessLogicLayer.Services.EmailServices;
 using Microsoft.Data.SqlClient;
 
 public class DatabaseService : IDatabaseService
 {
-    public class DatabaseService
+    private readonly string _connectionString;
+
+    public DatabaseService(string connectionString)
     {
-        private readonly EmailRepository _emailRepository;
+        _connectionString = connectionString;
+    }
 
-        public DatabaseService(EmailRepository emailRepository)
-        {
-            _emailRepository = emailRepository;
-        }
+    public async Task<List<string>> GetAllUserEmailsAsync()
+    {
+        using var connection = new SqlConnection(_connectionString);
+        await connection.OpenAsync();
 
-        public Task<List<string>> GetAllUserEmailsAsync()
-        {
-            return _emailRepository.GetAllUserEmailsAsync();
-        }
+        var emails = new List<string>();
 
-        public Task<List<string>> GetAllUsernamesAsync()
+        var command = new SqlCommand("SELECT Email FROM Account", connection);
+        using var reader = await command.ExecuteReaderAsync();
+        while (await reader.ReadAsync())
         {
-            return _emailRepository.GetAllUsernamesAsync();
-        }
-
-        public Task<List<string>> GetEmailsByUsernamesAsync(List<string> usernames)
-        {
-            return _emailRepository.GetEmailsByUsernamesAsync(usernames);
+            emails.Add(reader.GetString(0));
         }
 
         return emails;
