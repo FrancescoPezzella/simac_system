@@ -44,5 +44,10 @@ namespace BusinessLogicLayer.Services
                 await _userRepository.UpdateUserAsync(user);
             }
         }
+
+        public async Task DeleteAccountAsync(string username)
+        {
+            await _userRepository.DeleteUserByUsernameAsync(username);
+        }
     }
 }

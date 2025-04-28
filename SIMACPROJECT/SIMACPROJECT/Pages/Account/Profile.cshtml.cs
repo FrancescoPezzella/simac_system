@@ -84,5 +84,20 @@ namespace SIMACPROJECT.Pages.Account
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToPage("/Index");
         }
+
+        public async Task<IActionResult> OnPostDeleteAccountAsync()
+        {
+            var username = User.Identity?.Name ?? string.Empty;
+
+            if (username == string.Empty)
+            {
+                return NotFound();
+            }
+
+            await _userService.DeleteAccountAsync(username);
+
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToPage("/Index");
+        }
     }
 }
