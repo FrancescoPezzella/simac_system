@@ -44,5 +44,10 @@ namespace BusinessLogicLayer.Services
                 await _userRepository.UpdateUserAsync(user);
             }
         }
+
+        public async Task<string> GetRoleFromUsernameAsync(string username)
+        {
+            return await _userRepository.GetRoleByUsername(username);
+        }
     }
 }

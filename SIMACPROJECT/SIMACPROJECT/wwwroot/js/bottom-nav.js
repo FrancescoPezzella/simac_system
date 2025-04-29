@@ -11,6 +11,8 @@
         buttons[2].classList.add("active");
     } else if (path.includes("Analytics")) {
         buttons[3].classList.add("active");
+    } else if (path.includes("SendNotifications")) {
+        buttons[4].classList.add("active");
     }
 };
 
@@ -29,6 +31,9 @@ function switchTab(index) {
             break;
         case 3:
             window.location.href = "/System/Analytics";
+            break;
+        case 4:
+            window.location.href = "/System/SendNotifications";
             break;
     }
 }

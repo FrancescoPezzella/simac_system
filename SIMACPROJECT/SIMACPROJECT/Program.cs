@@ -36,6 +36,7 @@ builder.Services.AddHttpClient<CpuUsageService>(client =>
 // Repositories
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<LogRepository>();
+builder.Services.AddScoped<EmailRepository>();
 
 // Authentication services aka Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

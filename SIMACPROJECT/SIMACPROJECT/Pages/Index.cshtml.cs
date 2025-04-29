@@ -1,3 +1,4 @@
+using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -10,16 +11,21 @@ namespace SIMACPROJECT.Pages
         private readonly ILogger<IndexModel> _logger;
 
         private readonly MyDbContext _dbContext;
+        private readonly UserService _userService;
+        
+        public string Role { get; set; } 
 
-        public IndexModel(ILogger<IndexModel> logger, MyDbContext myDbContext)
+        public IndexModel(ILogger<IndexModel> logger, MyDbContext myDbContext, UserService userService)
         {
             _logger = logger;
-            this._dbContext = myDbContext;
+            _dbContext = myDbContext;
+            _userService = userService;
         }
 
-        public void OnGet()
+        public async Task OnGet()
         {
-
+            var username = User.Identity?.Name;
+            Role = await _userService.GetRoleFromUsernameAsync(username);
         }
 
         public IActionResult OnPost()
