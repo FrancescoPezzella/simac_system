@@ -28,7 +28,6 @@ builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
 
-
 var configuration = builder.Configuration;
 
 builder.Services.AddHttpClient<CpuUsageService>(client =>
@@ -64,7 +63,6 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
 
 app.UseAuthentication();
 app.UseAuthorization();
