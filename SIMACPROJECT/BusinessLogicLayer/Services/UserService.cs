@@ -65,5 +65,10 @@ namespace BusinessLogicLayer.Services
                 return $"Error updating profile: {ex.Message}";
             }
         }
+
+        public async Task<string> GetRoleFromUsernameAsync(string username)
+        {
+            return await _userRepository.GetRoleByUsername(username);
+        }
     }
 }

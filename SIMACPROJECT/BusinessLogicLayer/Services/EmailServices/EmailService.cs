@@ -68,5 +68,29 @@ namespace BusinessLogicLayer.Services.EmailServices
 
             return (successful, failed);
         }
+        
+        public async Task<(int successful, List<string> failed)> SendEmailToSpecificListAsync(List<string> toEmails, string subject, string body)
+        {
+            int successful = 0;
+            var failed = new List<string>();
+
+            foreach (var email in toEmails)
+            {
+                bool result = await SendEmailAsync(email, subject, body);
+                if (result)
+                {
+                    successful++;
+                }
+                else
+                {
+                    failed.Add(email);
+                }
+
+                // Small delay to avoid overwhelming the server
+                await Task.Delay(100);
+            }
+
+            return (successful, failed);
+        }
     }
 }
