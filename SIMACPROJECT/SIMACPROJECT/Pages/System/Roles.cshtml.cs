@@ -48,14 +48,20 @@ namespace SIMACPROJECT.Pages.System
 
         public async Task<IActionResult> OnPost(string username, int roleId)
         {
-            var error = await _roleService.AssignRoleToUserAsync(username, roleId);
-
-            if (error != null)
+            if (username != User.Identity?.Name)
             {
-                TempData["Error"] = error.ToString();
-                AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
-            }
+                var error = await _roleService.AssignRoleToUserAsync(username, roleId);
 
+                if (error != null)
+                {
+                    TempData["Error"] = error.ToString();
+                    AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
+                }
+
+                return RedirectToPage();
+            }
+            
+            TempData["Error"] = "You cannot change your own role.";
             return RedirectToPage();
         }
 
