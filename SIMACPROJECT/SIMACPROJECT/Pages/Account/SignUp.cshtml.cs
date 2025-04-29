@@ -50,53 +50,6 @@ public class SignUpModel : PageModel
             return Page();
         }
 
-        //var hashedPassword = BCrypt.Net.BCrypt.HashPassword(AddNewUserRequest.Password);
-
-        //// Check if the username
-        //var existingUser = _dbContext.Account
-        //    .FirstOrDefault(u => u.Username == AddNewUserRequest.Username);
-
-        //if (existingUser != null)
-        //{
-        //    TempData["Error"] = "This username already exists.";
-        //    return Page();
-        //}
-
-        //// Check if the email already exists
-        //var existingEmail = _dbContext.Account
-        //    .FirstOrDefault(e => e.Email == AddNewUserRequest.Email);
-
-        //if (existingEmail != null)
-        //{
-        //    TempData["Error"] = "This email is already in use.";
-        //    return Page();
-        //}
-
-        //// Only validate phone number if provided (optional)
-        //if (!string.IsNullOrEmpty(AddNewUserRequest.PhoneNumber))
-        //{
-        //    var existingPhoneNumber = _dbContext.Account
-        //        .FirstOrDefault(p => p.PhoneNumber == AddNewUserRequest.PhoneNumber);
-
-        //    if (existingPhoneNumber != null)
-        //    {
-        //        TempData["Error"] = "This phone number is already in use.";
-        //        return Page();
-        //    }
-        //}
-
-        //// Convert ViewModel to DomainModel
-        //var usersDomainModel = new AccountModel
-        //{
-        //    Username = AddNewUserRequest.Username,
-        //    Email = AddNewUserRequest.Email,
-        //    PhoneNumber = AddNewUserRequest.PhoneNumber,
-        //    Password = hashedPassword
-        //};
-
-        //_dbContext.Account.Add(usersDomainModel);
-        //_dbContext.SaveChanges();
-
         return RedirectToPage("/Account/LogIn");
     }
 }
