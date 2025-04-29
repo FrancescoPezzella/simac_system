@@ -4,7 +4,7 @@
     {
         Task<bool> UsernameExistsAsync(string username);
         Task<bool> EmailExistsAsync(string email);
-        Task<bool> PhoneNumberExistsAsync(string email);
+        Task<bool> PhoneNumberExistsAsync(string phone);
         Task CreateUserAsync(string username, string email, string hashedPassword, string? phoneNumber = null);
 
     }
