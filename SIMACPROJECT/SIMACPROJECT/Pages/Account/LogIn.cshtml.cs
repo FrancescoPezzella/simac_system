@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using BusinessLogicLayer.Models;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -10,13 +11,15 @@ using Microsoft.EntityFrameworkCore;
 public class LogInModel : PageModel
 {
     private readonly MyDbContext _dbContext;
+    private UserService _userService;
 
     [BindProperty]
     public AddLogInRequest AddNewLogInRequest { get; set; } = default!;
 
-    public LogInModel(MyDbContext myDbContext)
+    public LogInModel(MyDbContext myDbContext, UserService userService)
     {
-        this._dbContext = myDbContext;
+        _dbContext = myDbContext;
+        _userService = userService;
     }
 
     public void OnGet()

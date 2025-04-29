@@ -29,20 +29,46 @@ namespace BusinessLogicLayer.Services
             };
         }
 
-        public async Task UpdateUserProfileAsync(UserProfileDTO dto)
+        public async Task<string?> UpdateUserProfileAsync(UserProfileDTO dto)
         {
-            var user = await _userRepository.GetUserByUsernameAsync(dto.Username);
-            if (user != null)
+            try
             {
-                user.Email = dto.Email;
-                user.PhoneNumber = dto.PhoneNumber;
-                user.Password = dto.Password;
+                var user = await _userRepository.GetUserByUsernameAsync(dto.Username);
+
+                if (user == null)
+                    return "User not found";
+
+                if (user.PhoneNumber != dto.PhoneNumber)
+                {
+                    // Validate phone number if provided
+                    if (!string.IsNullOrEmpty(dto.PhoneNumber))
+                    {
+                        if (await _userRepository.PhoneNumberExistsAsync(dto.PhoneNumber))
+                            return "This phone number is already in use.";
+                    }
+                    user.PhoneNumber = dto.PhoneNumber;
+                }
+
+                // For scalability in the future, not possible to change passwords yet
+                if (!string.IsNullOrEmpty(dto.Password))
+                    user.Password = BCrypt.Net.BCrypt.HashPassword(dto.Password);
+
                 user.PushNotifications = dto.PushNotifications;
                 user.EmailNotifications = dto.EmailNotifications;
                 user.SMSNotifications = dto.SMSNotifications;
 
                 await _userRepository.UpdateUserAsync(user);
+                return null; // Success
             }
+            catch (Exception ex)
+            {
+                return $"Error updating profile: {ex.Message}";
+            }
+        }
+
+        public async Task<string> GetRoleFromUsernameAsync(string username)
+        {
+            return await _userRepository.GetRoleByUsername(username);
         }
     }
 }

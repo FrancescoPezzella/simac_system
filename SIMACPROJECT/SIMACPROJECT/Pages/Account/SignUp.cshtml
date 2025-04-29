@@ -2,44 +2,41 @@
 @model SignUpModel
 @{
     ViewData["Title"] = "Create Account";
-    var message = ViewData["Message"]?.ToString();
 }
 
 <div class="login-container">
     <h2>Enter your details</h2>
 
-    @if (!string.IsNullOrWhiteSpace(message))
+    <!-- Display messages -->
+    @if (TempData["Error"] != null)
     {
-            <div class="alert alert-success" role="alert">
-            @message
-            </div>
-    }
-    else if (!ViewData.ModelState.IsValid)
-    {
-            <div class="alert alert-danger">
-            @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
-            </div>
+        <div class="alert alert-danger mt-2">@TempData["Error"]</div>
     }
 
     <form method="post">
         <div class="form-group">
             <label class="form-label">Username</label>
-            <input type="text" class="form-control" asp-for="AddNewUserRequest.Username"/>
+            <input type="text" class="form-control" asp-for="AddNewUserRequest.Username" required/>
         </div>
 
         <div class="form-group">
             <label class="form-label">Email</label>
-            <input type="text" class="form-control" asp-for="AddNewUserRequest.Email"/>
+            <input type="text" class="form-control" asp-for="AddNewUserRequest.Email" required/>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Phone Number (optional)</label>
+            <input type="tel" class="form-control" placeholder="(31) 1234 5678" asp-for="AddNewUserRequest.PhoneNumber" />
         </div>
 
         <div class="form-group">
             <label class="form-label">Password</label>
-            <input type="password" class="form-control" asp-for="AddNewUserRequest.Password"/>
+            <input type="password" class="form-control" asp-for="AddNewUserRequest.Password" required/>
         </div>
 
         <div class="form-group">
             <label class="form-label">Confirm Password</label>
-            <input type="password" class="form-control" asp-for="AddNewUserRequest.ConfirmPassword"/>
+            <input type="password" class="form-control" asp-for="AddNewUserRequest.ConfirmPassword" required/>
         </div>
 
         <button type="submit" class="btn-login">Sign Up</button>

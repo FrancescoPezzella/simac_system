@@ -1,77 +1,54 @@
 using BusinessLogicLayer.Models;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
-using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 public class SignUpModel : PageModel
 {
-    private readonly MyDbContext myDbContext;
+    private readonly MyDbContext _dbContext;
 
     [BindProperty]
     public AddAccount AddNewUserRequest { get; set; } = default!;
+    public SignUpService _accountService { get; set; }
 
-    public SignUpModel(MyDbContext myDbContext)
+    public SignUpModel(SignUpService accountService)
     {
-        this.myDbContext = myDbContext;
+        _accountService = accountService;
     }
 
     public void OnGet()
     {
-
     }
+
     public bool PasswordsMatch()
     {
         return AddNewUserRequest.Password == AddNewUserRequest.ConfirmPassword;
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid)
         {
+            TempData["Error"] = ModelState.Values
+                .SelectMany(v => v.Errors)
+                .FirstOrDefault()?.ErrorMessage;
             return Page();
         }
 
         if (!PasswordsMatch())
         {
-            ModelState.AddModelError(string.Empty, "Passwords do not match.");
+            TempData["Error"] = "Passwords do not match.";
             return Page();
         }
 
-        var hashedPassword = BCrypt.Net.BCrypt.HashPassword(AddNewUserRequest.Password);
+        var result = await _accountService.CreateAccountAsync(AddNewUserRequest);
 
-        // Check if the username
-        var existingUser = myDbContext.Account
-            .FirstOrDefault(u => u.Username == AddNewUserRequest.Username);
-
-        if (existingUser != null)
+        if (result != null)
         {
-            ModelState.AddModelError(string.Empty, "This username already exists.");
+            TempData["Error"] = result;
             return Page();
         }
-
-        // Check if the email already exists
-        var existingEmail = myDbContext.Account
-            .FirstOrDefault(e => e.Email == AddNewUserRequest.Email);
-
-        if (existingEmail != null)
-        {
-            ModelState.AddModelError(string.Empty, "This email has already been used.");
-            return Page();
-        }
-
-        // Convert ViewModel to DomainModel
-        var usersDomainModel = new AccountModel
-        {
-            Username = AddNewUserRequest.Username,
-            Email = AddNewUserRequest.Email,
-            Password = hashedPassword
-        };
-
-        myDbContext.Account.Add(usersDomainModel);
-        myDbContext.SaveChanges();
-
-        ViewData["Message"] = $"Successfully created account {AddNewUserRequest.Username}";
 
         return RedirectToPage("/Account/LogIn");
     }
