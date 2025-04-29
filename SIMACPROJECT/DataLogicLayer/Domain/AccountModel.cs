@@ -16,7 +16,7 @@ namespace DataAccessLayer.Domain
         public bool? PushNotifications { get; set; }
         public bool? EmailNotifications { get; set; }
         public bool? SMSNotifications { get; set; }
-        
+
         public DateTime? LastLogin { get; set; } = DateTime.UtcNow;
         public string? TwoFactorCode { get; set; }
     }

@@ -21,9 +21,13 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddSingleton<StatusMockDataService>();
-
+// Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+// Sign Up
+builder.Services.AddScoped<SignUpService>();
+builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
+
 
 var configuration = builder.Configuration;
 
@@ -36,6 +40,7 @@ builder.Services.AddHttpClient<CpuUsageService>(client =>
 // Repositories
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<LogRepository>();
+builder.Services.AddScoped<EmailRepository>();
 
 // Authentication services aka Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
