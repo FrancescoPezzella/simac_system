@@ -12,8 +12,8 @@ namespace SIMACPROJECT.Pages
 
         private readonly MyDbContext _dbContext;
         private readonly UserService _userService;
-        
-        public string Role { get; set; } 
+
+        public string Role { get; set; }
 
         public IndexModel(ILogger<IndexModel> logger, MyDbContext myDbContext, UserService userService)
         {

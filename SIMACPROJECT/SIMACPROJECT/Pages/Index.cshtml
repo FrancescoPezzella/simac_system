@@ -8,7 +8,7 @@
     <div class="overlay p-4 rounded">
         <h1 class="display-4 text-white mb-3 fw-bold">Welcome to Camis</h1>
         <p class="lead text-white-50">Security & Awareness starts here.</p>
-        @if (Model.Role.Any())
+        @if (!string.IsNullOrEmpty(Model.Role))
         {
             <form method="post" asp-page-handler="IndexPage" class="mt-4">
                 <button type="submit" class="btn btn-lg btn-light px-5 py-3 rounded-pill shadow-sm fw-semibold">
