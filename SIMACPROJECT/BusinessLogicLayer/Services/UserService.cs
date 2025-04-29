@@ -45,6 +45,11 @@ namespace BusinessLogicLayer.Services
             }
         }
 
+        public async Task<string> GetRoleFromUsernameAsync(string username)
+        {
+            return await _userRepository.GetRoleByUsername(username);
+        }
+
         public async Task DeleteAccountAsync(string username)
         {
             await _userRepository.DeleteUserByUsernameAsync(username);

@@ -18,6 +18,24 @@ namespace DataAccessLayer.Repositories
             return await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
         }
 
+        public async Task<string> GetRoleByUsername(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+
+            if (user == null)
+                return null;
+
+            var roleName = await _context.RoleManager
+                .Where(rm => rm.User_Id == user.Id)
+                .Join(_context.Role,
+                      rm => rm.Role_Id,
+                      r => r.Id,
+                      (rm, r) => r.Name)
+                .FirstOrDefaultAsync();
+
+            return roleName ?? string.Empty;
+        }
+
         public async Task UpdateUserAsync(AccountModel user)
         {
             _context.Account.Update(user);
