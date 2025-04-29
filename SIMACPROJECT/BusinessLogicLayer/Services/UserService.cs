@@ -1,5 +1,7 @@
 ﻿using BusinessLogicLayer.Models.DTOs;
 using DataAccessLayer.Repositories;
+using System.Security.Cryptography;
+
 
 namespace BusinessLogicLayer.Services
 {
@@ -43,6 +45,42 @@ namespace BusinessLogicLayer.Services
 
                 await _userRepository.UpdateUserAsync(user);
             }
+        }
+
+        public async Task AddTwoFactorCode(string username)
+        {
+            var code = GenerateTwoFactorCode();
+            await _userRepository.AddTwoFactorCode(username, code);
+        }
+        
+        public async Task<string> GetTwoFactorCode(string username)
+        {
+            await AddTwoFactorCode(username);
+            
+            return await _userRepository.GetTwoFactorCode(username);
+        }
+
+        public async Task RemoveTwoFactorCode(string username)
+        { 
+            await _userRepository.RemoveTwoFactorCode(username);
+        }
+        
+        private string GenerateTwoFactorCode()
+        {
+            int length = 6;
+            
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            var code = new char[length];
+            using var rng = RandomNumberGenerator.Create();
+            var bytes = new byte[length];
+            rng.GetBytes(bytes);
+
+            for (int i = 0; i < length; i++)
+            {
+                code[i] = chars[bytes[i] % chars.Length];
+            }
+
+            return new string(code);
         }
     }
 }

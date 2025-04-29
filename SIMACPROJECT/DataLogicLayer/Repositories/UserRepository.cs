@@ -23,5 +23,34 @@ namespace DataAccessLayer.Repositories
             _context.Account.Update(user);
             await _context.SaveChangesAsync();
         }
+
+        public async Task AddTwoFactorCode(string username, string code)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            if (user != null)
+            {
+                user.TwoFactorCode = code;
+                _context.Account.Update(user);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task<string?> GetTwoFactorCode(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            return user?.TwoFactorCode;
+        }
+
+        public async Task RemoveTwoFactorCode(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            if (user != null)
+            {
+                user.TwoFactorCode = null;
+                _context.Account.Update(user);
+                await _context.SaveChangesAsync();
+            }
+        }
+
     }
 }
