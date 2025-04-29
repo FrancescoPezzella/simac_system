@@ -1,6 +1,6 @@
 using BusinessLogicLayer.Models;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
-using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -10,22 +10,23 @@ public class SignUpModel : PageModel
 
     [BindProperty]
     public AddAccount AddNewUserRequest { get; set; } = default!;
+    public SignUpService _accountService { get; set; }
 
-    public SignUpModel(MyDbContext myDbContext)
+    public SignUpModel(SignUpService accountService)
     {
-        _dbContext = myDbContext;
+        _accountService = accountService;
     }
 
     public void OnGet()
     {
-
     }
+
     public bool PasswordsMatch()
     {
         return AddNewUserRequest.Password == AddNewUserRequest.ConfirmPassword;
     }
 
-    public IActionResult OnPost()
+    public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid)
         {
@@ -41,52 +42,60 @@ public class SignUpModel : PageModel
             return Page();
         }
 
-        var hashedPassword = BCrypt.Net.BCrypt.HashPassword(AddNewUserRequest.Password);
+        var result = await _accountService.CreateAccountAsync(AddNewUserRequest);
 
-        // Check if the username
-        var existingUser = _dbContext.Account
-            .FirstOrDefault(u => u.Username == AddNewUserRequest.Username);
-
-        if (existingUser != null)
+        if (result != null)
         {
-            TempData["Error"] = "This username already exists.";
+            TempData["Error"] = result;
             return Page();
         }
 
-        // Check if the email already exists
-        var existingEmail = _dbContext.Account
-            .FirstOrDefault(e => e.Email == AddNewUserRequest.Email);
+        //var hashedPassword = BCrypt.Net.BCrypt.HashPassword(AddNewUserRequest.Password);
 
-        if (existingEmail != null)
-        {
-            TempData["Error"] = "This email has already been used.";
-            return Page();
-        }
+        //// Check if the username
+        //var existingUser = _dbContext.Account
+        //    .FirstOrDefault(u => u.Username == AddNewUserRequest.Username);
 
-        // Only validate phone number if provided (optional)
-        if (!string.IsNullOrEmpty(AddNewUserRequest.PhoneNumber))
-        {
-            var existingPhoneNumber = _dbContext.Account
-                .FirstOrDefault(p => p.PhoneNumber == AddNewUserRequest.PhoneNumber);
+        //if (existingUser != null)
+        //{
+        //    TempData["Error"] = "This username already exists.";
+        //    return Page();
+        //}
 
-            if (existingPhoneNumber != null)
-            {
-                TempData["Error"] = "This phone number has already been used.";
-                return Page();
-            }
-        }
+        //// Check if the email already exists
+        //var existingEmail = _dbContext.Account
+        //    .FirstOrDefault(e => e.Email == AddNewUserRequest.Email);
 
-        // Convert ViewModel to DomainModel
-        var usersDomainModel = new AccountModel
-        {
-            Username = AddNewUserRequest.Username,
-            Email = AddNewUserRequest.Email,
-            PhoneNumber = AddNewUserRequest.PhoneNumber,
-            Password = hashedPassword
-        };
+        //if (existingEmail != null)
+        //{
+        //    TempData["Error"] = "This email is already in use.";
+        //    return Page();
+        //}
 
-        _dbContext.Account.Add(usersDomainModel);
-        _dbContext.SaveChanges();
+        //// Only validate phone number if provided (optional)
+        //if (!string.IsNullOrEmpty(AddNewUserRequest.PhoneNumber))
+        //{
+        //    var existingPhoneNumber = _dbContext.Account
+        //        .FirstOrDefault(p => p.PhoneNumber == AddNewUserRequest.PhoneNumber);
+
+        //    if (existingPhoneNumber != null)
+        //    {
+        //        TempData["Error"] = "This phone number is already in use.";
+        //        return Page();
+        //    }
+        //}
+
+        //// Convert ViewModel to DomainModel
+        //var usersDomainModel = new AccountModel
+        //{
+        //    Username = AddNewUserRequest.Username,
+        //    Email = AddNewUserRequest.Email,
+        //    PhoneNumber = AddNewUserRequest.PhoneNumber,
+        //    Password = hashedPassword
+        //};
+
+        //_dbContext.Account.Add(usersDomainModel);
+        //_dbContext.SaveChanges();
 
         return RedirectToPage("/Account/LogIn");
     }

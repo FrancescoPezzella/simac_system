@@ -21,9 +21,13 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddSingleton<StatusMockDataService>();
-
+// Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+// Sign Up
+builder.Services.AddScoped<SignUpService>();
+builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
+
 
 var configuration = builder.Configuration;
 
