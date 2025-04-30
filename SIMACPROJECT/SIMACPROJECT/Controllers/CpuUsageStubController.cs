@@ -10,12 +10,15 @@ namespace SIMACPROJECT.Controllers
         [HttpGet]
         public IActionResult GetCpuUsage()
         {
+            var random = new Random();
+            var usage = Math.Round(random.NextDouble() * 100, 2);
+
             var cpuData = new
             {
                 Timestamp = DateTime.Now,
-                UsagePercentage = 68.5,
+                UsagePercentage = usage,
                 Cores = 4,
-                Critical = false
+                Critical = usage > 85
             };
 
             return Ok(cpuData);

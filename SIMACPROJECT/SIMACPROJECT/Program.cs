@@ -20,7 +20,6 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
-builder.Services.AddSingleton<StatusMockDataService>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
@@ -31,10 +30,22 @@ builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
 
 var configuration = builder.Configuration;
 
+// API stubbing dependency injection
 builder.Services.AddHttpClient<CpuUsageService>(client =>
 {
-    var baseUrl = configuration["StubApi:BaseUrl"];
-    client.BaseAddress = new Uri(baseUrl!);
+    client.BaseAddress = new Uri(configuration["StubApi:BaseUrl"]);
+});
+builder.Services.AddHttpClient<MemoryUsageService>(client =>
+{
+    client.BaseAddress = new Uri(configuration["StubApi:BaseUrl"]);
+});
+builder.Services.AddHttpClient<DiskUsageService>(client =>
+{
+    client.BaseAddress = new Uri(configuration["StubApi:BaseUrl"]);
+});
+builder.Services.AddHttpClient<NetworkUsageService>(client =>
+{
+    client.BaseAddress = new Uri(configuration["StubApi:BaseUrl"]);
 });
 
 // Repositories

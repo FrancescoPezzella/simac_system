@@ -29,10 +29,10 @@
     transition: transform 0.3s ease; 
 }
 
-    /* Hover effect for cards */
-    .card:hover {
-        transform: scale(1.05); 
-    }
+/* Hover effect for cards */
+.card:hover {
+    transform: scale(1.05); 
+}
 
 /* Title of each card */
 .card-title {
@@ -63,10 +63,10 @@
     align-items: center;
 }
 
-    .round-stat-bar .percentage {
-        font-size: 2rem;
-        color: #2B4A73; /* Dark blue */
-    }
+.round-stat-bar .percentage {
+    font-size: 2rem;
+    color: #2B4A73; /* Dark blue */
+}
 
 /* Info list below each round stat bar */
 .info-list {
@@ -75,9 +75,9 @@
     color: #2B4A73; /* Dark blue */
 }
 
-    .info-list li {
-        margin-bottom: 0.5rem;
-    }
+.info-list li {
+    margin-bottom: 0.5rem;
+}
 
 /* Circular progress bar styles */
 .round-stat-bar {
@@ -92,17 +92,17 @@
     position: relative;
 }
 
-    .round-stat-bar::before {
-        content: attr(data-percentage) "%";
-        position: absolute;
-        font-weight: bold;
-        color: #2B4A73; /* Dark blue */
-    }
+.round-stat-bar::before {
+    content: attr(data-percentage) "%";
+    position: absolute;
+    font-weight: bold;
+    color: #2B4A73; /* Dark blue */
+}
 
-    .round-stat-bar.empty {
-        background: #750dc2; /* Light blue */
-        color: #2B4A73; /* Dark blue */
-    }
+.round-stat-bar.empty {
+    background: #750dc2; /* Light blue */
+    color: #2B4A73; /* Dark blue */
+}
 
 .round-stat-bar {
     transition: --percentage 0.5s ease;
