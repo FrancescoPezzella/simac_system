@@ -73,6 +73,11 @@ namespace BusinessLogicLayer.Services
             return await _userRepository.GetRoleByUsername(username);
         }
 
+        public async Task DeleteAccountAsync(string username)
+        {
+            await _userRepository.DeleteUserByUsernameAsync(username);
+        }
+
         public async Task AddTwoFactorCode(string username)
         {
             var code = GenerateTwoFactorCode();

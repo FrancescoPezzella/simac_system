@@ -50,6 +50,16 @@ namespace DataAccessLayer.Repositories
             await _context.SaveChangesAsync();
         }
 
+        public async Task DeleteUserByUsernameAsync(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username.Equals(username));
+            if (user != null)
+            {
+                _context.Account.Remove(user);
+                await _context.SaveChangesAsync();
+            }
+        }
+
         public async Task AddTwoFactorCode(string username, string code)
         {
             var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
