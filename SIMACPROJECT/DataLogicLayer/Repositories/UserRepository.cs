@@ -18,6 +18,14 @@ namespace DataAccessLayer.Repositories
             return await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
         }
 
+        public async Task<bool> PhoneNumberExistsAsync(string phoneNumber)
+        {
+            if (string.IsNullOrEmpty(phoneNumber))
+                return false;
+
+            return await _context.Account.AnyAsync(p => p.PhoneNumber == phoneNumber);
+        }
+
         public async Task<string> GetRoleByUsername(string username)
         {
             var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);

@@ -18,23 +18,25 @@
             <!-- Display non-editable fields -->
             <div class="row mb-3">
                 <div class="col-md-3 fw-bold">Username:</div>
-                <div class="col-md-9">@Model.UserProfile.Username</div>
+                <div class="col-md-9">@Model.UserProfileDTO.Username</div>
             </div>
             <div class="row mb-3">
                 <div class="col-md-3 fw-bold">Email:</div>
-                <div class="col-md-9">@Model.UserProfile.Email</div>
+                <div class="col-md-9">@Model.UserProfileDTO.Email</div>
             </div>
 
             <!-- Start form for editable fields -->
             <form method="post">
                 <!-- Hidden field for Username so the record is identified -->
-                <input type="hidden" asp-for="UserProfile.Username" />
+                <input type="hidden" asp-for="UserProfileDTO.Username" />
 
                 <!-- Editable Phone Number -->
                 <div class="row mb-3">
                     <div class="col-md-3 fw-bold">Phone Number:</div>
                     <div class="col-md-9">
-                        <input type="text" class="form-control" asp-for="UserProfile.PhoneNumber" autocomplete="off" />
+                        <input type="text" class="form-control" 
+                               asp-for="PhoneNumberDTO.PhoneNumber" placeholder="@Model.UserProfileDTO.PhoneNumber" autocomplete="off" />
+                        <span asp-validation-for="PhoneNumberDTO.PhoneNumber" class="text-danger"></span>
                     </div>
                 </div>
 
@@ -44,27 +46,34 @@
                 <h4 class="card-title mb-3">Notification Settings</h4>
                 <div class="mb-3">
                     <div class="form-check">
-                        <input class="form-check-input" asp-for="UserProfile.PushNotifications" type="checkbox" id="pushNotifications" />
+                        <input class="form-check-input" asp-for="UserProfileDTO.PushNotifications" type="checkbox" id="pushNotifications" />
                         <label class="form-check-label" for="pushNotifications">Push Notifications</label>
                     </div>
                 </div>
                 <div class="mb-3">
                     <div class="form-check">
-                        <input class="form-check-input" asp-for="UserProfile.EmailNotifications" type="checkbox" id="emailNotifications" />
+                        <input class="form-check-input" asp-for="UserProfileDTO.EmailNotifications" type="checkbox" id="emailNotifications" />
                         <label class="form-check-label" for="emailNotifications">Email Notifications</label>
                     </div>
                 </div>
                 <div class="mb-5">
                     <div class="form-check">
-                        <input class="form-check-input" asp-for="UserProfile.SMSNotifications" type="checkbox" id="smsNotifications" />
+                        <input class="form-check-input" asp-for="UserProfileDTO.SMSNotifications" type="checkbox" id="smsNotifications" />
                         <label class="form-check-label" for="smsNotifications">SMS Notifications</label>
                     </div>
                 </div>
 
-                @if (ViewData["Message"] != null)
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                        @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                else if (TempData["Success"] != null)
                 {
                     <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-                        @ViewData["Message"]
+                        @TempData["Success"]
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 }
@@ -126,3 +135,7 @@
 
     <br />
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

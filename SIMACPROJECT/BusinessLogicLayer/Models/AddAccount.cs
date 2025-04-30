@@ -14,6 +14,10 @@ namespace BusinessLogicLayer.Models
         [EmailFormat]
         public string Email { get; set; }
 
+        [StringLength(25, ErrorMessage = "Phone number cannot exceed 25 numbers.")]
+        [PhoneNumberFormat]
+        public string? PhoneNumber { get; set; }
+
         [Required(ErrorMessage = "Password is required.")]
         [MinLength(8, ErrorMessage = "Password must be at least 8 characters long.")]
         public string Password { get; set; }
