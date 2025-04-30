@@ -2,6 +2,8 @@ using BusinessLogicLayer.Models.DTOs;
 using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 namespace SIMACPROJECT.Pages.Account
 {
@@ -86,12 +88,33 @@ namespace SIMACPROJECT.Pages.Account
             if (result != null)
             {
                 TempData["Error"] = result;
-                UserProfileDTO.Email = existingProfile.Email;
+                UserProfileDTO = existingProfile;
                 return Page();
             }
 
             TempData["Success"] = "Settings updated successfully.";
-            return RedirectToPage();
+            return RedirectToPage("/Account/Profile");
+        }
+
+        public async Task<IActionResult> OnPostLogoutAsync()
+        {
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToPage("/Index");
+        }
+
+        public async Task<IActionResult> OnPostDeleteAccountAsync()
+        {
+            var username = User.Identity?.Name ?? string.Empty;
+
+            if (username == string.Empty)
+            {
+                return NotFound();
+            }
+
+            await _userService.DeleteAccountAsync(username);
+
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToPage("/Index");
         }
     }
 }

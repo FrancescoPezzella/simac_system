@@ -47,9 +47,11 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     .AddCookie(options =>
     {
         options.LoginPath = "/Account/LogIn";
+        options.Cookie.HttpOnly = true;     // Doesn't let javascript to read
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Ensure cookies are sent only over HTTPS
+        options.Cookie.SameSite = SameSiteMode.Lax;     // improves security - helps mitigate CSRF attacks - while still allowing reasonable cross-site usage
         options.ExpireTimeSpan = TimeSpan.FromDays(7);
-        options.SlidingExpiration = false; // Do not reset expiration on every request
+        options.SlidingExpiration = true; // Enhance UX - don't log out users who are actively working
     });
 
 var app = builder.Build();
