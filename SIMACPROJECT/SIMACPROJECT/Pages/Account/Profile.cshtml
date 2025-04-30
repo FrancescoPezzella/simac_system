@@ -18,23 +18,25 @@
             <!-- Display non-editable fields -->
             <div class="row mb-3">
                 <div class="col-md-3 fw-bold">Username:</div>
-                <div class="col-md-9">@Model.UserProfile.Username</div>
+                <div class="col-md-9">@Model.UserProfileDTO.Username</div>
             </div>
             <div class="row mb-3">
                 <div class="col-md-3 fw-bold">Email:</div>
-                <div class="col-md-9">@Model.UserProfile.Email</div>
+                <div class="col-md-9">@Model.UserProfileDTO.Email</div>
             </div>
 
             <!-- Start form for editable fields -->
             <form method="post">
                 <!-- Hidden field for Username so the record is identified -->
-                <input type="hidden" asp-for="UserProfile.Username" />
+                <input type="hidden" asp-for="UserProfileDTO.Username" />
 
                 <!-- Editable Phone Number -->
                 <div class="row mb-3">
                     <div class="col-md-3 fw-bold">Phone Number:</div>
                     <div class="col-md-9">
-                        <input type="text" class="form-control" asp-for="UserProfile.PhoneNumber" autocomplete="off" />
+                        <input type="text" class="form-control" 
+                               asp-for="PhoneNumberDTO.PhoneNumber" placeholder="@Model.UserProfileDTO.PhoneNumber" autocomplete="off" />
+                        <span asp-validation-for="PhoneNumberDTO.PhoneNumber" class="text-danger"></span>
                     </div>
                 </div>
 
@@ -44,34 +46,96 @@
                 <h4 class="card-title mb-3">Notification Settings</h4>
                 <div class="mb-3">
                     <div class="form-check">
-                        <input class="form-check-input" asp-for="UserProfile.PushNotifications" type="checkbox" id="pushNotifications" />
+                        <input class="form-check-input" asp-for="UserProfileDTO.PushNotifications" type="checkbox" id="pushNotifications" />
                         <label class="form-check-label" for="pushNotifications">Push Notifications</label>
                     </div>
                 </div>
                 <div class="mb-3">
                     <div class="form-check">
-                        <input class="form-check-input" asp-for="UserProfile.EmailNotifications" type="checkbox" id="emailNotifications" />
+                        <input class="form-check-input" asp-for="UserProfileDTO.EmailNotifications" type="checkbox" id="emailNotifications" />
                         <label class="form-check-label" for="emailNotifications">Email Notifications</label>
                     </div>
                 </div>
                 <div class="mb-5">
                     <div class="form-check">
-                        <input class="form-check-input" asp-for="UserProfile.SMSNotifications" type="checkbox" id="smsNotifications" />
+                        <input class="form-check-input" asp-for="UserProfileDTO.SMSNotifications" type="checkbox" id="smsNotifications" />
                         <label class="form-check-label" for="smsNotifications">SMS Notifications</label>
                     </div>
                 </div>
 
-                @if (ViewData["Message"] != null)
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                        @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                else if (TempData["Success"] != null)
                 {
                     <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-                        @ViewData["Message"]
+                        @TempData["Success"]
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 }
 
-                <!-- Save Button -->
-                <button type="submit" class="btn btn-primary">Save</button>
+                <div class="row mt-4 align-items-center">
+                    <!-- Save button -->
+                    <div class="col text-start">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
             </form>
+
+            <br />
+
+            <!-- Logout button -->
+            <div class="row mt-2">
+                <div class="col text-start">
+                    <form method="post" asp-page-handler="Logout">
+                        <button type="submit" class="btn btn-outline-danger">Logout</button>
+                    </form>
+                </div>
+            </div>
+
+            <br />
+            <hr />
+
+            <h4 class="card-title mb-4">Delete Account</h4>
+
+            <!-- Delete account button -->
+            <div class="text-start mt-4">
+                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                    Delete Account
+                </button>
+            </div>
+
+            <!-- Confirmation modal for deleting account -->
+            <div class="modal fade" id="confirmDeleteModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title" id="confirmDeleteLabel">Confirm Account Deletion</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            Are you sure you want to permanently delete your account? This action cannot be undone.
+                        </div>
+                        <div class="modal-footer">
+                            <form method="post" asp-page-handler="DeleteAccount">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-danger">Yes, Delete My Account</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
+
+    <br />
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
