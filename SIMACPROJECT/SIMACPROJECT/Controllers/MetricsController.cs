@@ -24,7 +24,7 @@ namespace SIMACPROJECT.Controllers
                 return StatusCode(429, new
                 {
                     error = "Rate limit exceeded",
-                    retryAfter = 10 // seconds
+                    retryAfter = 60 // seconds
                 });
             }
 
@@ -34,7 +34,7 @@ namespace SIMACPROJECT.Controllers
                 return StatusCode(503, new
                 {
                     error = "Service temporarily unavailable",
-                    maintenanceWindow = "Back online at " + DateTime.Now.AddSeconds(10).ToString("HH:mm")
+                    maintenanceWindow = "Back online at " + DateTime.Now.AddMinutes(30).ToString("HH:mm")
                 });
             }
 
