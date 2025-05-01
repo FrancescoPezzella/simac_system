@@ -18,7 +18,7 @@ namespace SIMACPROJECT.Controllers
                 Timestamp = DateTime.Now,
                 UsagePercentage = usage,
                 Cores = 4,
-                Critical = usage > 85
+                Critical = usage > 80
             };
 
             return Ok(cpuData);

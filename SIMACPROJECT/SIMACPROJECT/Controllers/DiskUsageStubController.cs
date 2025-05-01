@@ -18,7 +18,7 @@ namespace SIMACPROJECT.Controllers
                 UsagePercentage = usage,
                 TotalSpaceGB = 512,
                 UsedSpaceGB = Math.Round(usage / 100 * 512, 2),
-                Critical = usage > 90
+                Critical = usage > 80
             };
 
             return Ok(diskData);

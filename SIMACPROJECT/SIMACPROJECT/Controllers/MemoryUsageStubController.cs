@@ -17,7 +17,7 @@ namespace SIMACPROJECT.Controllers
                 Timestamp = DateTime.Now,
                 UsagePercentage = usage,
                 TotalMemoryGB = 16,
-                Critical = usage > 85
+                Critical = usage > 80
             };
 
             return Ok(memoryData);
