@@ -14,31 +14,57 @@
 async function loadChartData(metricType) {
     try {
         const response = await fetch(`/api/metrics/${metricType}`);
-        if (!response.ok) throw new Error('Failed to load data');
+
+        if (!response.ok) {
+            // Try to get error details from response
+            let errorMsg = `Simulating errors: Unable to load ${metricType} data`;
+
+            try {
+                const errorResponse = await response.json();
+                if (errorResponse.error) {
+                    errorMsg = errorResponse.error;
+
+                    // Include additional fields if they exist
+                    if (errorResponse.retryAfter) {
+                        errorMsg += ` (retry after ${errorResponse.retryAfter} seconds)`;
+                    }
+                    if (errorResponse.maintenanceWindow) {
+                        errorMsg += ` - ${errorResponse.maintenanceWindow}`;
+                    }
+                }
+            } catch (e) {
+                console.log('Could not parse error details', e);
+            }
+
+            throw new Error(errorMsg);
+        }
 
         const result = await response.json();
         document.getElementById('chart-error').classList.add('d-none');
-        renderChart(result);
+        renderChart(result, metricType);
     }
     catch (error) {
-        console.error('Javascript error:', error);
+        console.error('API error:', error);
 
-        // Show error message
+        // Show error message from controller
         const errorDiv = document.getElementById('chart-error');
-        errorDiv.textContent = `Simulating errors: Unable to load ${metricType} data. Showing fallback (This is intentional)`;
+        errorDiv.textContent = error.message; // Shows the server's error message
         errorDiv.classList.remove('d-none');
 
         renderChart({
             labels: generateTimeLabels(),
-            data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // Zero data as fallback
-            unit: metricType === 'temperature' ? '°C' :
-                metricType === 'disk' ? 'MB/s' : '%',
+            data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            unit:
+                metricType === 'temperature' ? '°C' :
+                metricType === 'memory' ? '%' :
+                metricType === 'disk' ? 'MB/s' :
+                metricType === 'devices' ? '' : '%',
             average: 0
-        });
+        }, metricType);
     }
 }
 
-function renderChart({ labels, data, unit, average }) {
+function renderChart({ labels, data, unit, average }, metricType) {
     const ctx = document.getElementById('lineChart').getContext('2d');
 
     // Destroy previous chart if exists
@@ -46,13 +72,13 @@ function renderChart({ labels, data, unit, average }) {
         window.metricChart.destroy();
     }
 
-    // Chart configuration (minimal, with C# providing most data)
+    // Chart configuration
     window.metricChart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: labels,
             datasets: [{
-                label: `Usage (${unit})`,
+                label: metricType === 'devices' ? `Disconnected Devices` : `Usage (${unit})`,
                 data: data,
                 backgroundColor: 'rgba(54, 162, 235, 0.2)',
                 borderColor: 'rgba(54, 162, 235, 1)',
