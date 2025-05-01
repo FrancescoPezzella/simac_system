@@ -10,7 +10,7 @@ namespace SIMACPROJECT.Controllers
         public IActionResult GetDiskUsage()
         {
             var random = new Random();
-            var usage = Math.Round(random.NextDouble(), 2);
+            var usage = Math.Round(random.NextDouble() * 100, 2);
 
             var diskData = new
             {
