@@ -8,122 +8,67 @@
 
 <h1 class="header">Current status of the system</h1>
 
-<div class="d-flex justify-content-center align-items-center mb-4 gap-4">
-    <div class="dropdown">
-        <button class="btn btn-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            Usage
-        </button>
-        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="usage" />
-                    <input type="hidden" name="parameter" value="very-high" />
-                    <button type="submit" class="dropdown-item">Very High</button>
-                </form>
-            </li>
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="usage" />
-                    <input type="hidden" name="parameter" value="high" />
-                    <button type="submit" class="dropdown-item">High</button>
-                </form>
-            </li>
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="usage" />
-                    <input type="hidden" name="parameter" value="medium" />
-                    <button type="submit" class="dropdown-item">Medium</button>
-                </form>
-            </li>
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="usage" />
-                    <input type="hidden" name="parameter" value="low" />
-                    <button type="submit" class="dropdown-item">Low</button>
-                </form>
-            </li>
-        </ul>
+<div class="d-flex justify-content-center align-items-center flex-wrap gap-3 mb-4">
+    <!-- Alphabetical Sorting -->
+    <div class="btn-group" role="group">
+        <a asp-page="./Status" asp-route-SortOrder="asc" asp-route-FilterCritical="@Model.FilterCritical"
+           class="btn btn-outline-secondary @(Model.SortOrder == "asc" || string.IsNullOrEmpty(Model.SortOrder) ? "active" : "")">
+            A–Z
+        </a>
+        <a asp-page="./Status" asp-route-SortOrder="desc" asp-route-FilterCritical="@Model.FilterCritical"
+           class="btn btn-outline-secondary @(Model.SortOrder == "desc" ? "active" : "")">
+            Z–A
+        </a>
     </div>
-    
-    <div class="dropdown">
-        <button class="btn btn-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            Alphabetically
-        </button>
-        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="alpha" />
-                    <input type="hidden" name="parameter" value="asc" />
-                    <button type="submit" class="dropdown-item">A-Z</button>
-                </form>
-            </li>
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="alpha" />
-                    <input type="hidden" name="parameter" value="desc" />
-                    <button type="submit" class="dropdown-item">Z-A</button>
-                </form>
-            </li>
-        </ul>
-    </div>
-</div>
 
+
+    <!-- Critical Filter -->
+    <div class="btn-group ms-3" role="group">
+        <a asp-page="./Status" asp-route-FilterCritical="" asp-route-SortOrder="@Model.SortOrder"
+           class="btn btn-outline-info @(string.IsNullOrEmpty(Model.FilterCritical) ? "active" : "")">
+            All
+        </a>
+        <a asp-page="./Status" asp-route-FilterCritical="only-critical" asp-route-SortOrder="@Model.SortOrder"
+           class="btn btn-outline-info @(Model.FilterCritical == "only-critical" ? "active" : "")">
+            Critical
+        </a>
+        <a asp-page="./Status" asp-route-FilterCritical="only-noncritical" asp-route-SortOrder="@Model.SortOrder"
+           class="btn btn-outline-info @(Model.FilterCritical == "only-noncritical" ? "active" : "")">
+            Non-Critical
+        </a>
+    </div>
+
+
+    <!-- Refresh Button -->
+    <form method="get">
+        <input type="hidden" name="SortOrder" value="@Model.SortOrder" />
+        <input type="hidden" name="FilterCritical" value="@Model.FilterCritical" />
+        <button type="submit" class="btn btn-outline-primary">Refresh</button>
+    </form>
+</div>
 
 <div class="cards-container">
-    <!-- CPU Card -->
-    <div class="card">
-        <div class="card-title">CPU Usage</div>
-        <div class="stats-info">
-            <div class="round-stat-bar">@Model.CpuData.UsagePercentage %</div>
-            <ul class="info-list">
-                <li><strong>Timestamp:</strong> @Model.CpuData.Timestamp</li>
-                <li><strong>Cores:</strong> @Model.CpuData.Cores</li>
-                <li><strong>Critical:</strong> @(Model.CpuData.Critical ? "Yes" : "No")</li>
-            </ul>
+    @foreach (var card in Model.StatusCards)
+    {
+        <div class="card @(card.Critical ? "critical-card" : "")">
+            <div class="card-title">@card.Name</div>
+            <div class="stats-info">
+                <div class="round-stat-bar @(card.Critical ? "critical-bar" : "")"
+                     style="--percentage: @(card.UsagePercentage)%"
+                     data-percentage="@card.UsagePercentage">
+                </div>
+                <ul class="info-list">
+                    <li><strong>Timestamp:</strong> @card.Timestamp</li>
+                    @foreach (var info in card.Info)
+                    {
+                        <li><strong>@info.Key:</strong> @info.Value</li>
+                    }
+                </ul>
+            </div>
         </div>
-    </div>
-
-    <!-- Memory Card -->
-    <div class="card">
-        <div class="card-title">Memory Usage</div>
-        <div class="stats-info">
-            <div class="round-stat-bar">@Model.MemoryData.UsagePercentage %</div>
-            <ul class="info-list">
-                <li><strong>Timestamp:</strong> @Model.MemoryData.Timestamp</li>
-                <li><strong>Total Memory:</strong> @Model.MemoryData.TotalMemoryGB GB</li>
-                <li><strong>Critical:</strong> @(Model.MemoryData.Critical ? "Yes" : "No")</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Disk Card -->
-    <div class="card">
-        <div class="card-title">Disk Usage</div>
-        <div class="stats-info">
-            <div class="round-stat-bar">@Model.DiskData.UsagePercentage %</div>
-            <ul class="info-list">
-                <li><strong>Timestamp:</strong> @Model.DiskData.Timestamp</li>
-                <li><strong>Used:</strong> @Model.DiskData.UsedSpaceGB GB</li>
-                <li><strong>Total:</strong> @Model.DiskData.TotalSpaceGB GB</li>
-                <li><strong>Critical:</strong> @(Model.DiskData.Critical ? "Yes" : "No")</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Network Card -->
-    <div class="card">
-        <div class="card-title">Network Usage</div>
-        <div class="stats-info">
-            <div class="round-stat-bar">@Model.NetworkData.UsagePercentage %</div>
-            <ul class="info-list">
-                <li><strong>Timestamp:</strong> @Model.NetworkData.Timestamp</li>
-                <li><strong>Download:</strong> @Model.NetworkData.DownloadSpeedMbps Mbps</li>
-                <li><strong>Upload:</strong> @Model.NetworkData.UploadSpeedMbps Mbps</li>
-                <li><strong>Critical:</strong> @(Model.NetworkData.Critical ? "Yes" : "No")</li>
-            </ul>
-        </div>
-    </div>
+    }
 </div>
+
 
 <br />
 <br />

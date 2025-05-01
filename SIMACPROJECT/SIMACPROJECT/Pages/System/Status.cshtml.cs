@@ -1,7 +1,7 @@
 using BusinessLogicLayer.Models.DTOs;
 using BusinessLogicLayer.Services;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -13,10 +13,13 @@ namespace SIMACPROJECT.Pages.System
         private readonly NetworkUsageService _networkService;
         private readonly UserService _userService;
 
-        public CpuUsageViewModel CpuData { get; set; }
-        public MemoryUsageViewModel MemoryData { get; set; }
-        public DiskUsageViewModel DiskData { get; set; }
-        public NetworkUsageViewModel NetworkData { get; set; }
+        public List<SystemStatusCardViewModel> StatusCards { get; set; } = new();
+
+        [BindProperty(SupportsGet = true)]
+        public string? SortOrder { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public string? FilterCritical { get; set; }
 
         public Status(
             CpuUsageService cpuService,
@@ -36,16 +39,78 @@ namespace SIMACPROJECT.Pages.System
         {
             var username = User.Identity?.Name;
             var role = await _userService.GetRoleFromUsernameAsync(username);
-            if (string.IsNullOrEmpty(role))
-            {
-                return RedirectToPage("/Index");
-            }
+            if (string.IsNullOrEmpty(role)) return RedirectToPage("/Index");
 
-            // API Stub Data Fetch
-            CpuData = await _cpuService.GetCpuUsageAsync();
-            MemoryData = await _memoryService.GetMemoryUsageAsync();
-            DiskData = await _diskService.GetDiskUsageAsync();
-            NetworkData = await _networkService.GetNetworkUsageAsync();
+            var cpu = await _cpuService.GetCpuUsageAsync();
+            var mem = await _memoryService.GetMemoryUsageAsync();
+            var disk = await _diskService.GetDiskUsageAsync();
+            var net = await _networkService.GetNetworkUsageAsync();
+
+            StatusCards = new List<SystemStatusCardViewModel>
+            {
+                new()
+                {
+                    Name = "CPU Usage",
+                    UsagePercentage = cpu.UsagePercentage,
+                    Timestamp = cpu.Timestamp.ToString("G"),
+                    Critical = cpu.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        {"Cores", cpu.Cores.ToString()},
+                        {"Critical", cpu.Critical ? "Yes" : "No"}
+                    }
+                },
+                new()
+                {
+                    Name = "Memory Usage",
+                    UsagePercentage = mem.UsagePercentage,
+                    Timestamp = mem.Timestamp.ToString("G"),
+                    Critical = mem.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        {"Total Memory", mem.TotalMemoryGB + " GB"},
+                        {"Critical", mem.Critical ? "Yes" : "No"}
+                    }
+                },
+                new()
+                {
+                    Name = "Disk Usage",
+                    UsagePercentage = disk.UsagePercentage,
+                    Timestamp = disk.Timestamp.ToString("G"),
+                    Critical = disk.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        {"Used Space", disk.UsedSpaceGB + " GB"},
+                        {"Total Space", disk.TotalSpaceGB + " GB"},
+                        {"Critical", disk.Critical ? "Yes" : "No"}
+                    }
+                },
+                new()
+                {
+                    Name = "Network Usage",
+                    UsagePercentage = net.UsagePercentage,
+                    Timestamp = net.Timestamp.ToString("G"),
+                    Critical = net.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        {"Download", net.DownloadSpeedMbps + " Mbps"},
+                        {"Upload", net.UploadSpeedMbps + " Mbps"},
+                        {"Critical", net.Critical ? "Yes" : "No"}
+                    }
+                }
+            };
+
+            // Filter by Critical
+            if (FilterCritical == "only-critical")
+                StatusCards = StatusCards.Where(c => c.Critical).ToList();
+            else if (FilterCritical == "only-noncritical")
+                StatusCards = StatusCards.Where(c => !c.Critical).ToList();
+
+            // Sort Alphabetically
+            if (SortOrder == "desc")
+                StatusCards = StatusCards.OrderByDescending(c => c.Name).ToList();
+            else
+                StatusCards = StatusCards.OrderBy(c => c.Name).ToList();
 
             return Page();
         }
