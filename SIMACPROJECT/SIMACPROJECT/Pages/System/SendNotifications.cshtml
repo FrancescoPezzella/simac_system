@@ -2,6 +2,7 @@
 @model SIMACPROJECT.Pages.System.SendNotificationModel
 @{
     ViewData["Title"] = "Send Notifications";
+    Layout = "Shared/_LayoutSystem";
 }
 
 <div class="container">
@@ -14,21 +15,6 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
-
-    <div class="card mb-4">
-        <div class="card-header">
-            User Information
-        </div>
-        <div class="card-body">
-            <p>Total users with email addresses: <strong>@Model.UserCount</strong></p>
-
-            <form method="post" asp-page-handler="TestEmail">
-                <button type="submit" class="btn btn-outline-primary btn-sm">
-                    Send Test Email
-                </button>
-            </form>
-        </div>
-    </div>
 
     <div class="card">
         <div class="card-header">
@@ -51,14 +37,65 @@
                     </small>
                 </div>
 
-                <button type="submit" class="btn btn-primary">
-                    Send to All Users (@Model.UserCount)
-                </button>
+                @if (Model.role == "Administrator" || Model.role == "Developer")
+                {
+                    <button type="submit" class="btn btn-primary">
+                        Send to All Users (@Model.UserCount)
+                    </button>
+
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#selectUsersModal">
+                        Select Users
+                    </button>
+                }
+                else
+                {
+                    <button class="btn btn-primary" disabled>
+                        Send to All Users (@Model.UserCount)
+                    </button>
+
+                    <button class="btn btn-primary" disabled>
+                        Select Users
+                    </button>
+                }
             </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="selectUsersModal" tabindex="-1" aria-labelledby="selectUsersModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="selectUsersModalLabel">Select Users</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <button class="btn btn-outline-secondary" type="button" id="sort-name">Sort by Name</button>
+                        </div>
+                    </div>
+
+                    <div class="row g-2">
+                        @foreach (var username in Model.Usernames)
+                        {
+                            <div class="col-md-4">
+                                <button class="btn btn-outline-primary w-100 username-btn">@username</button>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <button type="button" class="btn btn-success" id="send-selected-users">Send Email to Selected Users</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/send-notifications.js"></script>
 }

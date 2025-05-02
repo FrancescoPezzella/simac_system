@@ -14,7 +14,7 @@ namespace DataAccessLayer.Domain
 
         public int Role_Id { get; set; }
 
-
+        // Navigation Property
         [ForeignKey("User_Id")]
         public AccountModel Account { get; set; }
         [ForeignKey("Role_Id")]

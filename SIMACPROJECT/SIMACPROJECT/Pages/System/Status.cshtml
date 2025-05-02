@@ -1,112 +1,108 @@
 @page
-@using Org.BouncyCastle.Crypto.Engines
 @model SIMACPROJECT.Pages.System.Status
 @{
     ViewData["Title"] = "System";
     Layout = "Shared/_LayoutSystem";
 }
 
-<h1 class="header">Current status of the system</h1>
+<h1 class="header mt-3 mb-4">System status</h1>
 
-<div class="d-flex justify-content-center align-items-center mb-4 gap-4">
-    <div class="dropdown">
-        <button class="btn btn-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            Usage
-        </button>
-        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="usage" />
-                    <input type="hidden" name="parameter" value="very-high" />
-                    <button type="submit" class="dropdown-item">Very High</button>
-                </form>
-            </li>
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="usage" />
-                    <input type="hidden" name="parameter" value="high" />
-                    <button type="submit" class="dropdown-item">High</button>
-                </form>
-            </li>
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="usage" />
-                    <input type="hidden" name="parameter" value="medium" />
-                    <button type="submit" class="dropdown-item">Medium</button>
-                </form>
-            </li>
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="usage" />
-                    <input type="hidden" name="parameter" value="low" />
-                    <button type="submit" class="dropdown-item">Low</button>
-                </form>
-            </li>
-        </ul>
+<div class="d-flex align-items-center flex-wrap gap-3 mb-4">
+    <!-- Alphabetical Sorting -->
+    <div class="btn-group" role="group">
+        <a asp-page="./Status" asp-route-SortOrder="asc" asp-route-FilterCritical="@Model.FilterCritical"
+           class="btn btn-outline-dark @(Model.SortOrder == "asc" || string.IsNullOrEmpty(Model.SortOrder) ? "active" : "")">
+            A–Z
+        </a>
+        <a asp-page="./Status" asp-route-SortOrder="desc" asp-route-FilterCritical="@Model.FilterCritical"
+           class="btn btn-outline-dark @(Model.SortOrder == "desc" ? "active" : "")">
+            Z–A
+        </a>
     </div>
-    
-    <div class="dropdown">
-        <button class="btn btn-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            Alphabetically
-        </button>
-        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="alpha" />
-                    <input type="hidden" name="parameter" value="asc" />
-                    <button type="submit" class="dropdown-item">A-Z</button>
-                </form>
-            </li>
-            <li>
-                <form method="post" asp-page-handler="Sort">
-                    <input type="hidden" name="sortType" value="alpha" />
-                    <input type="hidden" name="parameter" value="desc" />
-                    <button type="submit" class="dropdown-item">Z-A</button>
-                </form>
-            </li>
-        </ul>
+
+    <!-- Critical Filter -->
+    <div class="btn-group" role="group">
+        <a asp-page="./Status" asp-route-FilterCritical="" asp-route-SortOrder="@Model.SortOrder"
+           class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.FilterCritical) ? "active" : "")">
+            All
+        </a>
+        <a asp-page="./Status" asp-route-FilterCritical="only-critical" asp-route-SortOrder="@Model.SortOrder"
+           class="btn btn-outline-dark @(Model.FilterCritical == "only-critical" ? "active" : "")">
+            Critical
+        </a>
+        <a asp-page="./Status" asp-route-FilterCritical="only-noncritical" asp-route-SortOrder="@Model.SortOrder"
+           class="btn btn-outline-dark @(Model.FilterCritical == "only-noncritical" ? "active" : "")">
+            Non-Critical
+        </a>
     </div>
+
+    <!-- Refresh Button -->
+    <form method="get">
+        <input type="hidden" name="SortOrder" value="@Model.SortOrder" />
+        <input type="hidden" name="FilterCritical" value="@Model.FilterCritical" />
+        <button type="submit" class="btn btn-outline-secondary">Refresh</button>
+    </form>
 </div>
 
+<div class="table-responsive">
+    <table class="table table-striped table-hover mb-5">
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Usage</th>
+                <th>Critical</th>
+                <th>Timestamp</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var card in Model.StatusCards)
+            {
+                <tr class="@(card.Critical ? "table-danger" : "")">
+                    <td><strong>@card.Name</strong></td>
 
-@if (Model?.StatusMockData != null && Model.StatusMockData.Any())
-{
-    <div class="cards-container">
-        
-        @foreach (var status in Model.StatusMockData)
-        {
-            <div class="card">
-                <div class="card-title">@status.Name</div>
-                <div class="stats-info">
-                    <div class="round-stat-bar">@status.Percentage%</div>
-                    <ul class="info-list">
-                        @foreach (var comment in status.Comments)
+                    <td>
+                        <div class="usage-bar-container">
+                            <div class="usage-bar" style="width: @($"{card.UsagePercentage}%")"></div>
+                            <span class="usage-label">@($"{card.UsagePercentage:0.#}%")</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        @if (card.Critical)
                         {
-                            <li>@comment</li>
+                            <span class="badge bg-danger">Warning</span>
                         }
-                    </ul>
-                </div>
-            </div>
-        }
-    </div> 
-}
-else
-{
-    <p class="text-danger">TEOOOOO</p>
-}
+                        else
+                        {
+                            <span class="badge bg-success">OK</span>
+                        }
+                    </td>
 
+                    <td>@card.Timestamp</td>
 
-@* THIS IS COMMENTED TEMPORARILY *@
-<!-- API stubbing example -->
-
-<!-- <h2>CPU Usage</h2>
-<p>Timestamp: @Model.CpuData.Timestamp</p>
-<p>Usage: @Model.CpuData.UsagePercentage %</p>
-<p>Cores: @Model.CpuData.Cores</p>
-<p>Critical: @(Model.CpuData.Critical ? "Yes" : "No")</p>
-<br />
-<br /> -->
+                    <td>
+                        <ul class="metric-details">
+                            @foreach (var info in card.Info)
+                            {
+                                <li><strong>@info.Key:</strong> @info.Value</li>
+                            }
+                        </ul>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 
 @section StatusStyles {
         <link rel="stylesheet" href="~/css/status.css"/>
+}
+
+@section Scripts {
+    <script>
+        setInterval(function () {
+            window.location.reload();
+        }, 5000);
+    </script>
 }

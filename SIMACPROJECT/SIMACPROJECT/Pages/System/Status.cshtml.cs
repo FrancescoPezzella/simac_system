@@ -1,53 +1,118 @@
-using BusinessLogicLayer.Models.DTOs;
+using BusinessLogicLayer.Models.ViewModels;
 using BusinessLogicLayer.Services;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using BusinessLogicLayer;
-using BusinessLogicLayer.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace SIMACPROJECT.Pages.System;
-
-public class Status : PageModel
+namespace SIMACPROJECT.Pages.System
 {
-    private readonly CpuUsageService _cpuService;
-    private readonly StatusMockDataService _statusMockDataService;
-    public List<StatusMockData> StatusMockData { get; set; }
-
-    public CpuUsageViewModel CpuData { get; set; }
-
-    public Status(CpuUsageService cpuService, StatusMockDataService statusMockDataService)
+    public class Status : PageModel
     {
-        _cpuService = cpuService;
-        _statusMockDataService = statusMockDataService;
-        StatusMockData = new List<StatusMockData>();
-    }
-    
-    public async Task OnGetAsync()
-    {
-        CpuData = await _cpuService.GetCpuUsageAsync();
-        
-        StatusMockData = _statusMockDataService.GetStatusMockData();
-    }
+        private readonly CpuUsageService _cpuService;
+        private readonly MemoryUsageService _memoryService;
+        private readonly DiskUsageService _diskService;
+        private readonly NetworkUsageService _networkService;
+        private readonly UserService _userService;
 
-    public IActionResult OnPostSort(string sortType, string parameter)
-    {
-        // Always start with full data
-        StatusMockData = _statusMockDataService.GetStatusMockData() ?? new List<StatusMockData>();
+        public List<SystemStatusCardViewModel> StatusCards { get; set; } = new();
 
-        // Sort only if there is data
-        if (StatusMockData.Any())
+        [BindProperty(SupportsGet = true)]
+        public string? SortOrder { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public string? FilterCritical { get; set; }
+
+        public Status(
+            CpuUsageService cpuService,
+            MemoryUsageService memoryService,
+            DiskUsageService diskService,
+            NetworkUsageService networkService,
+            UserService userService)
         {
-            if (sortType == "usage")
-            {
-                StatusMockData = _statusMockDataService.SortUsage(parameter) ?? new List<StatusMockData>();
-            }
-            else
-            {
-                StatusMockData = _statusMockDataService.SortAlphabetically(parameter) ?? new List<StatusMockData>();
-            }
+            _cpuService = cpuService;
+            _memoryService = memoryService;
+            _diskService = diskService;
+            _networkService = networkService;
+            _userService = userService;
         }
 
-        CpuData = _cpuService.GetCpuUsageAsync().Result;
-        return Page();
+        public async Task<IActionResult> OnGetAsync()
+        {
+            var username = User.Identity?.Name;
+            var role = await _userService.GetRoleFromUsernameAsync(username);
+            if (string.IsNullOrEmpty(role)) return RedirectToPage("/Index");
+
+            var cpu = await _cpuService.GetCpuUsageAsync();
+            var mem = await _memoryService.GetMemoryUsageAsync();
+            var disk = await _diskService.GetDiskUsageAsync();
+            var net = await _networkService.GetNetworkUsageAsync();
+
+            StatusCards = new List<SystemStatusCardViewModel>
+            {
+                new()
+                {
+                    Name = "CPU Usage",
+                    UsagePercentage = cpu.UsagePercentage,
+                    Timestamp = cpu.Timestamp.ToString("G"),
+                    Critical = cpu.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        {"Cores", cpu.Cores.ToString()},
+                        {"Critical", cpu.Critical ? "Yes" : "No"}
+                    }
+                },
+                new()
+                {
+                    Name = "Memory Usage",
+                    UsagePercentage = mem.UsagePercentage,
+                    Timestamp = mem.Timestamp.ToString("G"),
+                    Critical = mem.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        {"Total Memory", mem.TotalMemoryGB + " GB"},
+                        {"Critical", mem.Critical ? "Yes" : "No"}
+                    }
+                },
+                new()
+                {
+                    Name = "Disk Usage",
+                    UsagePercentage = disk.UsagePercentage,
+                    Timestamp = disk.Timestamp.ToString("G"),
+                    Critical = disk.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        {"Used Space", disk.UsedSpaceGB + " GB"},
+                        {"Total Space", disk.TotalSpaceGB + " GB"},
+                        {"Critical", disk.Critical ? "Yes" : "No"}
+                    }
+                },
+                new()
+                {
+                    Name = "Network Usage",
+                    UsagePercentage = net.UsagePercentage,
+                    Timestamp = net.Timestamp.ToString("G"),
+                    Critical = net.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        {"Download", net.DownloadSpeedMbps + " Mbps"},
+                        {"Upload", net.UploadSpeedMbps + " Mbps"},
+                        {"Critical", net.Critical ? "Yes" : "No"}
+                    }
+                }
+            };
+
+            // Filter by Critical
+            if (FilterCritical == "only-critical")
+                StatusCards = StatusCards.Where(c => c.Critical).ToList();
+            else if (FilterCritical == "only-noncritical")
+                StatusCards = StatusCards.Where(c => !c.Critical).ToList();
+
+            // Sort Alphabetically
+            if (SortOrder == "desc")
+                StatusCards = StatusCards.OrderByDescending(c => c.Name).ToList();
+            else
+                StatusCards = StatusCards.OrderBy(c => c.Name).ToList();
+
+            return Page();
+        }
     }
 }

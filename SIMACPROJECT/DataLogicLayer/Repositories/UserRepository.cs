@@ -18,10 +18,46 @@ namespace DataAccessLayer.Repositories
             return await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
         }
 
+        public async Task<bool> PhoneNumberExistsAsync(string phoneNumber)
+        {
+            if (string.IsNullOrEmpty(phoneNumber))
+                return false;
+
+            return await _context.Account.AnyAsync(p => p.PhoneNumber == phoneNumber);
+        }
+
+        public async Task<string> GetRoleByUsername(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+
+            if (user == null)
+                return null;
+
+            var roleName = await _context.RoleManager
+                .Where(rm => rm.User_Id == user.Id)
+                .Join(_context.Role,
+                      rm => rm.Role_Id,
+                      r => r.Id,
+                      (rm, r) => r.Name)
+                .FirstOrDefaultAsync();
+
+            return roleName ?? string.Empty;
+        }
+
         public async Task UpdateUserAsync(AccountModel user)
         {
             _context.Account.Update(user);
             await _context.SaveChangesAsync();
+        }
+
+        public async Task DeleteUserByUsernameAsync(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username.Equals(username));
+            if (user != null)
+            {
+                _context.Account.Remove(user);
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

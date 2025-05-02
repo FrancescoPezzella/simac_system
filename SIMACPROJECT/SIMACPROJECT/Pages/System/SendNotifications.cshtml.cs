@@ -2,6 +2,9 @@ using System.ComponentModel.DataAnnotations;
 using BusinessLogicLayer.Services.EmailServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Text.Json;
+using System.IO;
+using BusinessLogicLayer.Services;
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -9,7 +12,9 @@ namespace SIMACPROJECT.Pages.System
     {
         private readonly DatabaseService _databaseService;
         private readonly EmailService _emailService;
+        private readonly UserService _userService;
 
+        public string role { get; private set; }
         public int UserCount { get; private set; }
 
         [TempData]
@@ -22,17 +27,35 @@ namespace SIMACPROJECT.Pages.System
         [BindProperty]
         [Required(ErrorMessage = "Message content is required")]
         public string Message { get; set; }
+        public List<string> Usernames { get; private set; }
 
-        public SendNotificationModel(DatabaseService db, EmailService es)
+        public SendNotificationModel(DatabaseService db, EmailService es, UserService userService)
         {
             _databaseService = db;
             _emailService = es;
+            _userService = userService;
         }
 
-        public async Task OnGetAsync()
+        public async Task<IActionResult> OnGetAsync()
         {
             var emails = await _databaseService.GetAllUserEmailsAsync();
             UserCount = emails.Count;
+            Usernames = await _databaseService.GetAllUsernamesAsync();
+
+            var username = User.Identity?.Name;
+
+            role = await _userService.GetRoleFromUsernameAsync(username);
+            if (string.IsNullOrEmpty(role))
+            {
+                return RedirectToPage("/Index");
+            }
+
+            if (role == "Administrator" || role == "Developer" || role == "SimacAdministrator")
+            {
+                return Page();
+            }
+
+            return RedirectToPage("/Index");
         }
 
         public async Task<IActionResult> OnPostAsync()
@@ -70,25 +93,36 @@ namespace SIMACPROJECT.Pages.System
             return RedirectToPage();
         }
 
-        public async Task<IActionResult> OnPostTestEmailAsync() //test email
+        public async Task<IActionResult> OnPostSendEmailToSpecificUsers()
         {
-            string testEmail = "kseniia15@gmail.com";
+            using var reader = new StreamReader(Request.Body);
+            var body = await reader.ReadToEndAsync();
+            var selectedUsernames = JsonSerializer.Deserialize<List<string>>(body);
 
-            bool result = await _emailService.SendEmailAsync(
-                testEmail,
-                "Test Notification from SIMAC Project",
-                "This is a test email to verify that the notification system is working correctly.");
-
-            if (result)
+            if (selectedUsernames == null || !selectedUsernames.Any())
             {
-                StatusMessage = $"Test email sent successfully to {testEmail}";
+                return new JsonResult(new { success = false, message = "No users selected." });
+            }
+
+            var emails = await _databaseService.GetEmailsByUsernamesAsync(selectedUsernames);
+
+            var (sent, failed) = await _emailService.SendBulkEmailAsync(emails,"Test Subject" , "Test Message");
+
+            string resultMessage;
+            if (sent > 0 && failed.Count == 0)
+            {
+                resultMessage = $"Emails successfully sent to {sent} users.";
+            }
+            else if (sent > 0)
+            {
+                resultMessage = $"Sent to {sent} users, failed for {failed.Count}.";
             }
             else
             {
-                StatusMessage = $"Failed to send test email to {testEmail}. Check your email settings.";
+                resultMessage = "No emails were sent.";
             }
 
-            return RedirectToPage();
+            return new JsonResult(new { success = true, message = resultMessage });
         }
     }
 }
