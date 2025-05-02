@@ -15,7 +15,10 @@ namespace SIMACPROJECT.Pages.Account
         }
 
         [BindProperty]
-        public UserProfileDTO UserProfile { get; set; } = new UserProfileDTO();
+        public UserProfileDTO UserProfileDTO { get; set; } = new UserProfileDTO();
+
+        [BindProperty]
+        public PhoneNumberDTO PhoneNumberDTO { get; set; } = new PhoneNumberDTO();
 
         public async Task<IActionResult> OnGetAsync()
         {
@@ -30,12 +33,8 @@ namespace SIMACPROJECT.Pages.Account
             {
                 return NotFound();
             }
-            UserProfile = profile;
 
-            if (TempData["Message"] != null)
-            {
-                ViewData["Message"] = TempData["Message"];
-            }
+            UserProfileDTO = profile;
 
             return Page();
         }
@@ -49,31 +48,50 @@ namespace SIMACPROJECT.Pages.Account
                 return NotFound();
             }
 
-            // Load the existing profile from the DB.
             var existingProfile = await _userService.GetUserProfileAsync(currentUser);
             if (existingProfile == null)
             {
                 return NotFound();
             }
 
-            // Update the Phone Number field and notification settings from the bound model.
-            existingProfile.PhoneNumber = UserProfile.PhoneNumber;
-            existingProfile.PushNotifications = UserProfile.PushNotifications;
-            existingProfile.EmailNotifications = UserProfile.EmailNotifications;
-            existingProfile.SMSNotifications = UserProfile.SMSNotifications;
-
-            // Now update the database.
-            await _userService.UpdateUserProfileAsync(existingProfile);
-
-            // Refresh the profile to confirm changes.
-            var profile = await _userService.GetUserProfileAsync(currentUser);
-            if (profile == null)
+            // Only validate if a value is entered!
+            if (!string.IsNullOrEmpty(PhoneNumberDTO.PhoneNumber))
             {
-                return NotFound();
+                TryValidateModel(PhoneNumberDTO, nameof(PhoneNumberDTO));
+
+                if (ModelState[$"{nameof(PhoneNumberDTO)}.{nameof(PhoneNumberDTO.PhoneNumber)}"]?.Errors.Count > 0)
+                {
+                    // Repopulate the planet
+                    UserProfileDTO = existingProfile;
+                    return Page();
+                }
             }
-            UserProfile = profile;
-            TempData["Message"] = "Settings updated successfully.";
-            return RedirectToPage("/Account/Profile");
+
+            // DOESN'T modify the existing Data
+            var updateRequest = new UserProfileDTO
+            {
+                Username = currentUser,
+                Email = existingProfile.Email,
+                // Use new phone if provided, otherwise keep existing one
+                PhoneNumber = string.IsNullOrEmpty(PhoneNumberDTO.PhoneNumber)
+                    ? existingProfile.PhoneNumber
+                    : PhoneNumberDTO.PhoneNumber,
+                PushNotifications = UserProfileDTO.PushNotifications,
+                EmailNotifications = UserProfileDTO.EmailNotifications,
+                SMSNotifications = UserProfileDTO.SMSNotifications
+            };
+
+            var result = await _userService.UpdateUserProfileAsync(updateRequest);
+
+            if (result != null)
+            {
+                TempData["Error"] = result;
+                UserProfileDTO.Email = existingProfile.Email;
+                return Page();
+            }
+
+            TempData["Success"] = "Settings updated successfully.";
+            return RedirectToPage();
         }
     }
 }

@@ -12,11 +12,11 @@
         <form method="get" class="row">
             <div class="form-group col-md-4">
                 <label for="time" class="form-label">Filter by Time:</label>
-                <input type="date" id="time" name="time" class="form-control">
+                <input type="date" id="time" name="time" class="form-control" value="@Model.FilterTime">
             </div>
             <div class="form-group col-md-4">
                 <label for="activity" class="form-label">Filter by Activity:</label>
-                <select id="activity" name="activity" class="form-control">
+                <select id="activity" name="activity" class="form-control" asp-for="FilterActivity">
                     <option value="">All</option>
                     <option value="Maintenance">Maintenance</option>
                     <option value="Update">Update</option>
@@ -24,7 +24,6 @@
                 </select>
             </div>
             <div class="col-md-4 d-flex align-items-end">
-                <div class="form-group col-md-4 d-flex align-items-end text-right"></div>
                 <button type="submit" class="btn btn-primary">Filter</button>
             </div>
         </form>
@@ -40,7 +39,7 @@
             </tr>
         </thead>
         <tbody>
-        @if (Model.Logs != null)
+        @if (Model.Logs != null && Model.Logs.Any())
         {
             @foreach (var log in Model.Logs)
             {
@@ -50,6 +49,12 @@
                     <td>@log.LogTime</td>
                 </tr>
             }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3" class="text-center">No logs found</td>
+            </tr>
         }
         </tbody>
     </table>

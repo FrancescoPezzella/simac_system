@@ -61,27 +61,11 @@ namespace SIMACPROJECT.Pages.System
                 .ToList();
         }
 
-        public async Task<IActionResult> OnPostTestEmailAsync()
-        {
-            string testEmail = "kseniia15@gmail.com";
-
-            bool result = await _emailService.SendEmailAsync(
-                testEmail,
-                "Test Notification",
-                "This is a test email to verify that the notification system is working correctly.");
-
-            StatusMessage = result
-                ? $"Test email sent successfully to {testEmail}."
-                : $"Failed to send test email to {testEmail}. Check your email settings.";
-
-            return RedirectToPage();
-        }
-
         public async Task<IActionResult> OnPostSendToSelectionAsync()
         {
             if (!ModelState.IsValid)
             {
-                await ReloadUsersWithRoles(); 
+                await ReloadUsersWithRoles();
                 return Page();
             }
 
