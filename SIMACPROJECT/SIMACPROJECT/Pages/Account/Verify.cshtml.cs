@@ -56,7 +56,7 @@ public class VerifyModel : PageModel
             return RedirectToPage("/System/Status");
         }
 
-        ViewData["Message"] = "Invalid code. Please try again.";
+        ViewData["ErrorMessage"] = "Invalid code. Please try again.";
         return Page();
     }
     

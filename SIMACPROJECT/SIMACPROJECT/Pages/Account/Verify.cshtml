@@ -3,22 +3,29 @@
 @{
     ViewData["Title"] = "Verify Account";
     var message = ViewData["Message"]?.ToString();
+    var errorMessage = ViewData["ErrorMessage"]?.ToString();
 }
     
 <div class="login-container">
     <h2>2 Factor Authentification</h2>
 
-    @if (!string.IsNullOrWhiteSpace(message))
+    @if (!string.IsNullOrWhiteSpace(ViewData["Message"]?.ToString()))
     {
-            <div class="alert alert-success" role="alert">
+        <div class="alert alert-success" role="alert">
             @message
-            </div>
+        </div>
+    }
+    else if (!string.IsNullOrWhiteSpace(ViewData["ErrorMessage"]?.ToString()))
+    {
+        <div class="alert alert-danger" role="alert">
+            @errorMessage
+        </div>
     }
     else if (!ViewData.ModelState.IsValid)
     {
-            <div class="alert alert-danger">
+        <div class="alert alert-danger">
             @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
-            </div>
+        </div>
     }
         
     <form method="post">
