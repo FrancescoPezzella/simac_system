@@ -21,6 +21,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BusinessLogicLayer\BusinessLogicLayer.csproj" />
+    <ProjectReference Include="..\DataLogicLayer\DataAccessLayer.csproj" />
+    <ProjectReference Include="..\SIMACPROJECT\SIMACPROJECT.csproj" />
   </ItemGroup>
 
   <ItemGroup>
