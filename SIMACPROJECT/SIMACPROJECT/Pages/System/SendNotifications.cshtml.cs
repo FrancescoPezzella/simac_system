@@ -1,9 +1,7 @@
-using System.ComponentModel.DataAnnotations;
-using BusinessLogicLayer.Services.EmailServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Text.Json;
-using System.IO;
+using System.ComponentModel.DataAnnotations;
+using BusinessLogicLayer.Services.EmailServices;
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -22,109 +20,169 @@ namespace SIMACPROJECT.Pages.System
         public string Subject { get; set; }
 
         [BindProperty]
-        [Required(ErrorMessage = "Message content is required")]
+        [Required(ErrorMessage = "Message is required")]
         public string Message { get; set; }
-        public List<string> Usernames { get; private set; }
 
-        public SendNotificationModel(DatabaseService db, EmailService es)
+        [BindProperty]
+        public string SelectedRole { get; set; }
+
+        [BindProperty(SupportsGet = false)]
+        public List<string> SelectedUsernames { get; set; }
+
+
+        public List<string> AllRoles { get; } = new() { "Administrator", "SimacAdministrator", "Developer", "Reporter" };
+
+        public List<UserWithRole> UsersWithRoles { get; private set; }
+
+        public SendNotificationModel(DatabaseService databaseService, EmailService emailService)
         {
-            _databaseService = db;
-            _emailService = es;
+            _databaseService = databaseService;
+            _emailService = emailService;
         }
 
         public async Task OnGetAsync()
         {
             var emails = await _databaseService.GetAllUserEmailsAsync();
             UserCount = emails.Count;
-            Usernames = await _databaseService.GetAllUsernamesAsync();
+
+            var allUsers = await _databaseService.GetAllUsernamesWithRolesAsync();
+
+            var roleOrder = new Dictionary<string, int>
+            {
+                { "Administrator", 1 },
+                { "SimacAdministrator", 2 },
+                { "Developer", 3 },
+                { "Reporter", 4 }
+            };
+
+            UsersWithRoles = allUsers
+                .OrderBy(u => roleOrder.ContainsKey(u.Role) ? roleOrder[u.Role] : 99)
+                .ThenBy(u => u.Username)
+                .ToList();
         }
 
-        public async Task<IActionResult> OnPostAsync()
-        {
-            var emails = await _databaseService.GetAllUserEmailsAsync();
-            UserCount = emails.Count;
-
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
-
-            if (UserCount == 0)
-            {
-                StatusMessage = "No users found to notify.";
-                return RedirectToPage();
-            }
-
-            // Send emails in bulk
-            var (sent, failed) = await _emailService.SendBulkEmailAsync(emails, Subject, Message);
-
-            if (sent > 0 && failed.Count == 0)
-            {
-                StatusMessage = $"Success! Notification sent to all {sent} users.";
-            }
-            else if (sent > 0 && failed.Count > 0)
-            {
-                StatusMessage = $"Partial success: Sent to {sent} users. Failed to send to {failed.Count} users.";
-            }
-            else
-            {
-                StatusMessage = "Failed to send notifications. Check your email settings.";
-            }
-
-            return RedirectToPage();
-        }
-
-        public async Task<IActionResult> OnPostTestEmailAsync() //test email
+        public async Task<IActionResult> OnPostTestEmailAsync()
         {
             string testEmail = "kseniia15@gmail.com";
 
             bool result = await _emailService.SendEmailAsync(
                 testEmail,
-                "Test Notification from SIMAC Project",
+                "Test Notification",
                 "This is a test email to verify that the notification system is working correctly.");
 
-            if (result)
-            {
-                StatusMessage = $"Test email sent successfully to {testEmail}";
-            }
-            else
-            {
-                StatusMessage = $"Failed to send test email to {testEmail}. Check your email settings.";
-            }
+            StatusMessage = result
+                ? $"Test email sent successfully to {testEmail}."
+                : $"Failed to send test email to {testEmail}. Check your email settings.";
 
             return RedirectToPage();
         }
 
-        public async Task<IActionResult> OnPostSendEmailToSpecificUsers()
+        public async Task<IActionResult> OnPostSendToSelectionAsync()
         {
-            using var reader = new StreamReader(Request.Body);
-            var body = await reader.ReadToEndAsync();
-            var selectedUsernames = JsonSerializer.Deserialize<List<string>>(body);
-
-            if (selectedUsernames == null || !selectedUsernames.Any())
+            if (!ModelState.IsValid)
             {
-                return new JsonResult(new { success = false, message = "No users selected." });
+                await ReloadUsersWithRoles(); 
+                return Page();
             }
 
-            var emails = await _databaseService.GetEmailsByUsernamesAsync(selectedUsernames);
+            var targetUsernames = new HashSet<string>();
 
-            var (sent, failed) = await _emailService.SendBulkEmailAsync(emails,"Test Subject" , "Test Message");
+            //  Add users from selected role (if any)
+            if (!string.IsNullOrWhiteSpace(SelectedRole))
+            {
+                var allUsers = await _databaseService.GetAllUsernamesWithRolesAsync();
+                var roleUsers = allUsers
+                    .Where(u => u.Role == SelectedRole)
+                    .Select(u => u.Username);
 
-            string resultMessage;
-            if (sent > 0 && failed.Count == 0)
-            {
-                resultMessage = $"Emails successfully sent to {sent} users.";
-            }
-            else if (sent > 0)
-            {
-                resultMessage = $"Sent to {sent} users, failed for {failed.Count}.";
-            }
-            else
-            {
-                resultMessage = "No emails were sent.";
+                foreach (var user in roleUsers)
+                    targetUsernames.Add(user);
             }
 
-            return new JsonResult(new { success = true, message = resultMessage });
+            // Manually read selected usernames from form if Razor binding failed
+            if (Request.HasFormContentType)
+            {
+                var formValues = Request.Form["SelectedUsernames"];
+                SelectedUsernames = formValues.ToList(); // ? manually populate the bound list
+            }
+
+            if (SelectedUsernames != null && SelectedUsernames.Any())
+            {
+                foreach (var user in SelectedUsernames)
+                    targetUsernames.Add(user);
+            }
+
+
+            // Neither role nor users selected
+            if (!targetUsernames.Any())
+            {
+                StatusMessage = "Please select a role and/or specific users to send the message to.";
+                await ReloadUsersWithRoles();
+                return Page();
+            }
+
+            // Retrieve email addresses for selected usernames
+            var targetEmails = await _databaseService.GetEmailsByUsernamesAsync(targetUsernames.ToList());
+
+            if (!targetEmails.Any())
+            {
+                StatusMessage = "No email addresses found for the selected users.";
+                await ReloadUsersWithRoles();
+                return Page();
+            }
+
+            // Send email
+            var (sent, failed) = await _emailService.SendBulkEmailAsync(targetEmails, Subject, Message);
+
+            StatusMessage = sent > 0 && failed.Count == 0
+                ? $"Emails successfully sent to {sent} users."
+                : sent > 0
+                    ? $"Sent to {sent} users, failed for {failed.Count}."
+                    : "No emails were sent.";
+
+            return RedirectToPage();
+        }
+
+        private async Task ReloadUsersWithRoles()
+        {
+            var allUsers = await _databaseService.GetAllUsernamesWithRolesAsync();
+
+            var roleOrder = new Dictionary<string, int>
+            {
+                { "Administrator", 1 },
+                { "SimacAdministrator", 2 },
+                { "Developer", 3 },
+                { "Reporter", 4 }
+            };
+
+            UsersWithRoles = allUsers
+                .OrderBy(u => roleOrder.ContainsKey(u.Role) ? roleOrder[u.Role] : 99)
+                .ThenBy(u => u.Username)
+                .ToList();
+        }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            if (!ModelState.IsValid) return Page();
+
+            var emails = await _databaseService.GetAllUserEmailsAsync();
+            UserCount = emails.Count;
+
+            if (emails.Count == 0)
+            {
+                StatusMessage = "No users found to notify.";
+                return RedirectToPage();
+            }
+
+            var (sent, failed) = await _emailService.SendBulkEmailAsync(emails, Subject, Message);
+
+            StatusMessage = sent > 0 && failed.Count == 0
+                ? $"Success! Sent to {sent} users."
+                : sent > 0
+                    ? $"Partial success. Sent to {sent}, failed for {failed.Count}."
+                    : "Failed to send notifications.";
+
+            return RedirectToPage();
         }
     }
 }
