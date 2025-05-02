@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using BusinessLogicLayer.Services.EmailServices;
+using DataAccessLayer.Domain;
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -29,10 +30,9 @@ namespace SIMACPROJECT.Pages.System
         [BindProperty(SupportsGet = false)]
         public List<string> SelectedUsernames { get; set; }
 
+        public List<string> AllRoles { get; private set; }
 
-        public List<string> AllRoles { get; } = new() { "Administrator", "SimacAdministrator", "Developer", "Reporter" };
-
-        public List<UserWithRole> UsersWithRoles { get; private set; }
+        public List<RoleManagerModel> UsersWithRoles { get; private set; } 
 
         public SendNotificationModel(DatabaseService databaseService, EmailService emailService)
         {
@@ -47,19 +47,17 @@ namespace SIMACPROJECT.Pages.System
 
             var allUsers = await _databaseService.GetAllUsernamesWithRolesAsync();
 
-            var roleOrder = new Dictionary<string, int>
-            {
-                { "Administrator", 1 },
-                { "SimacAdministrator", 2 },
-                { "Developer", 3 },
-                { "Reporter", 4 }
-            };
+            AllRoles = await _databaseService.GetAllRoleNamesAsync();
+
+            var roleOrder = AllRoles.Select((role, index) => new { role, index })
+                                    .ToDictionary(x => x.role, x => x.index + 1);
 
             UsersWithRoles = allUsers
-                .OrderBy(u => roleOrder.ContainsKey(u.Role) ? roleOrder[u.Role] : 99)
-                .ThenBy(u => u.Username)
+                .OrderBy(u => roleOrder.ContainsKey(u.Role.Name) ? roleOrder[u.Role.Name] : 99)
+                .ThenBy(u => u.Account.Username)
                 .ToList();
         }
+
 
         public async Task<IActionResult> OnPostSendToSelectionAsync()
         {
@@ -76,8 +74,9 @@ namespace SIMACPROJECT.Pages.System
             {
                 var allUsers = await _databaseService.GetAllUsernamesWithRolesAsync();
                 var roleUsers = allUsers
-                    .Where(u => u.Role == SelectedRole)
-                    .Select(u => u.Username);
+                    .Where(u => u.Role.Name == SelectedRole)
+                    .Select(u => u.Account.Username);
+
 
                 foreach (var user in roleUsers)
                     targetUsernames.Add(user);
@@ -126,22 +125,18 @@ namespace SIMACPROJECT.Pages.System
 
             return RedirectToPage();
         }
-
         private async Task ReloadUsersWithRoles()
         {
             var allUsers = await _databaseService.GetAllUsernamesWithRolesAsync();
 
-            var roleOrder = new Dictionary<string, int>
-            {
-                { "Administrator", 1 },
-                { "SimacAdministrator", 2 },
-                { "Developer", 3 },
-                { "Reporter", 4 }
-            };
+            AllRoles = await _databaseService.GetAllRoleNamesAsync();
+
+            var roleOrder = AllRoles.Select((role, index) => new { role, index })
+                                    .ToDictionary(x => x.role, x => x.index + 1);
 
             UsersWithRoles = allUsers
-                .OrderBy(u => roleOrder.ContainsKey(u.Role) ? roleOrder[u.Role] : 99)
-                .ThenBy(u => u.Username)
+                .OrderBy(u => roleOrder.ContainsKey(u.Role.Name) ? roleOrder[u.Role.Name] : 99)
+                .ThenBy(u => u.Account.Username)
                 .ToList();
         }
 

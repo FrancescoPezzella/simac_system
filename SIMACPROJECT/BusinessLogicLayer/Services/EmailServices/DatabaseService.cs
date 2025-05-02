@@ -1,89 +1,40 @@
-﻿using BusinessLogicLayer.Services.EmailServices;
-using Dapper;
-using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Configuration;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Net.Mail;
+﻿using DataAccessLayer.Domain;
+using DataAccessLayer.Repositories;
 
 namespace BusinessLogicLayer.Services.EmailServices
 {
     public class DatabaseService
     {
-        private readonly string _connectionString;
+        private readonly UserRepository _userRepository;
 
-        public DatabaseService(IConfiguration config)
+        public DatabaseService(UserRepository userRepository)
         {
-            _connectionString = config.GetConnectionString("MyDbContext");
+            _userRepository = userRepository;
         }
 
-        public async Task<List<string>> GetAllUserEmailsAsync()
+        public Task<List<string>> GetAllUserEmailsAsync()
         {
-            using var connection = new SqlConnection(_connectionString);
-            await connection.OpenAsync();
-
-            var emails = await connection.QueryAsync<string>(
-                "SELECT Email FROM Account WHERE Email IS NOT NULL");
-
-            return emails.ToList();
+            return _userRepository.GetAllUserEmailsAsync();
         }
 
-        public async Task<List<string>> GetAllUsernamesAsync()
+        public Task<List<string>> GetAllUsernamesAsync()
         {
-            using var connection = new SqlConnection(_connectionString);
-            await connection.OpenAsync();
-
-            var usernames = await connection.QueryAsync<string>(
-                "SELECT Username FROM Account");
-
-            return usernames.ToList();
+            return _userRepository.GetAllUsernamesAsync();
         }
 
-        public async Task<List<string>> GetEmailsByUsernamesAsync(List<string> usernames)
+        public Task<List<string>> GetAllRoleNamesAsync()
         {
-            using var connection = new SqlConnection(_connectionString);
-            await connection.OpenAsync();
-
-            var emails = await connection.QueryAsync<string>(
-                "SELECT Email FROM Account WHERE Username IN @Usernames",
-                new { Usernames = usernames });
-
-            return emails.ToList();
+            return _userRepository.GetAllRoleNamesAsync();
         }
 
-        public async Task<List<UserWithRole>> GetAllUsernamesWithRolesAsync()
+        public Task<List<string>> GetEmailsByUsernamesAsync(List<string> usernames)
         {
-            using var connection = new SqlConnection(_connectionString);
-            await connection.OpenAsync();
-
-            var sql = @"
-        SELECT A.Username, R.Name AS Role
-        FROM Account A
-        JOIN RoleManager RM ON A.Id = RM.User_Id
-        JOIN Role R ON RM.Role_Id = R.Id
-        WHERE A.Email IS NOT NULL
-        ORDER BY 
-            CASE R.Name
-                WHEN 'Administrator' THEN 1
-                WHEN 'SimacAdministrator' THEN 2
-                WHEN 'Developer' THEN 3
-                WHEN 'Reporter' THEN 4
-                ELSE 99
-            END,
-            A.Username";
-
-            var result = await connection.QueryAsync<UserWithRole>(sql);
-            return result.ToList();
+            return _userRepository.GetEmailsByUsernamesAsync(usernames);
         }
 
-
-    }
-
-    public class UserWithRole
-    {
-        public string Username { get; set; }
-        public string Role { get; set; }
+        public Task<List<RoleManagerModel>> GetAllUsernamesWithRolesAsync()
+        {
+            return _userRepository.GetAllUsersWithRolesAsync();
+        }
     }
 }

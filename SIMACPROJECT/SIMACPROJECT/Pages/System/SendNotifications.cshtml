@@ -32,17 +32,27 @@
                     <span asp-validation-for="Message" class="text-danger"></span>
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="SelectedRole" class="form-label">Send to Role</label>
-                    <select asp-for="SelectedRole" class="form-select" data-val="false">
-                        <option value="">-- Select a Role --</option>
-                        @foreach (var role in Model.AllRoles)
-                        {
-                            <option value="@role">@role</option>
-                        }
-                    </select>
-                    <small class="form-text text-muted">Select a role to send to all users with that role.</small>
-                </div>
+                @if (Model.AllRoles != null && Model.AllRoles.Any())
+                {
+                    <div class="mb-3">
+                        <label asp-for="SelectedRole" class="form-label">Send to Role</label>
+                        <select asp-for="SelectedRole" class="form-select" data-val="false">
+                            <option value="">-- Select a Role --</option>
+                            @foreach (var role in Model.AllRoles)
+                            {
+                                <option value="@role">@role</option>
+                            }
+                        </select>
+                        <small class="form-text text-muted">Select a role to send to all users with that role.</small>
+                    </div>
+                }
+                else
+                {
+                    <div class="mb-3 text-danger">
+                        No roles available. Please check the database or role setup.
+                    </div>
+                }
+
 
                 <div class="mb-3">
                     <label for="SelectedUsernames" class="form-label">Or Select Specific Users</label>
@@ -51,8 +61,9 @@
                         <option disabled>Select users</option>
                         @foreach (var user in Model.UsersWithRoles)
                         {
-                            <option value="@user.Username">@user.Username (@user.Role)</option>
+                            <option value="@user.Account.Username">@user.Account.Username (@user.Role.Name)</option>
                         }
+
                     </select>
 
                     <input type="hidden" name="SelectedUsernames" value="" /> 
