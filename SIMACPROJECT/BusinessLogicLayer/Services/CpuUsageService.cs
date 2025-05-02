@@ -1,7 +1,5 @@
-﻿using System.Net.Http;
-using System.Text.Json;
-using BusinessLogicLayer.Models.DTOs;
-using BusinessLogicLayer.Models;
+﻿using System.Text.Json;
+using BusinessLogicLayer.Models.ViewModels;
 
 namespace BusinessLogicLayer.Services
 {
@@ -17,7 +15,9 @@ namespace BusinessLogicLayer.Services
         public async Task<CpuUsageViewModel?> GetCpuUsageAsync()
         {
             var response = await _httpClient.GetAsync("/api/cpuusagestub");
-            if (!response.IsSuccessStatusCode) return null;
+            
+            if (!response.IsSuccessStatusCode)
+                return null;
 
             var json = await response.Content.ReadAsStringAsync();
             return JsonSerializer.Deserialize<CpuUsageViewModel>(json, new JsonSerializerOptions

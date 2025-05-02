@@ -49,5 +49,15 @@ namespace DataAccessLayer.Repositories
             _context.Account.Update(user);
             await _context.SaveChangesAsync();
         }
+
+        public async Task DeleteUserByUsernameAsync(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username.Equals(username));
+            if (user != null)
+            {
+                _context.Account.Remove(user);
+                await _context.SaveChangesAsync();
+            }
+        }
     }
 }
