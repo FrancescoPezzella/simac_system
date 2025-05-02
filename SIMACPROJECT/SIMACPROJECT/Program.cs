@@ -6,8 +6,11 @@ using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using SIMACPROJECT.ServiceRegistrations;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var configuration = builder.Configuration;
 
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<MyDbContext>(options =>
@@ -16,19 +19,17 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 // API stubbing
 builder.Services.AddHttpClient();
 builder.Services.AddControllers();
+builder.Services.AddStubApiClients(configuration);
 // Services
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
-builder.Services.AddSingleton<StatusMockDataService>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 // Sign Up
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
-
-var configuration = builder.Configuration;
 
 builder.Services.AddHttpClient<CpuUsageService>(client =>
 {
