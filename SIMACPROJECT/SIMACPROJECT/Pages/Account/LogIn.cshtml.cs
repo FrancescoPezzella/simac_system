@@ -47,14 +47,40 @@ public class LogInModel : PageModel
             return Page();
         }
 
-        var code = await _userService.GetTwoFactorCode(user.Username);
+        if (await _userService.TwoFactorIsEnabled(user.Username))
+        {
+            var code = await _userService.GetTwoFactorCode(user.Username);
 
-        await _emailService.SendEmailAsync(
-            user.Email,
-            "CAMIS: 2 Factor Authentication",
-            $"Your two-factor authentication code is: {code}");
+            await _emailService.SendEmailAsync(
+                user.Email,
+                "CAMIS: 2 Factor Authentication",
+                $"Your two-factor authentication code is: {code}");
 
-        return RedirectToPage("/Account/Verify", new { username = user.Username });
+            return RedirectToPage("/Account/Verify", new { username = user.Username });
+        }
+
+        var trackedUser = await _dbContext.Account.FirstAsync(u => u.Id == user.Id);
+        trackedUser.LastLogin = DateTime.Now;
+        await _dbContext.SaveChangesAsync();
+        await _userService.RemoveTwoFactorCode(user.Username);
+
+        var claims = new List<Claim>
+        {
+            new Claim(ClaimTypes.Name, user.Username)
+        };
+
+        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var authProperties = new AuthenticationProperties
+        {
+            ExpiresUtc = DateTimeOffset.UtcNow.AddDays(7),
+            IsPersistent = true
+        };
+
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+
+        ViewData["Message"] = $"Successfully logged in as {user.Username}";
+
+        return RedirectToPage("/System/Status");
 
     }
 }

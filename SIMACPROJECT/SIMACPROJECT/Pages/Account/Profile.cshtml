@@ -56,10 +56,17 @@
                         <label class="form-check-label" for="emailNotifications">Email Notifications</label>
                     </div>
                 </div>
-                <div class="mb-5">
+                <div class="mb-3">
                     <div class="form-check">
                         <input class="form-check-input" asp-for="UserProfileDTO.SMSNotifications" type="checkbox" id="smsNotifications" />
                         <label class="form-check-label" for="smsNotifications">SMS Notifications</label>
+                    </div>
+                </div>
+                
+                <div class="mb-5">
+                    <div class="form-check">
+                        <input class="form-check-input" asp-for="UserProfileDTO.TwoFactorAuthentification" type="checkbox" id="twoFactorAuthentification" />
+                        <label class="form-check-label" for="smsNotifications">2FA</label>
                     </div>
                 </div>
 

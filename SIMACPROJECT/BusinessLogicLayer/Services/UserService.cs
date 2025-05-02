@@ -27,7 +27,8 @@ namespace BusinessLogicLayer.Services
                 Password = user.Password,
                 PushNotifications = user.PushNotifications ?? false,
                 EmailNotifications = user.EmailNotifications ?? false,
-                SMSNotifications = user.SMSNotifications ?? false
+                SMSNotifications = user.SMSNotifications ?? false,
+                TwoFactorAuthentification = user.TwoFactorAuthentification ?? false
             };
         }
 
@@ -58,6 +59,7 @@ namespace BusinessLogicLayer.Services
                 user.PushNotifications = dto.PushNotifications;
                 user.EmailNotifications = dto.EmailNotifications;
                 user.SMSNotifications = dto.SMSNotifications;
+                user.TwoFactorAuthentification = dto.TwoFactorAuthentification;
 
                 await _userRepository.UpdateUserAsync(user);
                 return null; // Success
@@ -112,6 +114,11 @@ namespace BusinessLogicLayer.Services
             }
 
             return new string(code);
+        }
+
+        public async Task<bool> TwoFactorIsEnabled(string username)
+        {
+            return await _userRepository.TwoFactorIsEnabled(username) ?? false;
         }
     }
 }

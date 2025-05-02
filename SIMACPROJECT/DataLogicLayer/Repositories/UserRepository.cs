@@ -88,5 +88,14 @@ namespace DataAccessLayer.Repositories
             }
         }
 
+        public async Task<bool?> TwoFactorIsEnabled(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            if (user == null)
+                return false;
+
+            return user.TwoFactorAuthentification;
+        }
+
     }
 }
