@@ -14,8 +14,11 @@ namespace UnitTesting
             {
                 Username = "user",
                 Email = "user@example.com",
+                // MobilePhone will be tested once added to the model
+                //MobilePhone = null,
                 Password = "password123",
                 ConfirmPassword = "password123"
+                
             };
 
             var results = new List<ValidationResult>();
@@ -32,6 +35,7 @@ namespace UnitTesting
             {
                 Username = "user",
                 Email = "user@example.com",
+                //MobilePhone = null,
                 Password = "password123",
                 ConfirmPassword = "wrongpass"
             };
