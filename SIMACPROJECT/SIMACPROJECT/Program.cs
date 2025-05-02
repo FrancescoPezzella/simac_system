@@ -6,8 +6,11 @@ using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using SIMACPROJECT.ServiceRegistrations;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var configuration = builder.Configuration;
 
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<MyDbContext>(options =>
@@ -16,6 +19,7 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 // API stubbing
 builder.Services.AddHttpClient();
 builder.Services.AddControllers();
+builder.Services.AddStubApiClients(configuration);
 // Services
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
@@ -26,27 +30,6 @@ builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 // Sign Up
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
-
-
-var configuration = builder.Configuration;
-
-// API stubbing dependency injection
-builder.Services.AddHttpClient<CpuUsageService>(client =>
-{
-    client.BaseAddress = new Uri(configuration["StubApi:BaseUrl"]);
-});
-builder.Services.AddHttpClient<MemoryUsageService>(client =>
-{
-    client.BaseAddress = new Uri(configuration["StubApi:BaseUrl"]);
-});
-builder.Services.AddHttpClient<DiskUsageService>(client =>
-{
-    client.BaseAddress = new Uri(configuration["StubApi:BaseUrl"]);
-});
-builder.Services.AddHttpClient<NetworkUsageService>(client =>
-{
-    client.BaseAddress = new Uri(configuration["StubApi:BaseUrl"]);
-});
 
 // Repositories
 builder.Services.AddScoped<UserRepository>();

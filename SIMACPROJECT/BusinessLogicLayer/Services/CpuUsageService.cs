@@ -1,5 +1,5 @@
 ﻿using System.Text.Json;
-using BusinessLogicLayer.Models.DTOs;
+using BusinessLogicLayer.Models.ViewModels;
 
 namespace BusinessLogicLayer.Services
 {
