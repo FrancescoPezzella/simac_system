@@ -9,24 +9,27 @@
 }
 
 <h1 class="text-black fw-bold p-2">Manage Roles</h1>
-<div class="container-fluid px-2" style="background-color: #FFE7D9;">
 
-    <!-- Column headers (hidden on mobile) -->
-    <div class="row d-none d-sm-flex" style="background-color: #9476B4; height: 50px; align-items: center;">
-        <div class="col-sm-4 column-custom ps-3"
-             id="id01" onclick="sortTable('userTable', 0, 'id01')">
-            User
-        </div>
-        <div class="col-sm-4 column-custom"
-             id="id02" onclick="sortTable('userTable', 1, 'id02')">
-            Project
-        </div>
-        <div class="col-sm-4 column-custom ps-2"
-             id="id03" onclick="sortTable('userTable', 2, 'id03')">
-            Role
-        </div>
+<!-- Column headers (hidden on mobile) -->
+<div class="d-none d-sm-flex" style="background-color: #6a47d5; height: 50px; align-items: center;">
+    <div class="col-sm-4 column-custom ps-3"
+            id="id01" onclick="sortTable('userTable', 0, 'id01')">
+        User
     </div>
+    <div class="col-sm-4 column-custom"
+            id="id02" onclick="sortTable('userTable', 1, 'id02')">
+        Project
+    </div>
+    <div class="col-sm-3 column-custom"
+            id="id03" onclick="sortTable('userTable', 2, 'id03')">
+        Role
+    </div>
+    <div class="col-sm-1 ps-2">
+        
+    </div>
+</div>
 
+<div class="container-fluid" style="background-color: #fff4ed;">
     <!-- Display messages -->
     @if (TempData["Error"] != null)
     {
@@ -80,12 +83,12 @@
                 <input type="text" class="form-control rounded-pill px-3 w-100"
                        name="username"
                        placeholder="Add new user here..."
-                       style="background-color: #FFCACA; border-color: #ffb6c1;">
+                       style="background-color: #e1bcb9; border-color: #ffb6c1;">
             </div>
             <div class="col-sm-4 mb-3">
                 <select class="form-select w-100"
                         name="roleId"
-                        style="background-color: #542C7E; color: white; border: none;">
+                            style="background-color: #6a47d5; color: white; border: none;">
                     <option value="" disabled selected>Select Role</option>
                     <option value="1">Administrator</option>
                     <option value="2">Simac Administrator</option>
@@ -95,7 +98,7 @@
             </div>
             <div class="col-sm-2 mb-3">
                 <button type="submit" class="btn text-white w-100"
-                        style="background-color: #542C7E;">
+                            style="background-color: #6a47d5;">
                     Add User
                 </button>
             </div>
