@@ -9,7 +9,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BusinessLogicLayer", "Busin
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DataAccessLayer", "DataLogicLayer\DataAccessLayer.csproj", "{3358F15E-62DB-4BFB-BB45-846B408B29FE}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTesting", "UnitTesting\UnitTesting.csproj", "{54C2AFCA-5A07-4D7D-A715-04D7381EF8D6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTesting", "UnitTesting\UnitTesting.csproj", "{9AC52452-D15F-4C94-BDBE-10116FD0735A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,15 +29,15 @@ Global
 		{3358F15E-62DB-4BFB-BB45-846B408B29FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3358F15E-62DB-4BFB-BB45-846B408B29FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3358F15E-62DB-4BFB-BB45-846B408B29FE}.Release|Any CPU.Build.0 = Release|Any CPU
-		{54C2AFCA-5A07-4D7D-A715-04D7381EF8D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{54C2AFCA-5A07-4D7D-A715-04D7381EF8D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{54C2AFCA-5A07-4D7D-A715-04D7381EF8D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{54C2AFCA-5A07-4D7D-A715-04D7381EF8D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9AC52452-D15F-4C94-BDBE-10116FD0735A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9AC52452-D15F-4C94-BDBE-10116FD0735A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9AC52452-D15F-4C94-BDBE-10116FD0735A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9AC52452-D15F-4C94-BDBE-10116FD0735A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {7B6DA309-E792-4CA2-B062-795E471FF217}
+		SolutionGuid = {C6CCAFC6-9E1D-4804-A757-17EA8DEC141F}
 	EndGlobalSection
 EndGlobal
