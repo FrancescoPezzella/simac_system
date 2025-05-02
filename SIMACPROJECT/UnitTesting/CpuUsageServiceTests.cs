@@ -8,6 +8,8 @@ using System.Net;
 using System.Text.Json;
 using BusinessLogicLayer.Models.DTOs;
 using System.Threading;
+using BusinessLogicLayer.Models.ViewModels;
+
 
 namespace UnitTesting
 {

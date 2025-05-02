@@ -1,6 +1,8 @@
 ﻿using Xunit;
 using BusinessLogicLayer.Models.DTOs;
 using System;
+using BusinessLogicLayer.Models.ViewModels;
+
 
 namespace UnitTesting
 {
