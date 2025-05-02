@@ -1,18 +1,25 @@
-﻿using Dapper;
+﻿using BusinessLogicLayer.Services.EmailServices;
+using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Net.Mail;
+
 namespace BusinessLogicLayer.Services.EmailServices
 {
     public class DatabaseService
     {
-        private readonly EmailRepository _emailRepository;
+        private readonly string _connectionString;
 
-        public DatabaseService(EmailRepository emailRepository)
+        public DatabaseService(IConfiguration config)
         {
-            _emailRepository = emailRepository;
+            _connectionString = config.GetConnectionString("MyDbContext");
         }
 
-        public Task<List<string>> GetAllUserEmailsAsync()
+        public async Task<List<string>> GetAllUserEmailsAsync()
         {
             using var connection = new SqlConnection(_connectionString);
             await connection.OpenAsync();
@@ -36,7 +43,14 @@ namespace BusinessLogicLayer.Services.EmailServices
 
         public async Task<List<string>> GetEmailsByUsernamesAsync(List<string> usernames)
         {
-            return _emailRepository.GetEmailsByUsernamesAsync(usernames);
+            using var connection = new SqlConnection(_connectionString);
+            await connection.OpenAsync();
+
+            var emails = await connection.QueryAsync<string>(
+                "SELECT Email FROM Account WHERE Username IN @Usernames",
+                new { Usernames = usernames });
+
+            return emails.ToList();
         }
 
         public async Task<List<UserWithRole>> GetAllUsernamesWithRolesAsync()
