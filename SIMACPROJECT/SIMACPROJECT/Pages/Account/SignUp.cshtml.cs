@@ -69,10 +69,3 @@ public class SignUpModel : PageModel
         return RedirectToPage("/Index");
     }
 }
-
-
-
-
-
-
-
