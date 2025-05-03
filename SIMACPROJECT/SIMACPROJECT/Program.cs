@@ -31,6 +31,12 @@ builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
 
+builder.Services.AddHttpClient<CpuUsageService>(client =>
+{
+    var baseUrl = configuration["StubApi:BaseUrl"];
+    client.BaseAddress = new Uri(baseUrl!);
+});
+
 // Repositories
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<LogRepository>();

@@ -10,5 +10,6 @@
         public bool PushNotifications { get; set; }
         public bool EmailNotifications { get; set; }
         public bool SMSNotifications { get; set; }
+        public bool TwoFactorAuthentification { get; set; }
     }
 }

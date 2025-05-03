@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using BusinessLogicLayer.Models;
 using BusinessLogicLayer.Services;
+using BusinessLogicLayer.Services.EmailServices;
 using DataAccessLayer.Data;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -11,15 +12,17 @@ using Microsoft.EntityFrameworkCore;
 public class LogInModel : PageModel
 {
     private readonly MyDbContext _dbContext;
-    private UserService _userService;
+    private readonly UserService _userService;
+    private readonly EmailService _emailService;
 
     [BindProperty]
     public AddLogInRequest AddNewLogInRequest { get; set; } = default!;
 
-    public LogInModel(MyDbContext myDbContext, UserService userService)
+    public LogInModel(MyDbContext myDbContext, UserService userService, EmailService emailService)
     {
         _dbContext = myDbContext;
         _userService = userService;
+        _emailService = emailService;
     }
 
     public void OnGet()
@@ -35,6 +38,7 @@ public class LogInModel : PageModel
 
         // Check if the user exists in the database
         var user = await _dbContext.Account
+            .AsNoTracking()
             .FirstOrDefaultAsync(u => u.Username == AddNewLogInRequest.Username);
 
         if (user == null || !BCrypt.Net.BCrypt.Verify(AddNewLogInRequest.Password, user.Password))
@@ -43,12 +47,23 @@ public class LogInModel : PageModel
             return Page();
         }
 
-        // Update last login timestamp
-        user.LastLogin = DateTime.Now;
-        _dbContext.Account.Update(user);
-        await _dbContext.SaveChangesAsync();
+        if (await _userService.TwoFactorIsEnabled(user.Username))
+        {
+            var code = await _userService.GetTwoFactorCode(user.Username);
 
-        // Create claims for the authenticated user
+            await _emailService.SendEmailAsync(
+                user.Email,
+                "CAMIS: 2 Factor Authentication",
+                $"Your two-factor authentication code is: {code}");
+
+            return RedirectToPage("/Account/Verify", new { username = user.Username });
+        }
+
+        var trackedUser = await _dbContext.Account.FirstAsync(u => u.Id == user.Id);
+        trackedUser.LastLogin = DateTime.Now;
+        await _dbContext.SaveChangesAsync();
+        await _userService.RemoveTwoFactorCode(user.Username);
+
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.Name, user.Username)
@@ -58,7 +73,7 @@ public class LogInModel : PageModel
         var authProperties = new AuthenticationProperties
         {
             ExpiresUtc = DateTimeOffset.UtcNow.AddDays(7),
-            IsPersistent = true // Cookies remain after browser is closed
+            IsPersistent = true
         };
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
