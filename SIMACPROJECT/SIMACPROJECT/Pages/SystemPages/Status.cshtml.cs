@@ -5,7 +5,7 @@ using BusinessLogicLayer;
 using BusinessLogicLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace SIMACPROJECT.Pages.System;
+namespace SIMACPROJECT.Pages.SystemPages;
 
 public class Status : PageModel
 {

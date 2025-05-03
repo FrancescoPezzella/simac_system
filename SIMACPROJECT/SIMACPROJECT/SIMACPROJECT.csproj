@@ -7,6 +7,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\Resources\Pages\Index.en.resx" />
+    <Content Remove="wwwroot\Resources\Pages\Index.ro.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot\Resources\Pages\Index.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <CustomToolNamespace>Resources.Pages</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="wwwroot\Resources\Pages\Index.ro.resx">
+      <CustomToolNamespace>Resources.Pages</CustomToolNamespace>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Dapper" Version="2.1.66" />
     <PackageReference Include="MailKit" Version="4.11.0" />

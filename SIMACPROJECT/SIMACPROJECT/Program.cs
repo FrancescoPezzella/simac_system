@@ -5,29 +5,41 @@ using DataAccessLayer.Data;
 using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddRazorPages();
+// Add services to the container.
+builder.Services.AddRazorPages()
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization(options => {
+        options.DataAnnotationLocalizerProvider = (type, factory) =>
+            factory.Create(type);
+    });
+
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MyDbContext")));
 
 // API stubbing
 builder.Services.AddHttpClient();
 builder.Services.AddControllers();
+
 // Services
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddSingleton<StatusMockDataService>();
+
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+
 // Sign Up
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
-
 
 var configuration = builder.Configuration;
 
@@ -42,20 +54,23 @@ builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<LogRepository>();
 builder.Services.AddScoped<EmailRepository>();
 
-// Authentication services aka Cookies
+// Authentication services
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
         options.LoginPath = "/Account/LogIn";
-        options.Cookie.HttpOnly = true;     // Doesn't let javascript to read
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Ensure cookies are sent only over HTTPS
-        options.Cookie.SameSite = SameSiteMode.Lax;     // improves security - helps mitigate CSRF attacks - while still allowing reasonable cross-site usage
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.SameSite = SameSiteMode.Lax;
         options.ExpireTimeSpan = TimeSpan.FromDays(7);
-        options.SlidingExpiration = true; // Enhance UX - don't log out users who are actively working
+        options.SlidingExpiration = true;
     });
+
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 var app = builder.Build();
 
+// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
@@ -67,15 +82,40 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+var supportedCultures = new[]
+{
+    new CultureInfo("en"),
+    new CultureInfo("nl")
+};
+
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("en"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures,
+    RequestCultureProviders = new[] { new CookieRequestCultureProvider() }
+});
+
 app.UseAuthentication();
 app.UseAuthorization();
 
-// If user has cookies, still updates Last Login time
+// Language endpoint
+app.MapGet("/SetLanguage", (string culture, string returnUrl, HttpContext context) =>
+{
+    context.Response.Cookies.Append(
+        CookieRequestCultureProvider.DefaultCookieName,
+        CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+        new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1) }
+    );
+
+    return Results.LocalRedirect(returnUrl);
+});
+
+// Last login update middleware
 app.Use(async (context, next) =>
 {
     await next();
 
-    // Only proceed if user is authenticated aka Cookies
     if (context.User.Identity?.IsAuthenticated == true)
     {
         var db = context.RequestServices.GetRequiredService<MyDbContext>();
@@ -83,7 +123,6 @@ app.Use(async (context, next) =>
 
         if (!string.IsNullOrEmpty(username))
         {
-            // Simple update without any time checks
             await db.Account
                 .Where(u => u.Username == username)
                 .ExecuteUpdateAsync(u =>
@@ -93,7 +132,6 @@ app.Use(async (context, next) =>
 });
 
 app.MapRazorPages();
-
 app.MapControllers();
 
 app.Run();

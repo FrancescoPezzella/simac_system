@@ -1,7 +1,10 @@
 using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
+
 
 namespace SIMACPROJECT.Pages
 {
@@ -9,18 +12,27 @@ namespace SIMACPROJECT.Pages
     {
         // We're not logging so this can be removed from default pages
         private readonly ILogger<IndexModel> _logger;
+        private readonly IStringLocalizer<IndexModel> _localizer;
+
 
         private readonly MyDbContext _dbContext;
         private readonly UserService _userService;
 
         public string Role { get; set; }
+        public string Title => _localizer["Title"];
+        public string WelcomeMessage => _localizer["WelcomeMessage"];
+        public string SubMessage => _localizer["SubMessage"];
+        public string ButtonText => _localizer["ButtonText"];
 
-        public IndexModel(ILogger<IndexModel> logger, MyDbContext myDbContext, UserService userService)
+
+        public IndexModel( ILogger<IndexModel> logger, MyDbContext dbContext, UserService userService, IStringLocalizer<IndexModel> localizer)
         {
             _logger = logger;
-            _dbContext = myDbContext;
+            _dbContext = dbContext;
             _userService = userService;
+            _localizer = localizer;
         }
+
 
         public async Task OnGet()
         {
@@ -44,6 +56,17 @@ namespace SIMACPROJECT.Pages
             }
 
             return RedirectToPage("/System/Status");
+        }
+
+        public IActionResult OnPostSetLanguage(string culture, string returnUrl)
+        {
+            Response.Cookies.Append(
+                CookieRequestCultureProvider.DefaultCookieName,
+                CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+                new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1) }
+            );
+
+            return LocalRedirect(returnUrl);
         }
     }
 }
