@@ -53,7 +53,8 @@ function sortTable(tableId, columnIndex, headerId) {
 
 function updateSortIndicators(tableId, sortedColumnIndex, isAscending) {
     // Get the indicator
-    const headerRow = document.querySelector(`#${tableId}`).previousElementSibling;
+    const headerRow = document.getElementById(tableId).parentElement.previousElementSibling;
+
     headerRow.querySelectorAll('.sort-indicator').forEach(el => el.remove());
 
     const headerColumns = headerRow.querySelectorAll('div[onclick]');

@@ -1,11 +1,16 @@
-﻿.form-select, .form-select, .btn {
-    height: 100%;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
+﻿@media (min-width: 576px) {
+    .row-middle {
+        height: 40px;
+    }
 }
 
-.rounded-pill {
-    border-radius: 1.5rem !important;
+.form-control, .form-select, .btn-add {
+    height: 40px;
+}
+
+.form-control {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
 }
 
 .dropdown-menu {
