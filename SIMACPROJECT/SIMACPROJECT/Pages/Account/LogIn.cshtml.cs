@@ -78,8 +78,6 @@ public class LogInModel : PageModel
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
 
-        ViewData["Message"] = $"Successfully logged in as {user.Username}";
-
         return RedirectToPage("/System/Status");
 
     }

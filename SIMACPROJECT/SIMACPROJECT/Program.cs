@@ -46,6 +46,7 @@ builder.Services.AddScoped<EmailRepository>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
+        options.Cookie.Name = "Camis.AuthCookie";
         options.LoginPath = "/Account/LogIn";
         options.Cookie.HttpOnly = true;     // Doesn't let javascript to read
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Ensure cookies are sent only over HTTPS

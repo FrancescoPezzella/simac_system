@@ -1,13 +1,13 @@
+using System.Security.Claims;
 using BusinessLogicLayer.Models;
 using BusinessLogicLayer.Services;
-using DataAccessLayer.Data;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 public class SignUpModel : PageModel
 {
-    private readonly MyDbContext _dbContext;
-
     [BindProperty]
     public AddAccount AddNewUserRequest { get; set; } = default!;
     public SignUpService _accountService { get; set; }
@@ -50,7 +50,23 @@ public class SignUpModel : PageModel
             return Page();
         }
 
-        return RedirectToPage("/Account/LogIn");
+        // User is also logged in automatically
+
+        var claims = new List<Claim>
+        {
+            new Claim(ClaimTypes.Name, AddNewUserRequest.Username)
+        };
+
+        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var authProperties = new AuthenticationProperties
+        {
+            ExpiresUtc = DateTimeOffset.UtcNow.AddDays(7),
+            IsPersistent = true
+        };
+
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+
+        return RedirectToPage("/Index");
     }
 }
 
