@@ -33,12 +33,12 @@
             <div class="nav-right">
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <a href="/Account/Profile" class="nav-link">Welcome, @User.Identity.Name</a>
+                    <a href="/Account/Profile" class="nav-link">Logged in as @User.Identity.Name</a>
                 }
                 else
                 {
-                    <a href="/Login" class="nav-link">Login</a>
-                    <a href="/Register" class="nav-link">Register</a>
+                    <a href="/Account/LogIn" class="nav-link">Log In</a>
+                    <a href="/Account/SignUp" class="nav-link">Register</a>
                 }
             </div>
         </nav>
