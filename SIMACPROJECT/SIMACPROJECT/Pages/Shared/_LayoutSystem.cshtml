@@ -31,8 +31,6 @@
                 </a>
             </div>
             <div class="nav-right">
-                <a href="/ContactUs" class="nav-link">Contact Us</a>
-
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <a href="/Account/Profile" class="nav-link">Welcome, @User.Identity.Name</a>
