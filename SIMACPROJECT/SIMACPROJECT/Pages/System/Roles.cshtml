@@ -4,14 +4,11 @@
     ViewData["Title"] = "Manage Roles";
     Layout = "Shared/_LayoutSystem";
 }
-@{
-    var message = ViewData["Message"]?.ToString();
-}
 
 <h1 class="header mt-3 mb-4">Manage Roles</h1>
 
 <!-- Column headers (hidden on mobile) -->
-<div class="d-flex" style="background-color: #8f88ea; height: 50px; align-items: center;">
+<div class="d-flex" style="background-color: #4a47e6; height: 50px; align-items: center;">
     <div class="col-4 column-custom ps-3"
             id="id01" onclick="sortTable('userTable', 0, 'id01')">
         User
@@ -88,7 +85,7 @@
             <div class="col-sm-4 col-8 mb-3">
                 <select class="form-select w-100"
                         name="roleId"
-                            style="background-color: #8f88ea; color: white; border: none;">
+                            style="background-color: #4a47e6; color: white; border: none;">
                     <option value="" disabled selected>Select Role</option>
                     <option value="1">Administrator</option>
                     <option value="2">Simac Administrator</option>
@@ -98,7 +95,7 @@
             </div>
             <div class="col-sm-2 col-4 mb-3">
                 <button type="submit" class="btn btn-add text-white w-100"
-                            style="background-color: #8f88ea;">
+                            style="background-color: #4a47e6;">
                     Add User
                 </button>
             </div>
