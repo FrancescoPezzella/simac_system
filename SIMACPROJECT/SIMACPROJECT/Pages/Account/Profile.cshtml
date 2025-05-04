@@ -13,6 +13,22 @@
         </div>
         <!-- Card Body -->
         <div class="card-body">
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            else if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
             <h4 class="card-title mb-4">Profile Information</h4>
 
             <!-- Display non-editable fields -->
@@ -63,57 +79,43 @@
                     </div>
                 </div>
                 
-                <div class="mb-5">
+                <hr />
+                <h4 class="card-title mb-3">Security Settings</h4>
+                <div class="mb-4">
                     <div class="form-check">
                         <input class="form-check-input" asp-for="UserProfileDTO.TwoFactorAuthentification" type="checkbox" id="twoFactorAuthentification" />
-                        <label class="form-check-label" for="smsNotifications">2FA</label>
+                        <label class="form-check-label" for="twoFactorAuthentification">Enable Two-Factor Authentication (2FA)</label>
                     </div>
                 </div>
 
-                @if (TempData["Error"] != null)
-                {
-                    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-                        @TempData["Error"]
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                }
-                else if (TempData["Success"] != null)
-                {
-                    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-                        @TempData["Success"]
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                }
-
-                <div class="row mt-4 align-items-center">
-                    <!-- Save button -->
-                    <div class="col text-start">
-                        <button type="submit" class="btn btn-primary">Save</button>
-                    </div>
+                <!-- Save button -->
+                <div class="text-start mb-4">
+                    <button type="submit" class="btn btn-primary">Save</button>
                 </div>
+                
             </form>
 
-            <br />
-
-            <!-- Logout button -->
-            <div class="row mt-2">
-                <div class="col text-start">
-                    <form method="post" asp-page-handler="Logout">
-                        <button type="submit" class="btn btn-outline-danger">Logout</button>
-                    </form>
-                </div>
-            </div>
-
-            <br />
             <hr />
 
-            <h4 class="card-title mb-4">Delete Account</h4>
+            <h4 class="card-title mb-4">Account Controls</h4>
 
-            <!-- Delete account button -->
-            <div class="text-start mt-4">
-                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
-                    Delete Account
-                </button>
+            <div class="row mt-4 align-items-center">
+
+                <!-- Logout button -->
+                <div class="col text-start">
+                    <div class="col text-start">
+                        <form method="post" asp-page-handler="Logout">
+                            <button type="submit" class="btn btn-danger">Logout</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Delete account button -->
+                <div class="col text-end">
+                    <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
+                        Delete Account
+                    </button>
+                </div>
             </div>
 
             <!-- Confirmation modal for deleting account -->
