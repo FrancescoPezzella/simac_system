@@ -24,6 +24,9 @@ builder.Services.AddStubApiClients(configuration);
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
+//interfaces
+builder.Services.AddScoped<IDatabaseService, DatabaseService>();
+
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();

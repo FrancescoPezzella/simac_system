@@ -3,7 +3,7 @@ using DataAccessLayer.Repositories;
 
 namespace BusinessLogicLayer.Services.EmailServices
 {
-    public class DatabaseService
+    public class DatabaseService : IDatabaseService
     {
         private readonly UserRepository _userRepository;
 
