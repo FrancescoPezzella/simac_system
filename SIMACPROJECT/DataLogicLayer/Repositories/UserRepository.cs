@@ -3,6 +3,8 @@ using DataAccessLayer.Domain;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Dapper;
+using System.Data;
+using System.Data.Common;
 
 
 
@@ -95,8 +97,10 @@ namespace DataAccessLayer.Repositories
 
         public async Task<List<RoleManagerModel>> GetAllUsersWithRolesAsync()
         {
-            var connection = _context.Database.GetDbConnection();
-            await connection.OpenAsync();
+            var connection = (DbConnection)_context.Database.GetDbConnection();
+
+            if (connection.State != System.Data.ConnectionState.Open)
+                await connection.OpenAsync();
 
             const string sql = @"
         SELECT 
@@ -130,6 +134,7 @@ namespace DataAccessLayer.Repositories
 
             return result.ToList();
         }
+
 
     }
 }

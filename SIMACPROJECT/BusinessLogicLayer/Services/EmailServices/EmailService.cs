@@ -20,7 +20,7 @@ namespace BusinessLogicLayer.Services.EmailServices
             {
                 var message = new MimeMessage();
 
-                message.From.Add(new MailboxAddress("Sender Name", _configuration["SmtpSettings:FromEmail"])); // your Gmail
+                message.From.Add(new MailboxAddress("Camis Notification", _configuration["SmtpSettings:FromEmail"])); // your Gmail
                 message.To.Add(new MailboxAddress("Receiver Name", toEmail));  // test recipient
                 message.Subject = subject;
                 message.Body = new TextPart("html") { Text = body };
