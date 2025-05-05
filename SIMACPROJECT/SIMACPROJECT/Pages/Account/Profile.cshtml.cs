@@ -80,7 +80,8 @@ namespace SIMACPROJECT.Pages.Account
                     : PhoneNumberDTO.PhoneNumber,
                 PushNotifications = UserProfileDTO.PushNotifications,
                 EmailNotifications = UserProfileDTO.EmailNotifications,
-                SMSNotifications = UserProfileDTO.SMSNotifications
+                SMSNotifications = UserProfileDTO.SMSNotifications,
+                TwoFactorAuthentification = UserProfileDTO.TwoFactorAuthentification
             };
 
             var result = await _userService.UpdateUserProfileAsync(updateRequest);

@@ -25,5 +25,6 @@ namespace BusinessLogicLayer.Models
         [Required(ErrorMessage = "Please confirm your password.")]
         [Compare("Password", ErrorMessage = "Passwords do not match.")]
         public string ConfirmPassword { get; set; }
+        public DateTime? LastLogin { get; set; } = DateTime.UtcNow;
     }
 }
