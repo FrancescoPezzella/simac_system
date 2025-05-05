@@ -80,6 +80,44 @@ namespace DataAccessLayer.Repositories
                 .ToListAsync();
         }
 
+        public async Task AddTwoFactorCode(string username, string code)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            if (user != null)
+            {
+                user.TwoFactorCode = code;
+                _context.Account.Update(user);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task<string?> GetTwoFactorCode(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            return user?.TwoFactorCode;
+        }
+
+        public async Task RemoveTwoFactorCode(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            if (user != null)
+            {
+                user.TwoFactorCode = null;
+                _context.Account.Update(user);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task<bool?> TwoFactorIsEnabled(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            if (user == null)
+                return false;
+
+            return user.TwoFactorAuthentification;
+        }
+
+
         public async Task<List<string>> GetEmailsByUsernamesAsync(List<string> usernames)
         {
             return await _context.Account
