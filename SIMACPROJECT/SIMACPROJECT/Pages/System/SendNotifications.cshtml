@@ -5,8 +5,12 @@
     Layout = "Shared/_LayoutSystem";
 }
 
+@section StylesNotifs {
+    <link rel="stylesheet" href="~/css/notifications-page.css" />
+}
+
 <div class="container">
-    <h2>Send Notification</h2>
+    <h2 class="notification-heading">Send Notification</h2>
 
     @if (!string.IsNullOrEmpty(Model.StatusMessage))
     {
@@ -53,24 +57,20 @@
                     </div>
                 }
 
-
                 <div class="mb-3">
                     <label for="SelectedUsernames" class="form-label">Or Select Specific Users</label>
-
                     <select name="SelectedUsernames" class="form-select" multiple>
                         <option disabled>Select users</option>
                         @foreach (var user in Model.UsersWithRoles)
                         {
                             <option value="@user.Account.Username">@user.Account.Username (@user.Role.Name)</option>
                         }
-
                     </select>
 
-                    <input type="hidden" name="SelectedUsernames" value="" /> 
+                    <input type="hidden" name="SelectedUsernames" value="" />
 
                     <small class="form-text text-muted">Hold Ctrl (Cmd) to select multiple users. Leave blank if using role.</small>
                 </div>
-
 
                 <button type="submit" class="btn btn-primary">Send Notification</button>
             </form>
