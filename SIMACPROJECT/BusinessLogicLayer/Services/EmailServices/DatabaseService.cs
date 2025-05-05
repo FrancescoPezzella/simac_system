@@ -1,4 +1,4 @@
-﻿using BusinessLogicLayer.Services.EmailServices;
+﻿using BusinessLogicLayer.Interfaces;
 using Microsoft.Data.SqlClient;
 
 public class DatabaseService : IDatabaseService

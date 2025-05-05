@@ -2,7 +2,7 @@
 using Moq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using BusinessLogicLayer.Services.EmailServices; // Adjust namespace
+using BusinessLogicLayer.Interfaces; // Adjust namespace
 
 namespace UnitTesting
 {
