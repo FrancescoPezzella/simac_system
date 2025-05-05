@@ -14,11 +14,9 @@ namespace UnitTesting
             {
                 Username = "user",
                 Email = "user@example.com",
-                // MobilePhone will be tested once added to the model
-                //MobilePhone = null,
+                PhoneNumber = "123-456-7890", 
                 Password = "password123",
                 ConfirmPassword = "password123"
-                
             };
 
             var results = new List<ValidationResult>();
@@ -28,6 +26,7 @@ namespace UnitTesting
             Assert.True(isValid);
         }
 
+
         [Fact]
         public void MismatchedPasswords_ShouldFailValidation()
         {
@@ -35,7 +34,7 @@ namespace UnitTesting
             {
                 Username = "user",
                 Email = "user@example.com",
-                //MobilePhone = null,
+                PhoneNumber = "123-456-7890",
                 Password = "password123",
                 ConfirmPassword = "wrongpass"
             };
