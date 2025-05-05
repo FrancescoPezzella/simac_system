@@ -6,7 +6,7 @@
 }
 
 <div class="container">
-    <h2>Send Notification to All Users</h2>
+    <h2>Send Emails</h2>
 
     @if (!string.IsNullOrEmpty(Model.StatusMessage))
     {
@@ -18,7 +18,7 @@
 
     <div class="card">
         <div class="card-header">
-            Compose Notification
+            Compose Email:
         </div>
         <div class="card-body">
             <form method="post">
@@ -104,11 +104,12 @@
 <style>
     /* General container */
     .container {
-        background-color: #f4f4f9; 
-        padding: 20px;
+        background-color: #f4f4f9;
+        padding: 10px 20px 20px 20px; 
         border-radius: 8px;
-        margin-top: 20px;
+        margin-top: 45px;
     }
+
 
     /* Heading */
     h2 {
