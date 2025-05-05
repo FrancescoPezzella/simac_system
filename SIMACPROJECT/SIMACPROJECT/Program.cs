@@ -22,7 +22,14 @@ builder.Services.AddControllers();
 builder.Services.AddStubApiClients(configuration);
 // Services
 builder.Services.AddScoped<UserService>();
-builder.Services.AddScoped<DatabaseService>();
+builder.Services.AddScoped<IDatabaseService>(sp =>
+{
+    var configuration = sp.GetRequiredService<IConfiguration>();
+    var emailRepository = sp.GetRequiredService<EmailRepository>();
+    var connectionString = configuration.GetConnectionString("MyDbContext");
+    return new DatabaseService(connectionString, emailRepository);
+});
+
 builder.Services.AddSingleton<EmailService>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();

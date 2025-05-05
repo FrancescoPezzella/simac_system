@@ -5,12 +5,13 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Text.Json;
 using System.IO;
 using BusinessLogicLayer.Services;
+using BusinessLogicLayer.Interfaces;
 
 namespace SIMACPROJECT.Pages.System
 {
     public class SendNotificationModel : PageModel
     {
-        private readonly DatabaseService _databaseService;
+        private readonly IDatabaseService _databaseService;
         private readonly EmailService _emailService;
         private readonly UserService _userService;
 
@@ -29,12 +30,13 @@ namespace SIMACPROJECT.Pages.System
         public string Message { get; set; }
         public List<string> Usernames { get; private set; }
 
-        public SendNotificationModel(DatabaseService db, EmailService es, UserService userService)
+        public SendNotificationModel(IDatabaseService db, EmailService es, UserService userService)
         {
             _databaseService = db;
             _emailService = es;
             _userService = userService;
         }
+
 
         public async Task<IActionResult> OnGetAsync()
         {
