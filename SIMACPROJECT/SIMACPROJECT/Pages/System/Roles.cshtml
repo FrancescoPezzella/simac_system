@@ -57,20 +57,18 @@
 <!-- Column headers (hidden on mobile) -->
 <div class="d-flex" style="background-color: #4a47e6; height: 50px; align-items: center;">
     <div class="col-4 column-custom ps-3"
-    id="id01" onclick="sortTable('userTable', 0, 'id01')">
+        id="id01" onclick="sortTable('userTable', 0, 'id01')">
         User
     </div>
     <div class="col-4 column-custom"
-    id="id02" onclick="sortTable('userTable', 1, 'id02')">
+        id="id02" onclick="sortTable('userTable', 1, 'id02')">
         Project
     </div>
     <div class="col-3 column-custom"
-    id="id03" onclick="sortTable('userTable', 2, 'id03')">
+        id="id03" onclick="sortTable('userTable', 2, 'id03')">
         Role
     </div>
-    <div class="col-sm-1 ps-2">
-
-    </div>
+    <div class="col-sm-1 ps-2"></div>
 </div>
 
 <div class="container-fluid mb-5" style="background-color: #f0eff6;">
@@ -119,5 +117,4 @@
 
 @section Scripts {
     <script src="~/js/roles-sorting.js"></script>
-    <partial name="_ValidationScriptsPartial" />
 }
