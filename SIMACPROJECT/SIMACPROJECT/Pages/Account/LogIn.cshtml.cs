@@ -43,7 +43,7 @@ public class LogInModel : PageModel
 
         if (user == null || !BCrypt.Net.BCrypt.Verify(AddNewLogInRequest.Password, user.Password))
         {
-            ModelState.AddModelError(string.Empty, "Invalid username or password.");
+            TempData["Error"] = "Invalid username or password.";
             return Page();
         }
 
