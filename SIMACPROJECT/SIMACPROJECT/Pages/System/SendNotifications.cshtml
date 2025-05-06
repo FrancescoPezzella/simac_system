@@ -6,7 +6,7 @@
 }
 
 <div class="container">
-    <h2>Send Notification to All Users</h2>
+    <h1 class="header mt-3 mb-4">Send Notification to All Users</h1>
 
     @if (!string.IsNullOrEmpty(Model.StatusMessage))
     {
@@ -15,21 +15,6 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     }
-
-    <div class="card mb-4">
-        <div class="card-header">
-            User Information
-        </div>
-        <div class="card-body">
-            <p>Total users with email addresses: <strong>@Model.UserCount</strong></p>
-
-            <form method="post" asp-page-handler="TestEmail">
-                <button type="submit" class="btn btn-outline-primary btn-sm">
-                    Send Test Email
-                </button>
-            </form>
-        </div>
-    </div>
 
     <div class="card">
         <div class="card-header">

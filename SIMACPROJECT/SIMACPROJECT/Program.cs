@@ -8,8 +8,11 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using SIMACPROJECT.Hubs;
 using SIMACPROJECT.Services;
+using SIMACPROJECT.ServiceRegistrations;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var configuration = builder.Configuration;
 
 builder.Services.AddRazorPages();
 builder.Services.AddDbContext<MyDbContext>(options =>
@@ -18,11 +21,11 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 // API stubbing
 builder.Services.AddHttpClient();
 builder.Services.AddControllers();
+builder.Services.AddStubApiClients(configuration);
 // Services
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
-builder.Services.AddSingleton<StatusMockDataService>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
@@ -59,6 +62,7 @@ builder.Services.AddScoped<EmailRepository>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
+        options.Cookie.Name = "Camis.AuthCookie";
         options.LoginPath = "/Account/LogIn";
         options.Cookie.HttpOnly = true;     // Doesn't let javascript to read
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // Ensure cookies are sent only over HTTPS

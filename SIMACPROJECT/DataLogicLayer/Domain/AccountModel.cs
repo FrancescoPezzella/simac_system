@@ -18,5 +18,7 @@ namespace DataAccessLayer.Domain
         public bool? SMSNotifications { get; set; }
 
         public DateTime? LastLogin { get; set; } = DateTime.UtcNow;
+        public string? TwoFactorCode { get; set; }
+        public bool? TwoFactorAuthentification { get; set; }
     }
 }
