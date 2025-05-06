@@ -10,19 +10,19 @@
 <!-- Column headers (hidden on mobile) -->
 <div class="d-flex" style="background-color: #4a47e6; height: 50px; align-items: center;">
     <div class="col-4 column-custom ps-3"
-            id="id01" onclick="sortTable('userTable', 0, 'id01')">
+    id="id01" onclick="sortTable('userTable', 0, 'id01')">
         User
     </div>
     <div class="col-4 column-custom"
-            id="id02" onclick="sortTable('userTable', 1, 'id02')">
+    id="id02" onclick="sortTable('userTable', 1, 'id02')">
         Project
     </div>
     <div class="col-3 column-custom"
-            id="id03" onclick="sortTable('userTable', 2, 'id03')">
+    id="id03" onclick="sortTable('userTable', 2, 'id03')">
         Role
     </div>
     <div class="col-sm-1 ps-2">
-        
+
     </div>
 </div>
 
@@ -52,20 +52,23 @@
                     <span class="d-inline d-sm-none mobile-title-text">Role:</span> @user.Role.Name
                 </div>
                 <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
-                    <div class="dropdown">
-                        <button class="btn p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-three-dots"></i>
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <form method="post" asp-page-handler="DeleteUser">
-                                    <input type="hidden" name="username" value="@user.Account.Username" />
-                                    <input type="hidden" name="projectId" value="@user.Project_Id" />
-                                    <button type="submit" class="dropdown-item">Remove User</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
+                    @if (user.Account.Username != User.Identity.Name)
+                    {
+                        <div class="dropdown">
+                            <button class="btn p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <form method="post" asp-page-handler="DeleteUser">
+                                        <input type="hidden" name="username" value="@user.Account.Username" />
+                                        <input type="hidden" name="projectId" value="@user.Project_Id" />
+                                        <button type="submit" class="dropdown-item">Remove User</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    }
                 </div>
             </div>
         }
