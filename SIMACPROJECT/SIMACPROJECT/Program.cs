@@ -7,8 +7,8 @@ using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using SIMACPROJECT.Hubs;
-using SIMACPROJECT.Services;
 using SIMACPROJECT.ServiceRegistrations;
+using SIMACPROJECT.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,9 +43,6 @@ builder.Services.AddSignalR(); // Register SignalR
 //builder.Services.AddHostedService<FixedNotificationService>(); // Register the hosted service
 builder.Services.AddSingleton<INotificationBroadcaster, SignalRNotificationBroadcaster>(); // Add your broadcaster service
 builder.Services.AddSingleton<NotificationService>(); // Register the NotificationService (handles adding and broadcasting notifications)
-
-
-var configuration = builder.Configuration;
 
 builder.Services.AddHttpClient<CpuUsageService>(client =>
 {
