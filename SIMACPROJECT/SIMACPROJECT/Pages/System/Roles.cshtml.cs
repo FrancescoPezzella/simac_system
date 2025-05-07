@@ -1,9 +1,9 @@
 using BusinessLogicLayer.Interfaces;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using BusinessLogicLayer.Services;
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -36,7 +36,7 @@ namespace SIMACPROJECT.Pages.System
             var username = User.Identity?.Name;
 
             role = await _userService.GetRoleFromUsernameAsync(username);
-            
+
             if (role == "Administrator" || role == "SimacAdministrator")
             {
                 return Page();
@@ -57,10 +57,13 @@ namespace SIMACPROJECT.Pages.System
                     TempData["Error"] = error.ToString();
                     AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
                 }
-
+                else
+                {
+                    TempData["Success"] = "Congrats. You added a role. You a big boy now, huh.";
+                }
                 return RedirectToPage();
             }
-            
+
             TempData["Error"] = "You cannot change your own role.";
             return RedirectToPage();
         }

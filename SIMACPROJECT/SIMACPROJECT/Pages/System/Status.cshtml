@@ -12,11 +12,11 @@
     <div class="btn-group" role="group">
         <a asp-page="./Status" asp-route-SortOrder="asc" asp-route-FilterCritical="@Model.FilterCritical"
            class="btn btn-outline-dark @(Model.SortOrder == "asc" || string.IsNullOrEmpty(Model.SortOrder) ? "active" : "")">
-            A–Z
+            A-Z
         </a>
         <a asp-page="./Status" asp-route-SortOrder="desc" asp-route-FilterCritical="@Model.FilterCritical"
            class="btn btn-outline-dark @(Model.SortOrder == "desc" ? "active" : "")">
-            Z–A
+            Z-A
         </a>
     </div>
 

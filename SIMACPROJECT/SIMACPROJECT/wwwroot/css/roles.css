@@ -1,9 +1,4 @@
-﻿#userTable {
-    background-color: #f4f4f9; 
-}
-
-/* Form select, button, and dropdown styles */
-.form-select, .btn {
+﻿.form-select, .form-select, .btn {
     height: 100%;
     padding-top: 0.6rem;
     padding-bottom: 0.6rem;
@@ -12,20 +7,6 @@
     border: 1px solid #5e4a7e; 
 }
 
-    .form-select:focus, .btn:focus {
-        background-color: #2c3e50; 
-        border-color: #3e3a5a; 
-        box-shadow: 0 0 5px rgba(62, 58, 90, 0.3); 
-    }
-
-/* Rounded pill style */
-.rounded-pill {
-    border-radius: 1.5rem !important;
-    background-color: #2c3e50; 
-    color: white;
-}
-
-/* Dropdown menu styling */
 .dropdown-menu {
     min-width: auto !important;
     background-color: #2c3e50; 
@@ -50,11 +31,9 @@
 
 /* Column custom style */
 .column-custom {
-    cursor: pointer;
-    background-color: #5e4a7e;
-    color: white;
-}
+    font-weight: 800;
+    font-size: 1.1rem; 
+    color: white; 
 
-    .column-custom:hover {
-        background-color: #2c3e50; 
-    }
+    cursor: pointer;
+}

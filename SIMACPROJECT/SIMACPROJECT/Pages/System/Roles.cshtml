@@ -4,44 +4,80 @@
     ViewData["Title"] = "Manage Roles";
     Layout = "Shared/_LayoutSystem";
 }
-@{
-    var message = ViewData["Message"]?.ToString();
+
+<h1 class="header mt-3 mb-4">Manage Roles</h1>
+
+@if (Model.role == "Administrator")
+{
+    <!-- Add user form -->
+    <form method="post">
+        <div class="row g-2 align-items-start">
+            <div class="col-sm-3">
+                <input type="text" class="form-control px-3 w-100"
+                        name="username"
+                        placeholder="Add new user here..."
+                        style="border-color: black;">
+            </div>
+            <div class="col-auto mb-3">
+                <select class="form-select w-100"
+                        name="roleId"
+                        style="border-color: black;">
+                    <option value="" disabled selected>Select Role</option>
+                    <option value="1">Administrator</option>
+                    <option value="2">Simac Administrator</option>
+                    <option value="3">Developer</option>
+                    <option value="4">Reporter</option>
+                </select>
+            </div>
+            <div class="col-auto mb-3 pe-5">
+                <button type="submit" class="btn btn-add btn-outline-dark w-100">
+                    Add User
+                </button>
+            </div>
+        </div>
+    </form>
 }
 
-<h1 class="text-black fw-bold p-2">Manage Roles</h1>
-<div class="container-fluid px-2" style="background-color: #FFE7D9;">
-
-    <!-- Column headers (hidden on mobile) -->
-    <div class="row d-none d-sm-flex" style="background-color: #9476B4; height: 50px; align-items: center;">
-        <div class="col-sm-4 column-custom ps-3"
-             id="id01" onclick="sortTable('userTable', 0, 'id01')">
-            User
-        </div>
-        <div class="col-sm-4 column-custom"
-             id="id02" onclick="sortTable('userTable', 1, 'id02')">
-            Project
-        </div>
-        <div class="col-sm-4 column-custom ps-2"
-             id="id03" onclick="sortTable('userTable', 2, 'id03')">
-            Role
-        </div>
+<!-- Display messages -->
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mt-2">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-2">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
 
-    <!-- Display messages -->
-    @if (TempData["Error"] != null)
-    {
-        <div class="alert alert-danger mt-2">@TempData["Error"]</div>
-    }
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success mt-2">@TempData["Success"]</div>
-    }
+<!-- Column headers (hidden on mobile) -->
+<div class="d-flex" style="background-color: #4a47e6; height: 50px; align-items: center;">
+    <div class="col-4 column-custom ps-3"
+        id="id01" onclick="sortTable('userTable', 0, 'id01')">
+        User
+    </div>
+    <div class="col-4 column-custom"
+        id="id02" onclick="sortTable('userTable', 1, 'id02')">
+        Project
+    </div>
+    <div class="col-3 column-custom"
+        id="id03" onclick="sortTable('userTable', 2, 'id03')">
+        Role
+    </div>
+    <div class="col-sm-1 ps-2"></div>
+</div>
+
+<div class="container-fluid mb-5" style="background-color: #f0eff6;">
 
     <div id="userTable">
         <!-- Users list -->
         @foreach (var user in Model.AllUsersWithRoles)
         {
-            <div class="row border-bottom py-2">
+            <div class="row row-middle border-bottom py-2">
                 <div class="col-12 col-sm-4">
                     <span class="d-inline d-sm-none mobile-title-text">User:</span> @user.Account.Username
                 </div>
@@ -52,56 +88,27 @@
                     <span class="d-inline d-sm-none mobile-title-text">Role:</span> @user.Role.Name
                 </div>
                 <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
-                    <div class="dropdown">
-                        <button class="btn p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-three-dots"></i>
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <form method="post" asp-page-handler="DeleteUser">
-                                    <input type="hidden" name="username" value="@user.Account.Username" />
-                                    <input type="hidden" name="projectId" value="@user.Project_Id" />
-                                    <button type="submit" class="dropdown-item">Remove User</button>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
+                    @if (user.Account.Username != User.Identity.Name)
+                    {
+                        <div class="dropdown">
+                            <button class="btn p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <form method="post" asp-page-handler="DeleteUser">
+                                        <input type="hidden" name="username" value="@user.Account.Username" />
+                                        <input type="hidden" name="projectId" value="@user.Project_Id" />
+                                        <button type="submit" class="dropdown-item">Remove User</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    }
                 </div>
             </div>
         }
     </div>
-
-    @if (Model.role == "Administrator")
-    {
-    <!-- Add user form -->
-    <form method="post" class="mt-4">
-        <div class="row g-2 align-items-center">
-            <div class="col-sm-6">
-                <input type="text" class="form-control rounded-pill px-3 w-100"
-                       name="username"
-                       placeholder="Add new user here..."
-                       style="background-color: #FFCACA; border-color: #ffb6c1;">
-            </div>
-            <div class="col-sm-4 mb-3">
-                <select class="form-select w-100"
-                        name="roleId"
-                        style="background-color: #542C7E; color: white; border: none;">
-                    <option value="" disabled selected>Select Role</option>
-                    <option value="1">Administrator</option>
-                    <option value="2">Simac Administrator</option>
-                    <option value="3">Developer</option>
-                    <option value="4">Reporter</option>
-                </select>
-            </div>
-            <div class="col-sm-2 mb-3">
-                <button type="submit" class="btn text-white w-100"
-                        style="background-color: #542C7E;">
-                    Add User
-                </button>
-            </div>
-        </div>
-    </form>
-    }
 </div>
 
 @section RolesStyles {

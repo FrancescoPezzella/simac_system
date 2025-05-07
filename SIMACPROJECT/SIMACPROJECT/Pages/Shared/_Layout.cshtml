@@ -23,12 +23,18 @@
                 <a href="/" class="logo">
                     <img src="/images/camis logo.png" alt="CAMIS Logo" width="320" height="80">
                 </a>
-
             </div>
             <div class="nav-right">
                 <a href="/ContactUs" class="nav-link">Contact Us</a>
-                <a href="/Account/LogIn" class="nav-link">Log In</a>
-                <a href="/Account/SignUp" class="nav-link">Sign Up</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a href="/Account/Profile" class="nav-link">Logged in as @User.Identity.Name</a>
+                }
+                else
+                {
+                    <a href="/Account/LogIn" class="nav-link">Log In</a>
+                    <a href="/Account/SignUp" class="nav-link">Register</a>
+                }
             </div>
         </nav>
 

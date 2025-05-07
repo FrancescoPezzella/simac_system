@@ -2,23 +2,18 @@
 @model LogInModel
 @{
     ViewData["Title"] = "Log In";
-    var message = ViewData["Message"]?.ToString();
 }
 
 <div class="login-container">
     <h2>Enter your details</h2>
 
-    @if (!string.IsNullOrWhiteSpace(message))
+    <!-- Display messages -->
+    @if (TempData["Error"] != null)
     {
-            <div class="alert alert-success" role="alert">
-            @message
-            </div>
-    }
-    else if (!ViewData.ModelState.IsValid)
-    {
-            <div class="alert alert-danger">
-            @ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault()
-            </div>
+        <div class="alert alert-danger alert-dismissible fade show mt-3">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
     }
         
     <form method="post">
