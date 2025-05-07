@@ -138,15 +138,20 @@ namespace SIMACPROJECT.Controllers
         private int[] GenerateTemperatureData()
         {
             var data = new int[10];
-            int currentTemp = 10;  // Starting temperature
+            int currentTemp = 50;  // Starting temperature
+            const int minTemp = 0;
+            const int maxTemp = 100;
 
             for (int i = 0; i < 10; i++)
             {
-                // Apply a random fluctuation of -3 to +3
-                currentTemp += _random.Next(-3, 4);
+                // Apply a random fluctuation of -20 to +20
+                currentTemp += _random.Next(-20, 21);
+
+                currentTemp = Math.Max(currentTemp, minTemp);
+                currentTemp = Math.Min(currentTemp, maxTemp);
+
                 data[i] = currentTemp;
             }
-
             return data;
         }
 
