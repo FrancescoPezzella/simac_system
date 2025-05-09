@@ -24,6 +24,7 @@ builder.Services.AddStubApiClients(configuration);
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
+builder.Services.AddScoped<NotificationService>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
@@ -92,6 +93,13 @@ app.Use(async (context, next) =>
         }
     }
 });
+
+// Pop-Ups
+app.MapGet("/api/notifications/random", (NotificationService svc) =>
+    svc.GetRandomNotification());
+
+app.MapGet("/api/notifications/interval", (NotificationService svc) =>
+    svc.GetRandomInterval());
 
 app.MapRazorPages();
 
