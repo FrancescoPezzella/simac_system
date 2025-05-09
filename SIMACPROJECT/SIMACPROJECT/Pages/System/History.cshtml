@@ -9,22 +9,26 @@
     <h1 class="header mt-3 mb-4">History</h1>
 
     <!-- Filter Section -->
-    <div class="mb-4">
-        <form method="get" class="row">
-            <div class="form-group col-md-4">
+    <div class="mb-1">
+
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
                 <label for="time" class="form-label">Filter by Time:</label>
                 <input type="date" id="time" name="time" class="form-control" value="@Model.FilterTime">
             </div>
-            <div class="form-group col-md-4">
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
                 <label for="activity" class="form-label">Filter by Activity:</label>
                 <select id="activity" name="activity" class="form-control" asp-for="FilterActivity">
                     <option value="">All</option>
-                    <option value="Maintanence">Maintanence</option>
+                    <option value="Maintenance">Maintenance</option>
                     <option value="Update">Update</option>
                     <option value="Repair">Repair</option>
                 </select>
             </div>
-            <div class="col-md-4 d-flex align-items-end">
+
+            <div class="col-3 col-sm-1">
+                <label for="invisible" class="form-label invisible d-none d-sm-block">Text</label>
                 <button type="submit" class="btn btn-primary">Filter</button>
             </div>
         </form>

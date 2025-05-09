@@ -3,7 +3,6 @@ using DataAccessLayer.Domain;
 using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Linq;
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -48,7 +47,7 @@ namespace SIMACPROJECT.Pages.System
 
             if (!Logs.Any())
             {
-                await _logRepository.AddLogAsync("Maintanence", 1);
+                await _logRepository.AddLogAsync("Maintenance", 1);
                 await _logRepository.AddLogAsync("Repair", 2);
                 await _logRepository.AddLogAsync("Update", 3);
                 await _logRepository.AddLogAsync("Upgrade", 4);

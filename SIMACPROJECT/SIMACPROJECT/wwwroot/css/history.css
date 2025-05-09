@@ -1,71 +1,20 @@
-﻿/* Filter button */
+﻿/* history.css */
 .btn-primary {
-    background-color: #2c3e50; /* Dark blue */
-    border: none;
-    color: white;
-    cursor: pointer;
-    font-size: 1rem;
+    background-color: #304864;
     padding: 10px 20px;
-    margin-left: 10px;
-    width: auto;
+    border: none;
+    margin-bottom: 16px;
 }
 
-    /* Hover effect for the button */
     .btn-primary:hover {
-        background-color: #5e4a7e; /* Dark purple */
+        background-color: #5e4a7e;
     }
 
-/* For the filter form */
-form {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
 .form-control {
-    border: 1px solid #7113aa; /* Dark purple border */
-    padding: 10px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    width: 100%;
+    border: 1px solid #7113aa;
 }
 
     .form-control:focus {
-        border-color: #0c174e; /* Darker purple on focus */
-        box-shadow: 0 0 5px rgba(62, 58, 90, 0.3); /* Darker purple glow effect */
+        border-color: #0c174e;
+        box-shadow: 0 0 0 0.2rem rgba(113, 19, 170, 0.25);
     }
-
-.form-group {
-    margin-bottom: 0;
-    flex: 1;
-}
-
-    .form-group input,
-    .form-group select {
-        width: 100%;
-    }
-
-.col-md-4.d-flex {
-    display: flex;
-    justify-content: flex-start;
-}
-
-@media (max-width: 768px) {
-    form {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .btn-primary {
-        width: auto;
-    }
-
-    .form-group {
-        width: 100%;
-    }
-
-    .transition-element {
-        transition: width 0.5s ease;
-    }
-}
