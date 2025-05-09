@@ -1,10 +1,7 @@
 ﻿﻿@media (min-width: 576px) {
-    .row-middle
-
-{
-    height: 50px;
-}
-
+    .row-middle {
+        height: 50px;
+    }
 }
 
 .form-control, .form-select, .btn-add {
@@ -32,6 +29,7 @@
     font-weight: 800;
     font-size: 1.1rem;
     color: white;
+
     cursor: pointer;
     padding-left: 0.75rem;
     padding-right: 0.75rem;
