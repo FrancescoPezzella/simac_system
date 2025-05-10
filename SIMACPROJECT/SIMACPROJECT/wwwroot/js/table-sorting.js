@@ -40,6 +40,19 @@ function sortTable(tableId, columnIndex, headerId) {
 
             return isAscending ? aPriority - bPriority : bPriority - aPriority;
         }
+        else if (tableId === 'historyTable' && columnIndex === 2) {
+            // Parse dates in DD.MM.YYYY HH:MM:SS format
+            const parseDate = (dateTimeStr) => {
+
+                const [datePart, timePart] = dateTimeStr.split(' ');
+                const [day, month, year] = datePart.split('.').map(Number);
+                const [hours, minutes, seconds] = timePart.split(':').map(Number);
+
+                return new Date(year, month - 1, day, hours, minutes, seconds);
+            };
+            return isAscending ? parseDate(aValue) - parseDate(bValue)
+                : parseDate(bValue) - parseDate(aValue);
+        }
         else {
             return isAscending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
         }

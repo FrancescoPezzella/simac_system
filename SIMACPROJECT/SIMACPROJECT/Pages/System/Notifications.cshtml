@@ -1,7 +1,7 @@
 ﻿@page
-@model SIMACPROJECT.Pages.System.SendNotificationModel
+@model SIMACPROJECT.Pages.System.NotificationModel
 @{
-    ViewData["Title"] = "Send Notifications";
+    ViewData["Title"] = "Notifications";
     Layout = "Shared/_LayoutSystem";
 }
 
@@ -97,9 +97,9 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    <script src="~/js/send-notifications.js"></script>
+    <script src="~/js/notifications.js"></script>
 }
 
-@section SendNotificationsStyles {
-    <link rel="stylesheet" href="~/css/send-notifications.css" />
+@section NotificationsStyles {
+    <link rel="stylesheet" href="~/css/notifications.css" />
 }
