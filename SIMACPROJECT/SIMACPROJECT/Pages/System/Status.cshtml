@@ -23,11 +23,11 @@
 <ul class="nav nav-tabs mb-4">
     <li class="nav-item">
         <a class="nav-link @(Model.Tab != "device" ? "active" : "")"
-           href="?tab=system&FilterCritical=@Model.FilterCritical">System</a>
+           href="?tab=system&SystemFilter=@Model.SystemFilter">System</a>
     </li>
     <li class="nav-item">
         <a class="nav-link @(Model.Tab == "device" ? "active" : "")"
-           href="?tab=device&FilterCritical=@Model.FilterCritical">Devices</a>
+           href="?tab=device&DeviceFilter=@Model.DeviceFilter">Devices</a>
     </li>
 </ul>
 
@@ -36,9 +36,9 @@
 {
     <!-- Filter Controls -->
     <div class="btn-group mb-3" role="group">
-        <a asp-page="./Status" asp-route-tab="device" asp-route-FilterCritical="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.FilterCritical) ? "active" : "")">All</a>
-        <a asp-page="./Status" asp-route-tab="device" asp-route-FilterCritical="only-online" class="btn btn-outline-dark @(Model.FilterCritical == "only-online" ? "active" : "")">Online</a>
-        <a asp-page="./Status" asp-route-tab="device" asp-route-FilterCritical="only-offline" class="btn btn-outline-dark @(Model.FilterCritical == "only-offline" ? "active" : "")">Offline</a>
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.DeviceFilter) ? "active" : "")">All</a>
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-online" class="btn btn-outline-dark @(Model.DeviceFilter == "only-online" ? "active" : "")">Online</a>
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-offline" class="btn btn-outline-dark @(Model.DeviceFilter == "only-offline" ? "active" : "")">Offline</a>
     </div>
 
     <!-- Device Table -->
@@ -47,23 +47,23 @@
             <thead>
                 <tr>
                     <th>
-                        <a asp-page="./Status" asp-route-tab="device" asp-route-FilterCritical="@Model.FilterCritical" asp-route-SortBy="DeviceId" asp-route-SortDesc="@(Model.SortBy == "DeviceId" ? !Model.SortDesc : false)">
+                        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="@Model.DeviceFilter" asp-route-SortBy="DeviceId" asp-route-SortDesc="@(Model.SortBy == "DeviceId" ? !Model.SortDesc : false)">
                             Device ID @sortArrow("DeviceId")
                         </a>
                     </th>
                     <th>
-                        <a asp-page="./Status" asp-route-tab="device" asp-route-FilterCritical="@Model.FilterCritical" asp-route-SortBy="Type" asp-route-SortDesc="@(Model.SortBy == "Type" ? !Model.SortDesc : false)">
+                        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="@Model.DeviceFilter" asp-route-SortBy="Type" asp-route-SortDesc="@(Model.SortBy == "Type" ? !Model.SortDesc : false)">
                             Type @sortArrow("Type")
                         </a>
                     </th>
                     <th>Status</th>
                     <th>
-                        <a asp-page="./Status" asp-route-tab="device" asp-route-FilterCritical="@Model.FilterCritical" asp-route-SortBy="LastSeen" asp-route-SortDesc="@(Model.SortBy == "LastSeen" ? !Model.SortDesc : false)">
+                        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="@Model.DeviceFilter" asp-route-SortBy="LastSeen" asp-route-SortDesc="@(Model.SortBy == "LastSeen" ? !Model.SortDesc : false)">
                             Last Seen @sortArrow("LastSeen")
                         </a>
                     </th>
                     <th>
-                        <a asp-page="./Status" asp-route-tab="device" asp-route-FilterCritical="@Model.FilterCritical" asp-route-SortBy="Location" asp-route-SortDesc="@(Model.SortBy == "Location" ? !Model.SortDesc : false)">
+                        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="@Model.DeviceFilter" asp-route-SortBy="Location" asp-route-SortDesc="@(Model.SortBy == "Location" ? !Model.SortDesc : false)">
                             Location @sortArrow("Location")
                         </a>
                     </th>
@@ -110,9 +110,9 @@ else
 {
     <!-- Filter Controls -->
     <div class="btn-group mb-3" role="group">
-        <a asp-page="./Status" asp-route-tab="system" asp-route-FilterCritical="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.FilterCritical) ? "active" : "")">All</a>
-        <a asp-page="./Status" asp-route-tab="system" asp-route-FilterCritical="only-critical" class="btn btn-outline-dark @(Model.FilterCritical == "only-critical" ? "active" : "")">Critical</a>
-        <a asp-page="./Status" asp-route-tab="system" asp-route-FilterCritical="only-noncritical" class="btn btn-outline-dark @(Model.FilterCritical == "only-noncritical" ? "active" : "")">Non-Critical</a>
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.SystemFilter) ? "active" : "")">All</a>
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="only-critical" class="btn btn-outline-dark @(Model.SystemFilter == "only-critical" ? "active" : "")">Critical</a>
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="only-noncritical" class="btn btn-outline-dark @(Model.SystemFilter == "only-noncritical" ? "active" : "")">Non-Critical</a>
     </div>
 
     <!-- System Table -->
@@ -121,18 +121,18 @@ else
             <thead>
                 <tr>
                     <th>
-                        <a asp-page="./Status" asp-route-tab="system" asp-route-FilterCritical="@Model.FilterCritical" asp-route-SortBy="Name" asp-route-SortDesc="@(Model.SortBy == "Name" ? !Model.SortDesc : false)">
+                        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="@Model.SystemFilter" asp-route-SortBy="Name" asp-route-SortDesc="@(Model.SortBy == "Name" ? !Model.SortDesc : false)">
                             Metric @sortArrow("Name")
                         </a>
                     </th>
                     <th>
-                        <a asp-page="./Status" asp-route-tab="system" asp-route-FilterCritical="@Model.FilterCritical" asp-route-SortBy="Usage" asp-route-SortDesc="@(Model.SortBy == "Usage" ? !Model.SortDesc : false)">
+                        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="@Model.SystemFilter" asp-route-SortBy="Usage" asp-route-SortDesc="@(Model.SortBy == "Usage" ? !Model.SortDesc : false)">
                             Usage @sortArrow("Usage")
                         </a>
                     </th>
                     <th>Critical</th>
                     <th>
-                        <a asp-page="./Status" asp-route-tab="system" asp-route-FilterCritical="@Model.FilterCritical" asp-route-SortBy="Timestamp" asp-route-SortDesc="@(Model.SortBy == "Timestamp" ? !Model.SortDesc : false)">
+                        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="@Model.SystemFilter" asp-route-SortBy="Timestamp" asp-route-SortDesc="@(Model.SortBy == "Timestamp" ? !Model.SortDesc : false)">
                             Timestamp @sortArrow("Timestamp")
                         </a>
                     </th>
