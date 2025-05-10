@@ -34,3 +34,9 @@
     padding-left: 0.75rem;
     padding-right: 0.75rem;
 }
+
+.dropdown-menu-custom {
+    min-width: 135px !important;
+    width: auto !important;
+    padding: 0 0;
+}

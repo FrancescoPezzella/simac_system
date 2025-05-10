@@ -18,3 +18,17 @@
         border-color: #0c174e;
         box-shadow: 0 0 0 0.2rem rgba(113, 19, 170, 0.25);
     }
+
+.column-custom {
+    cursor: pointer;
+}
+
+.column-header {
+    height: 50px;
+    align-items: center;
+}
+
+.custom-margin {
+    margin-top: 8px; 
+    margin-bottom: 8px; 
+}
