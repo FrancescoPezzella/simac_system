@@ -2,7 +2,6 @@
 
 namespace SIMACPROJECT.Controllers
 {
-
     [ApiController]
     [Route("api/[controller]")]
     public class CpuUsageStubController : ControllerBase

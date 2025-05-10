@@ -8,7 +8,6 @@
         public string Status { get; set; }
         public bool Critical { get; set; }
         public DateTime? LastSeen {  get; set; }
-        public string LinkedSystem { get; set; }
         public Dictionary<string, string> Info { get; set; } = new Dictionary<string, string>();
     }
 }
