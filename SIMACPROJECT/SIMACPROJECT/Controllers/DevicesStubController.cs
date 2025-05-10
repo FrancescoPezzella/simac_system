@@ -17,7 +17,7 @@ namespace SIMACPROJECT.Controllers
             "Fontys Campus R10", "Hizmet", "JumpSquare", "Eindhoven City Hall", "Very Important Building D"
         };
 
-        private static readonly List<(string DeviceId, string Type, string Location)> DeviceDefinitions = Enumerable.Range(1, 30)
+        private static readonly List<(string DeviceId, string Type, string Location)> DeviceDefinitions = Enumerable.Range(1, 99)
             .Select(i =>
             {
                 string prefix = i < 10 ? "EIN_00" : "EIN_0";
