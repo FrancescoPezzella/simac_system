@@ -65,12 +65,15 @@ function sortTable(tableId, columnIndex, headerId) {
 }
 
 function updateSortIndicators(tableId, sortedColumnIndex, isAscending) {
-    // Get the indicator
-    const headerRow = document.getElementById(tableId).parentElement.previousElementSibling;
+    const table = document.getElementById(tableId);
 
+    const headerRow = document.querySelector(`[data-header-for="${tableId}"]`);
+
+    // Remove existing indicators
     headerRow.querySelectorAll('.sort-indicator').forEach(el => el.remove());
 
-    const headerColumns = headerRow.querySelectorAll('div[onclick]');
+    // Find sortable columns (either by onclick or marker class)
+    const headerColumns = headerRow.querySelectorAll('[onclick], .sortable-header-col');
 
     if (headerColumns[sortedColumnIndex]) {
         const indicator = document.createElement('span');
