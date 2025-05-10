@@ -5,8 +5,8 @@
     Layout = "Shared/_LayoutSystem";
 }
 
-<div class="container">
-    <h1 class="header mt-3 mb-4">Send Notification to All Users</h1>
+<div class="container container-design">
+    <h2>Send Emails</h2>
 
     @if (!string.IsNullOrEmpty(Model.StatusMessage))
     {
@@ -18,7 +18,7 @@
 
     <div class="card">
         <div class="card-header">
-            Compose Notification
+            Compose Email:
         </div>
         <div class="card-body">
             <form method="post">
@@ -98,4 +98,8 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/send-notifications.js"></script>
+}
+
+@section SendNotificationsStyles {
+    <link rel="stylesheet" href="~/css/send-notifications.css" />
 }
