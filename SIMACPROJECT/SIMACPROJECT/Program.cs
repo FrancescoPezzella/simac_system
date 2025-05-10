@@ -6,6 +6,7 @@ using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using SIMACPROJECT.Middleware;
 using SIMACPROJECT.ServiceRegistrations;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -100,6 +101,8 @@ app.MapGet("/api/notifications/random", (NotificationService svc) =>
 
 app.MapGet("/api/notifications/interval", (NotificationService svc) =>
     svc.GetRandomInterval());
+
+app.UseMiddleware<NotificationPreferenceMiddleware>();
 
 app.MapRazorPages();
 
