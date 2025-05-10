@@ -4,7 +4,7 @@ const originalOrders = {};
 
 function sortTable(tableId, columnIndex, headerId) {
     const table = document.getElementById(tableId);
-    const rows = Array.from(table.querySelectorAll("div.row.border-bottom.py-2"));
+    const rows = Array.from(table.querySelectorAll("div.javascript-marker"));
 
     // Store original order on first sort
     if (!originalOrders[tableId]) {
@@ -21,7 +21,7 @@ function sortTable(tableId, columnIndex, headerId) {
         const aValue = aCell ? aCell.textContent.trim().toLowerCase() : '';
         const bValue = bCell ? bCell.textContent.trim().toLowerCase() : '';
 
-        if (columnIndex === 2) {
+        if (tableId === 'userTable' && columnIndex === 2) {
             // Change this if more roles are added
             const roleOrder = {
                 'role: administrator': 1,
