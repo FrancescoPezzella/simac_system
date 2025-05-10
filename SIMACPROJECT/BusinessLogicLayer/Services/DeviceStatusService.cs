@@ -11,9 +11,6 @@ namespace BusinessLogicLayer.Services
     {
         public async Task<List<DeviceStatusCardViewModel>> GetDeviceStatusesAsync()
         {
-            //this line is for latency but can be deleted
-            await Task.Delay(50);
-
             return new List<DeviceStatusCardViewModel>
             {
                 new()
