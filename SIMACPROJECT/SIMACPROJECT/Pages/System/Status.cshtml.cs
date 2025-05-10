@@ -12,8 +12,10 @@ namespace SIMACPROJECT.Pages.System
         private readonly DiskUsageService _diskService;
         private readonly NetworkUsageService _networkService;
         private readonly UserService _userService;
+        private readonly DeviceStatusService _deviceService;
 
         public List<SystemStatusCardViewModel> StatusCards { get; set; } = new();
+        public List<DeviceStatusCardViewModel> DeviceCards { get; set; } = new();
 
         [BindProperty(SupportsGet = true)]
         public string? SortOrder { get; set; }
@@ -26,13 +28,15 @@ namespace SIMACPROJECT.Pages.System
             MemoryUsageService memoryService,
             DiskUsageService diskService,
             NetworkUsageService networkService,
-            UserService userService)
+            UserService userService,
+            DeviceStatusService deviceService)
         {
             _cpuService = cpuService;
             _memoryService = memoryService;
             _diskService = diskService;
             _networkService = networkService;
             _userService = userService;
+            _deviceService = deviceService;
         }
 
         public async Task<IActionResult> OnGetAsync()
@@ -45,6 +49,8 @@ namespace SIMACPROJECT.Pages.System
             var mem = await _memoryService.GetMemoryUsageAsync();
             var disk = await _diskService.GetDiskUsageAsync();
             var net = await _networkService.GetNetworkUsageAsync();
+
+            DeviceCards = await _deviceService.GetDeviceStatusesAsync();
 
             StatusCards = new List<SystemStatusCardViewModel>
             {
