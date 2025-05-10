@@ -77,7 +77,7 @@
         <!-- Users list -->
         @foreach (var user in Model.AllUsersWithRoles)
         {
-            <div class="row row-middle border-bottom py-2">
+            <div class="row row-middle border-bottom py-2 javascript-marker">
                 <div class="col-12 col-sm-4">
                     <span class="d-inline d-sm-none mobile-title-text">User:</span> @user.Account.Username
                 </div>
@@ -116,5 +116,5 @@
 }
 
 @section Scripts {
-    <script src="~/js/roles-sorting.js"></script>
+    <script src="~/js/table-sorting.js"></script>
 }
