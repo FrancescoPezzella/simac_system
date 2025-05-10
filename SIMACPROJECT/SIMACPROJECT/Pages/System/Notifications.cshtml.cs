@@ -1,14 +1,13 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
+using BusinessLogicLayer.Services;
 using BusinessLogicLayer.Services.EmailServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Text.Json;
-using System.IO;
-using BusinessLogicLayer.Services;
 
 namespace SIMACPROJECT.Pages.System
 {
-    public class SendNotificationModel : PageModel
+    public class NotificationModel : PageModel
     {
         private readonly DatabaseService _databaseService;
         private readonly EmailService _emailService;
@@ -29,7 +28,7 @@ namespace SIMACPROJECT.Pages.System
         public string Message { get; set; }
         public List<string> Usernames { get; private set; }
 
-        public SendNotificationModel(DatabaseService db, EmailService es, UserService userService)
+        public NotificationModel(DatabaseService db, EmailService es, UserService userService)
         {
             _databaseService = db;
             _emailService = es;
@@ -106,7 +105,7 @@ namespace SIMACPROJECT.Pages.System
 
             var emails = await _databaseService.GetEmailsByUsernamesAsync(selectedUsernames);
 
-            var (sent, failed) = await _emailService.SendBulkEmailAsync(emails,"Test Subject" , "Test Message");
+            var (sent, failed) = await _emailService.SendBulkEmailAsync(emails, "Test Subject", "Test Message");
 
             string resultMessage;
             if (sent > 0 && failed.Count == 0)
