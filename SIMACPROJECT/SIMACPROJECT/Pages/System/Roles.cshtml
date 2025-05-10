@@ -91,10 +91,22 @@
                     @if (user.Account.Username != User.Identity.Name)
                     {
                         <div class="dropdown">
-                            <button class="btn p-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="bi bi-three-dots"></i>
                             </button>
-                            <ul class="dropdown-menu">
+                            <ul class="dropdown-menu dropdown-menu-custom">
+                                <li>
+                                    <form method="post">
+                                        <input type="hidden" name="username" value="@user.Account.Username" />
+                                        <select name="roleId" class="form-select dropdown-item" onchange="this.form.submit()">
+                                            <option value="" disabled selected>Change Role</option>
+                                            <option value="1">Administrator</option>
+                                            <option value="2">Simac Administrator</option>
+                                            <option value="3">Developer</option>
+                                            <option value="4">Reporter</option>
+                                        </select>
+                                    </form>
+                                </li>
                                 <li>
                                     <form method="post" asp-page-handler="DeleteUser">
                                         <input type="hidden" name="username" value="@user.Account.Username" />
