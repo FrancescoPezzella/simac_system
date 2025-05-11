@@ -29,6 +29,9 @@ builder.Services.AddScoped<NotificationService>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+builder.Services.AddScoped<RoleViewService>();
 // Sign Up
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
