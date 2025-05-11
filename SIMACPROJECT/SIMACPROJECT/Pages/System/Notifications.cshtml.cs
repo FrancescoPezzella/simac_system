@@ -36,9 +36,9 @@ namespace SIMACPROJECT.Pages.System
 
         public List<string> AllRoles { get; private set; }
 
-        public List<RoleManagerModel> UsersWithRoles { get; private set; } 
+        public List<RoleManagerModel> UsersWithRoles { get; private set; }
 
-        public SendNotificationModel(DatabaseService databaseService, EmailService emailService)
+        public NotificationModel(DatabaseService databaseService, EmailService emailService)
         {
             _databaseService = databaseService;
             _emailService = emailService;
