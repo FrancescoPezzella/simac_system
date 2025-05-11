@@ -6,6 +6,7 @@ using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using SIMACPROJECT.Hubs;
 using SIMACPROJECT.Middleware;
 using SIMACPROJECT.ServiceRegistrations;
 
@@ -32,6 +33,8 @@ builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 // Sign Up
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
+// SignalIR
+builder.Services.AddSignalR();
 
 builder.Services.AddHttpClient<CpuUsageService>(client =>
 {
@@ -64,6 +67,10 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Error");
     app.UseHsts();
 }
+//Hubs for signalIR
+
+app.MapHub<SystemStatusHub>("/systemStatusHub");
+
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

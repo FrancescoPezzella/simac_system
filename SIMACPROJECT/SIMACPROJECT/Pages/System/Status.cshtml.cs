@@ -2,6 +2,10 @@ using BusinessLogicLayer.Models.ViewModels;
 using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.SignalR;
+using SIMACPROJECT.Hubs;
+using System.Diagnostics;
+
 
 namespace SIMACPROJECT.Pages.System
 {
@@ -21,21 +25,25 @@ namespace SIMACPROJECT.Pages.System
         [BindProperty(SupportsGet = true)]
         public string? FilterCritical { get; set; }
 
+        private readonly IHubContext<SystemStatusHub> _hubContext;
+
         public Status(
             CpuUsageService cpuService,
             MemoryUsageService memoryService,
             DiskUsageService diskService,
             NetworkUsageService networkService,
-            UserService userService)
+            UserService userService,
+            IHubContext<SystemStatusHub> hubContext) 
         {
             _cpuService = cpuService;
             _memoryService = memoryService;
             _diskService = diskService;
             _networkService = networkService;
             _userService = userService;
+            _hubContext = hubContext; 
         }
 
-        public async Task<IActionResult> OnGetAsync()
+        public async Task<IActionResult> OnGetPartialAsync()
         {
             var username = User.Identity?.Name;
             var role = await _userService.GetRoleFromUsernameAsync(username);
@@ -45,6 +53,8 @@ namespace SIMACPROJECT.Pages.System
             var mem = await _memoryService.GetMemoryUsageAsync();
             var disk = await _diskService.GetDiskUsageAsync();
             var net = await _networkService.GetNetworkUsageAsync();
+
+            Debug.WriteLine($"CPU: {cpu.UsagePercentage}, Mem: {mem.UsagePercentage}");
 
             StatusCards = new List<SystemStatusCardViewModel>
             {
@@ -112,7 +122,9 @@ namespace SIMACPROJECT.Pages.System
             else
                 StatusCards = StatusCards.OrderBy(c => c.Name).ToList();
 
-            return Page();
+            await _hubContext.Clients.All.SendAsync("ReceiveUpdate");
+
+            return Partial("_StatusTablePartial", StatusCards);
         }
     }
 }
