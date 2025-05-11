@@ -6,6 +6,7 @@ using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using SIMACPROJECT.Middleware;
 using SIMACPROJECT.ServiceRegistrations;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,6 +28,7 @@ builder.Services.AddSingleton<EmailService>();
 //interfaces
 builder.Services.AddScoped<IDatabaseService, DatabaseService>();
 
+builder.Services.AddScoped<NotificationService>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
@@ -74,27 +76,21 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// If user has cookies, still updates Last Login time
+// Updates the LogIn time of authenticated users
 app.Use(async (context, next) =>
 {
     await next();
-
-    // Only proceed if user is authenticated aka Cookies
-    if (context.User.Identity?.IsAuthenticated == true)
-    {
-        var db = context.RequestServices.GetRequiredService<MyDbContext>();
-        var username = context.User.Identity.Name;
-
-        if (!string.IsNullOrEmpty(username))
-        {
-            // Simple update without any time checks
-            await db.Account
-                .Where(u => u.Username == username)
-                .ExecuteUpdateAsync(u =>
-                    u.SetProperty(x => x.LastLogin, DateTime.UtcNow));
-        }
-    }
+    await LastLogInUpdate.UpdateLastLoginAndLogAsync(context);
 });
+
+// Pop-Ups
+app.MapGet("/api/notifications/random", (NotificationService svc) =>
+    svc.GetRandomNotification());
+
+app.MapGet("/api/notifications/interval", (NotificationService svc) =>
+    svc.GetRandomInterval());
+
+app.UseMiddleware<NotificationPreferenceMiddleware>();
 
 app.MapRazorPages();
 

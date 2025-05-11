@@ -4,7 +4,7 @@ const originalOrders = {};
 
 function sortTable(tableId, columnIndex, headerId) {
     const table = document.getElementById(tableId);
-    const rows = Array.from(table.querySelectorAll("div.row.border-bottom.py-2"));
+    const rows = Array.from(table.querySelectorAll("div.javascript-marker"));
 
     // Store original order on first sort
     if (!originalOrders[tableId]) {
@@ -21,7 +21,7 @@ function sortTable(tableId, columnIndex, headerId) {
         const aValue = aCell ? aCell.textContent.trim().toLowerCase() : '';
         const bValue = bCell ? bCell.textContent.trim().toLowerCase() : '';
 
-        if (columnIndex === 2) {
+        if (tableId === 'userTable' && columnIndex === 2) {
             // Change this if more roles are added
             const roleOrder = {
                 'role: administrator': 1,
@@ -40,6 +40,19 @@ function sortTable(tableId, columnIndex, headerId) {
 
             return isAscending ? aPriority - bPriority : bPriority - aPriority;
         }
+        else if (tableId === 'historyTable' && columnIndex === 2) {
+            // Parse dates in DD.MM.YYYY HH:MM:SS format
+            const parseDate = (dateTimeStr) => {
+
+                const [datePart, timePart] = dateTimeStr.split(' ');
+                const [day, month, year] = datePart.split('.').map(Number);
+                const [hours, minutes, seconds] = timePart.split(':').map(Number);
+
+                return new Date(year, month - 1, day, hours, minutes, seconds);
+            };
+            return isAscending ? parseDate(aValue) - parseDate(bValue)
+                : parseDate(bValue) - parseDate(aValue);
+        }
         else {
             return isAscending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
         }
@@ -52,12 +65,15 @@ function sortTable(tableId, columnIndex, headerId) {
 }
 
 function updateSortIndicators(tableId, sortedColumnIndex, isAscending) {
-    // Get the indicator
-    const headerRow = document.getElementById(tableId).parentElement.previousElementSibling;
+    const table = document.getElementById(tableId);
 
+    const headerRow = document.querySelector(`[data-header-for="${tableId}"]`);
+
+    // Remove existing indicators
     headerRow.querySelectorAll('.sort-indicator').forEach(el => el.remove());
 
-    const headerColumns = headerRow.querySelectorAll('div[onclick]');
+    // Find sortable columns (either by onclick or marker class)
+    const headerColumns = headerRow.querySelectorAll('[onclick], .sortable-header-col');
 
     if (headerColumns[sortedColumnIndex]) {
         const indicator = document.createElement('span');

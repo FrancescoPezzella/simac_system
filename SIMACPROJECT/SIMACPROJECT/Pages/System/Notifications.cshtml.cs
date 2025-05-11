@@ -1,3 +1,7 @@
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
+using BusinessLogicLayer.Services;
+using BusinessLogicLayer.Services.EmailServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
@@ -6,7 +10,7 @@ using DataAccessLayer.Domain;
 
 namespace SIMACPROJECT.Pages.System
 {
-    public class SendNotificationModel : PageModel
+    public class NotificationModel : PageModel
     {
         private readonly DatabaseService _databaseService;
         private readonly EmailService _emailService;
