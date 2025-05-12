@@ -55,7 +55,7 @@
                 <th>Details</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="statusTableBody">
             @foreach (var card in Model.StatusCards)
             {
                 <tr class="@(card.Critical ? "table-danger" : "")">
@@ -101,8 +101,18 @@
 
 @section Scripts {
     <script>
-        setInterval(function () {
-            window.location.reload();
-        }, 5000);
+        function fetchTableData() {
+            fetch('/System/Status?handler=UpdatedTableData')
+                .then(response => response.text())
+                .then(html => {
+                    const tableBody = document.getElementById("statusTableBody");
+                    if (tableBody) {
+                        tableBody.innerHTML = html;
+                    }
+                })
+                .catch(err => console.error('Error fetching table data:', err));
+        }
+    
+        setInterval(fetchTableData, 2000);
     </script>
 }
