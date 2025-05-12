@@ -55,38 +55,14 @@
 
 @section Scripts {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
-
-    <script>
-        const connection = new signalR.HubConnectionBuilder()
-            .withUrl("/systemStatusHub")
-            .build();
-
-        connection.on("ReceiveUpdate", function () {
-            console.log(" SignalR: Received update");
-            fetch('/System/Status?handler=Partial')
-                .then(response => response.text())
-                .then(html => {
-                    console.log(" Updating table...");
-                    document.querySelector('#statusTable').innerHTML = html;
-                })
-                .catch(err => console.error(" Fetch error:", err));
-        });
-
-        connection.start()
-            .then(() => {
-                console.log(" SignalR connected");
-
-                fetch('/System/Status?handler=Partial')
-                    .then(response => response.text())
-                    .then(html => {
-                        console.log(" Initial table load");
-                        document.querySelector('#statusTable').innerHTML = html;
-                    })
-                    .catch(err => console.error(" Initial fetch error:", err));
-            })
-            .catch(err => console.error(" SignalR connection error:", err));
-    </script>
+    <script src="~/js/status-refresh.js" asp-append-version="true"></script>
 }
+
+
+
+
+
+
 
 
 

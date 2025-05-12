@@ -35,6 +35,8 @@ builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
 // SignalIR
 builder.Services.AddSignalR();
+builder.Services.AddHostedService<SystemStatusPingService>();
+
 
 builder.Services.AddHttpClient<CpuUsageService>(client =>
 {
