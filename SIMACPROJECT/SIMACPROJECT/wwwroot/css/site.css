@@ -23,6 +23,28 @@ input:focus, textarea:focus, select:focus {
     }
 }
 
+/* Full logo for larger screens */
+.logo-full {
+    display: block; /* Ensure full logo is visible on larger screens */
+}
+
+/* Hide the "C" logo on larger screens */
+.logo-c {
+    display: none;
+}
+
+/* Media query for smaller screens */
+@media (max-width: 767px) {
+    .logo-full {
+        display: none; /* Hide full logo on smaller screens */
+    }
+
+    .logo-c {
+        display: block; /* Show "C" logo on smaller screens */
+        max-height: 60px;
+    }
+}
+
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
