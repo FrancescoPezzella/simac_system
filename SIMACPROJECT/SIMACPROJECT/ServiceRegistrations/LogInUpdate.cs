@@ -1,6 +1,6 @@
 ﻿using System.Collections.Concurrent;
 using DataAccessLayer.Data;
-using DataAccessLayer.Domain;
+using DataAccessLayer.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace SIMACPROJECT.ServiceRegistrations
@@ -21,32 +21,24 @@ namespace SIMACPROJECT.ServiceRegistrations
             if (string.IsNullOrWhiteSpace(username))
                 return;
 
-            var db = context.RequestServices.GetRequiredService<MyDbContext>();
-            var account = await db.Account
+            var dbContext = context.RequestServices.GetRequiredService<MyDbContext>();
+            var logRepository = context.RequestServices.GetRequiredService<LogRepository>();
+
+            var account = await dbContext.Account
                 .AsTracking()
                 .FirstOrDefaultAsync(u => u.Username == username);
 
             if (account == null)
                 return;
 
-            var lockObj = _locks.GetOrAdd(account.Id, _ => new object());
-
-            lock (lockObj)
+            if (ShouldUpdate(account.Id))
             {
-                if (ShouldUpdate(account.Id))
-                {
-                    account.LastLogin = DateTime.UtcNow;
+                account.LastLogin = DateTime.UtcNow;
 
-                    db.Log.Add(new LogModel
-                    {
-                        Action = $"User {username} logged in",
-                        LogTime = DateTime.UtcNow,
-                        Account_Id = account.Id
-                    });
+                await logRepository.AddLogAsync($"User {username} logged in", account.Id);
 
-                    db.SaveChanges();
-                    UpdateLastRecordedTime(account.Id);
-                }
+                await dbContext.SaveChangesAsync();
+                UpdateLastRecordedTime(account.Id);
             }
         }
 
