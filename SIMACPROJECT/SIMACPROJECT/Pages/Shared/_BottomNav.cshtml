@@ -1,5 +1,5 @@
 ﻿@using BusinessLogicLayer.Services;
-@inject RoleViewService RoleViewService
+@inject RoleBasedNavService RoleViewService
 @{
     var userRoles = await RoleViewService.GetUserRoles();
 }

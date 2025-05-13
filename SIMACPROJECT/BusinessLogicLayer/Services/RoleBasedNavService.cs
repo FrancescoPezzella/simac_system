@@ -8,12 +8,12 @@ using System.Threading.Tasks;
 
 namespace BusinessLogicLayer.Services
 {
-    public class RoleViewService
+    public class RoleBasedNavService
     {
-        private readonly IRoleRepository _roleRepo;
+        private readonly IUserRoleRepository _roleRepo;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public RoleViewService(IRoleRepository roleRepo, IHttpContextAccessor httpContextAccessor)
+        public RoleBasedNavService(IUserRoleRepository roleRepo, IHttpContextAccessor httpContextAccessor)
         {
             _roleRepo = roleRepo;
             _httpContextAccessor = httpContextAccessor;
@@ -33,8 +33,7 @@ namespace BusinessLogicLayer.Services
             var username = _httpContextAccessor.HttpContext?.User?.Identity?.Name;
             if (string.IsNullOrEmpty(username))
                 return new List<string>();
-
-            // You'll need to implement this method in your RoleRepository
+    
             return await _roleRepo.GetUserRolesAsync(username);
         }
     }
