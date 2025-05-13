@@ -1,0 +1,33 @@
+@model List<BusinessLogicLayer.Models.ViewModels.SystemStatusCardViewModel>
+
+@foreach (var card in Model)
+{
+    <tr class="@(card.Critical ? "table-danger" : "")">
+        <td><strong>@card.Name</strong></td>
+        <td>
+            <div class="usage-bar-container">
+                <div class="usage-bar" style="width: @($"{card.UsagePercentage}%")"></div>
+                <span class="usage-label">@($"{card.UsagePercentage:0.#}%")</span>
+            </div>
+        </td>
+        <td>
+            @if (card.Critical)
+            {
+                <span class="badge bg-danger">Warning</span>
+            }
+            else
+            {
+                <span class="badge bg-success">OK</span>
+            }
+        </td>
+        <td>@card.Timestamp</td>
+        <td>
+            <ul class="metric-details">
+                @foreach (var info in card.Info)
+                {
+                    <li><strong>@info.Key:</strong> @info.Value</li>
+                }
+            </ul>
+        </td>
+    </tr>
+}

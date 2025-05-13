@@ -47,6 +47,7 @@ builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<LogRepository>();
 builder.Services.AddScoped<EmailRepository>();
 
+
 // Authentication services aka Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -89,6 +90,7 @@ app.MapGet("/api/notifications/random", (NotificationService svc) =>
 
 app.MapGet("/api/notifications/interval", (NotificationService svc) =>
     svc.GetRandomInterval());
+
 
 app.UseMiddleware<NotificationPreferenceMiddleware>();
 

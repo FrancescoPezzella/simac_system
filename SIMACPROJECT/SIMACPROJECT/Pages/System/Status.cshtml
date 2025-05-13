@@ -35,13 +35,7 @@
             Non-Critical
         </a>
     </div>
-
-    <!-- Refresh Button -->
-    <form method="get">
-        <input type="hidden" name="SortOrder" value="@Model.SortOrder" />
-        <input type="hidden" name="FilterCritical" value="@Model.FilterCritical" />
-        <button type="submit" class="btn btn-outline-secondary">Refresh</button>
-    </form>
+    
 </div>
 
 <div class="table-responsive">
@@ -55,7 +49,7 @@
                 <th>Details</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="statusTableBody">
             @foreach (var card in Model.StatusCards)
             {
                 <tr class="@(card.Critical ? "table-danger" : "")">
@@ -99,10 +93,23 @@
         <link rel="stylesheet" href="~/css/status.css"/>
 }
 
-@section Scripts {
-    <script>
-        setInterval(function () {
-            window.location.reload();
-        }, 5000);
+@if (Model.SystemRefreshSpeed > 0)
+{
+    @section Scripts {
+        <script>
+        function fetchTableData() {
+            fetch('/System/Status?handler=UpdatedTableData')
+                .then(response => response.text())
+                .then(html => {
+                    const tableBody = document.getElementById("statusTableBody");
+                    if (tableBody) {
+                        tableBody.innerHTML = html;
+                    }
+                })
+                .catch(err => console.error('Error fetching table data:', err));
+        }
+    
+        setInterval(fetchTableData, @Model.SystemRefreshSpeed * 1000);
     </script>
+    }
 }
