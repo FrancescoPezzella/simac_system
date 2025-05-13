@@ -60,6 +60,7 @@ namespace BusinessLogicLayer.Services
                 user.EmailNotifications = dto.EmailNotifications;
                 user.SMSNotifications = dto.SMSNotifications;
                 user.TwoFactorAuthentification = dto.TwoFactorAuthentification;
+                user.SystemRefreshSpeed = dto.SystemRefreshSpeed;
 
                 await _userRepository.UpdateUserAsync(user);
                 return null; // Success
@@ -119,6 +120,11 @@ namespace BusinessLogicLayer.Services
         public async Task<bool> TwoFactorIsEnabled(string username)
         {
             return await _userRepository.TwoFactorIsEnabled(username) ?? false;
+        }
+
+        public async Task<int> SystemRefreshSpeed(string username)
+        {
+            return await _userRepository.SystemRefreshSpeed(username);
         }
     }
 }

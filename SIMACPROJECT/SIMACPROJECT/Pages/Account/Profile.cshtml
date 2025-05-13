@@ -1,4 +1,5 @@
 ﻿@page
+@using Org.BouncyCastle.Crypto.Engines
 @model SIMACPROJECT.Pages.Account.ProfileModel
 @{
     ViewData["Title"] = "Account Settings";
@@ -85,6 +86,15 @@
                     <div class="form-check">
                         <input class="form-check-input" asp-for="UserProfileDTO.TwoFactorAuthentification" type="checkbox" id="twoFactorAuthentification" />
                         <label class="form-check-label" for="twoFactorAuthentification">Enable Two-Factor Authentication (2FA)</label>
+                    </div>
+                </div>
+
+                <hr />
+                <h4 class="card-title mb-3">System Settings</h4>
+                <div class="mb-4">
+                    <div class="form-check d-flex align-items-center gap-2" style="position: relative; right: 1.3rem;">
+                        <label class="form-check-label mb-0" for="systemRefreshSpeedValue">Refresh Speed:</label>
+                        <input type="number" asp-for="UserProfileDTO.SystemRefreshSpeed" class="form-control w-auto" id="systemRefreshSpeedValue" placeholder="Enter value" min="0" value="@Model.SystemRefreshSpeed" style="position: relative; top: 0.5rem;" />
                     </div>
                 </div>
 

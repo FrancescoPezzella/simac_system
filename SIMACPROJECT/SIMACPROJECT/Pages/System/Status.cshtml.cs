@@ -18,6 +18,7 @@ namespace SIMACPROJECT.Pages.System
         [BindProperty(SupportsGet = true)] public string? SortOrder { get; set; }
 
         [BindProperty(SupportsGet = true)] public string? FilterCritical { get; set; }
+        public int SystemRefreshSpeed { get; private set; } = -1;
 
         public Status(
             CpuUsageService cpuService,
@@ -109,6 +110,8 @@ namespace SIMACPROJECT.Pages.System
                 StatusCards = StatusCards.OrderByDescending(c => c.Name).ToList();
             else
                 StatusCards = StatusCards.OrderBy(c => c.Name).ToList();
+
+            SystemRefreshSpeed = await _userService.SystemRefreshSpeed(User.Identity.Name);
 
             return Page();
         }

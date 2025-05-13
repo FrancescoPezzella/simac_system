@@ -99,8 +99,10 @@
         <link rel="stylesheet" href="~/css/status.css"/>
 }
 
-@section Scripts {
-    <script>
+@if (Model.SystemRefreshSpeed > 0)
+{
+    @section Scripts {
+        <script>
         function fetchTableData() {
             fetch('/System/Status?handler=UpdatedTableData')
                 .then(response => response.text())
@@ -113,6 +115,7 @@
                 .catch(err => console.error('Error fetching table data:', err));
         }
     
-        setInterval(fetchTableData, 2000);
+        setInterval(fetchTableData, @Model.SystemRefreshSpeed * 1000);
     </script>
+    }
 }

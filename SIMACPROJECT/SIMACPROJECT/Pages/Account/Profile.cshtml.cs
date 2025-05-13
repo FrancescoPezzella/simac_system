@@ -22,6 +22,9 @@ namespace SIMACPROJECT.Pages.Account
         [BindProperty]
         public PhoneNumberDTO PhoneNumberDTO { get; set; } = new PhoneNumberDTO();
 
+        [BindProperty]
+        public int SystemRefreshSpeed { get; set; } = -1;
+
         public async Task<IActionResult> OnGetAsync()
         {
             var currentUser = User.Identity?.Name;
@@ -37,6 +40,8 @@ namespace SIMACPROJECT.Pages.Account
             }
 
             UserProfileDTO = profile;
+            
+            SystemRefreshSpeed = await _userService.SystemRefreshSpeed(User.Identity.Name);
 
             return Page();
         }
@@ -68,6 +73,7 @@ namespace SIMACPROJECT.Pages.Account
                     return Page();
                 }
             }
+            
 
             // DOESN'T modify the existing Data
             var updateRequest = new UserProfileDTO
@@ -81,7 +87,8 @@ namespace SIMACPROJECT.Pages.Account
                 PushNotifications = UserProfileDTO.PushNotifications,
                 EmailNotifications = UserProfileDTO.EmailNotifications,
                 SMSNotifications = UserProfileDTO.SMSNotifications,
-                TwoFactorAuthentification = UserProfileDTO.TwoFactorAuthentification
+                TwoFactorAuthentification = UserProfileDTO.TwoFactorAuthentification,
+                SystemRefreshSpeed = UserProfileDTO.SystemRefreshSpeed
             };
 
             var result = await _userService.UpdateUserProfileAsync(updateRequest);
