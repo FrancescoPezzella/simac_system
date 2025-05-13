@@ -5,11 +5,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace SIMACPROJECT.ServiceRegistrations
 {
-    public static class LastLogInUpdate
+    public static class LogInUpdate
     {
-        // Limited to one LogIn update per account every 5 minutes
+        // Limited to one LogIn update per account every 10 minutes
         private static readonly ConcurrentDictionary<int, DateTime> _lastUpdates = new();
-        private const int COOLDOWN_MINUTES = 5;
+        private static readonly ConcurrentDictionary<int, object> _locks = new();
+        private const int COOLDOWN_MINUTES = 10;
 
         public static async Task UpdateLastLoginAndLogAsync(HttpContext context)
         {
@@ -28,21 +29,24 @@ namespace SIMACPROJECT.ServiceRegistrations
             if (account == null)
                 return;
 
-            // Check if we need to update
-            if (ShouldUpdate(account.Id))
+            var lockObj = _locks.GetOrAdd(account.Id, _ => new object());
+
+            lock (lockObj)
             {
-                account.LastLogin = DateTime.UtcNow;
-
-                // Create LogModel entry
-                db.Log.Add(new LogModel
+                if (ShouldUpdate(account.Id))
                 {
-                    Action = $"User {username} logged in",
-                    LogTime = DateTime.UtcNow,
-                    Account_Id = account.Id
-                });
+                    account.LastLogin = DateTime.UtcNow;
 
-                await db.SaveChangesAsync();
-                UpdateLastRecordedTime(account.Id);
+                    db.Log.Add(new LogModel
+                    {
+                        Action = $"User {username} logged in",
+                        LogTime = DateTime.UtcNow,
+                        Account_Id = account.Id
+                    });
+
+                    db.SaveChanges();
+                    UpdateLastRecordedTime(account.Id);
+                }
             }
         }
 
