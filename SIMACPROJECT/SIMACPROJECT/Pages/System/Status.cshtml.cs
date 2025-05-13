@@ -23,6 +23,8 @@ namespace SIMACPROJECT.Pages.System
         [BindProperty(SupportsGet = true)] public string? SystemFilter { get; set; }
         [BindProperty(SupportsGet = true)] public string? DeviceFilter { get; set; }
 
+        public int SystemRefreshSpeed { get; private set; } = -1;
+
         public Status(
             CpuUsageService cpuService,
             MemoryUsageService memoryService,
@@ -54,11 +56,59 @@ namespace SIMACPROJECT.Pages.System
 
             StatusCards = new List<SystemStatusCardViewModel>
             {
-                new() { Name = "CPU Usage", UsagePercentage = cpu.UsagePercentage, Timestamp = cpu.Timestamp.ToString("G"), Critical = cpu.Critical, Info = new() { { "Cores", cpu.Cores.ToString() }, { "Critical", cpu.Critical ? "Yes" : "No" } } },
-                new() { Name = "Memory Usage", UsagePercentage = mem.UsagePercentage, Timestamp = mem.Timestamp.ToString("G"), Critical = mem.Critical, Info = new() { { "Total Memory", mem.TotalMemoryGB + " GB" }, { "Critical", mem.Critical ? "Yes" : "No" } } },
-                new() { Name = "Disk Usage", UsagePercentage = disk.UsagePercentage, Timestamp = disk.Timestamp.ToString("G"), Critical = disk.Critical, Info = new() { { "Used Space", disk.UsedSpaceGB + " GB" }, { "Total Space", disk.TotalSpaceGB + " GB" }, { "Critical", disk.Critical ? "Yes" : "No" } } },
-                new() { Name = "Network Usage", UsagePercentage = net.UsagePercentage, Timestamp = net.Timestamp.ToString("G"), Critical = net.Critical, Info = new() { { "Download", net.DownloadSpeedMbps + " Mbps" }, { "Upload", net.UploadSpeedMbps + " Mbps" }, { "Critical", net.Critical ? "Yes" : "No" } } }
+                new()
+                {
+                    Name = "CPU Usage",
+                    UsagePercentage = cpu.UsagePercentage,
+                    Timestamp = cpu.Timestamp.ToString("G"),
+                    Critical = cpu.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        { "Cores", cpu.Cores.ToString() },
+                        { "Critical", cpu.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Memory Usage",
+                    UsagePercentage = mem.UsagePercentage,
+                    Timestamp = mem.Timestamp.ToString("G"),
+                    Critical = mem.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        { "Total Memory", mem.TotalMemoryGB + " GB" },
+                        { "Critical", mem.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Disk Usage",
+                    UsagePercentage = disk.UsagePercentage,
+                    Timestamp = disk.Timestamp.ToString("G"),
+                    Critical = disk.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        { "Used Space", disk.UsedSpaceGB + " GB" },
+                        { "Total Space", disk.TotalSpaceGB + " GB" },
+                        { "Critical", disk.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Network Usage",
+                    UsagePercentage = net.UsagePercentage,
+                    Timestamp = net.Timestamp.ToString("G"),
+                    Critical = net.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        { "Download", net.DownloadSpeedMbps + " Mbps" },
+                        { "Upload", net.UploadSpeedMbps + " Mbps" },
+                        { "Critical", net.Critical ? "Yes" : "No" }
+                    }
+                }
             };
+
+
 
             if (Tab == "system")
             {
@@ -92,8 +142,73 @@ namespace SIMACPROJECT.Pages.System
                 };
             }
 
+            SystemRefreshSpeed = await _userService.SystemRefreshSpeed(User.Identity.Name);
+
             return Page();
         }
 
+        public async Task<IActionResult> OnGetUpdatedTableDataAsync()
+        {
+            var cpu = await _cpuService.GetCpuUsageAsync();
+            var mem = await _memoryService.GetMemoryUsageAsync();
+            var disk = await _diskService.GetDiskUsageAsync();
+            var net = await _networkService.GetNetworkUsageAsync();
+
+            var statusCards = new List<SystemStatusCardViewModel>
+            {
+                new()
+                {
+                    Name = "CPU Usage",
+                    UsagePercentage = cpu.UsagePercentage,
+                    Timestamp = cpu.Timestamp.ToString("G"),
+                    Critical = cpu.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        { "Cores", cpu.Cores.ToString() },
+                        { "Critical", cpu.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Memory Usage",
+                    UsagePercentage = mem.UsagePercentage,
+                    Timestamp = mem.Timestamp.ToString("G"),
+                    Critical = mem.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        { "Total Memory", mem.TotalMemoryGB + " GB" },
+                        { "Critical", mem.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Disk Usage",
+                    UsagePercentage = disk.UsagePercentage,
+                    Timestamp = disk.Timestamp.ToString("G"),
+                    Critical = disk.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        { "Used Space", disk.UsedSpaceGB + " GB" },
+                        { "Total Space", disk.TotalSpaceGB + " GB" },
+                        { "Critical", disk.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Network Usage",
+                    UsagePercentage = net.UsagePercentage,
+                    Timestamp = net.Timestamp.ToString("G"),
+                    Critical = net.Critical,
+                    Info = new Dictionary<string, string>
+                    {
+                        { "Download", net.DownloadSpeedMbps + " Mbps" },
+                        { "Upload", net.UploadSpeedMbps + " Mbps" },
+                        { "Critical", net.Critical ? "Yes" : "No" }
+                    }
+                }
+            };
+
+            return Partial("_StatusTablePartial", statusCards);
+        }
     }
 }

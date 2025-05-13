@@ -29,10 +29,13 @@ builder.Services.AddScoped<NotificationService>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
+builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
+builder.Services.AddScoped<RoleBasedNavService>();
 // Sign Up
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
 
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddHttpClient<CpuUsageService>(client =>
 {
     var baseUrl = configuration["StubApi:BaseUrl"];
@@ -43,6 +46,7 @@ builder.Services.AddHttpClient<CpuUsageService>(client =>
 builder.Services.AddScoped<UserRepository>();
 builder.Services.AddScoped<LogRepository>();
 builder.Services.AddScoped<EmailRepository>();
+
 
 // Authentication services aka Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -86,6 +90,7 @@ app.MapGet("/api/notifications/random", (NotificationService svc) =>
 
 app.MapGet("/api/notifications/interval", (NotificationService svc) =>
     svc.GetRandomInterval());
+
 
 app.UseMiddleware<NotificationPreferenceMiddleware>();
 
