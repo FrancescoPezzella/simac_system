@@ -1,22 +1,23 @@
 using DataAccessLayer.Data;
 using DataAccessLayer.Domain;
+using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories;
 
-public class LogRepository
+public class LogRepository : ILogRepository
 {
-    private readonly MyDbContext _context;
+    private readonly MyDbContext _dbContext;
 
-    public LogRepository(MyDbContext context)
+    public LogRepository(MyDbContext dbContext)
     {
-        _context = context;
+        _dbContext = dbContext;
     }
 
     // Method to get all logs (use with caution for large datasets)
     public async Task<List<LogModel>> GetAllLogsAsync()
     {
-        return await _context.Log
+        return await _dbContext.Log
             .OrderByDescending(l => l.LogTime)
             .ToListAsync();
     }
@@ -31,10 +32,9 @@ public class LogRepository
             Account_Id = accountId
         };
 
-        // Add the log to the DbSet
-        _context.Log.Add(newLog);
+        _dbContext.Log.Add(newLog);
 
-        await _context.SaveChangesAsync();
+        await _dbContext.SaveChangesAsync();
     }
 
 }

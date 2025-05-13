@@ -26,6 +26,9 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddScoped<NotificationService>();
+// History
+builder.Services.AddScoped<HistoryService>();
+builder.Services.AddScoped<ILogRepository, LogRepository>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
@@ -44,7 +47,6 @@ builder.Services.AddHttpClient<CpuUsageService>(client =>
 
 // Repositories
 builder.Services.AddScoped<UserRepository>();
-builder.Services.AddScoped<LogRepository>();
 builder.Services.AddScoped<EmailRepository>();
 
 

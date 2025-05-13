@@ -1,6 +1,6 @@
 ﻿using System.Collections.Concurrent;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
-using DataAccessLayer.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace SIMACPROJECT.ServiceRegistrations
@@ -9,7 +9,6 @@ namespace SIMACPROJECT.ServiceRegistrations
     {
         // Limited to one LogIn update per account every 10 minutes
         private static readonly ConcurrentDictionary<int, DateTime> _lastUpdates = new();
-        private static readonly ConcurrentDictionary<int, object> _locks = new();
         private const int COOLDOWN_MINUTES = 10;
 
         public static async Task UpdateLastLoginAndLogAsync(HttpContext context)
@@ -22,7 +21,7 @@ namespace SIMACPROJECT.ServiceRegistrations
                 return;
 
             var dbContext = context.RequestServices.GetRequiredService<MyDbContext>();
-            var logRepository = context.RequestServices.GetRequiredService<LogRepository>();
+            var historyService = context.RequestServices.GetRequiredService<HistoryService>();
 
             var account = await dbContext.Account
                 .AsTracking()
@@ -35,7 +34,7 @@ namespace SIMACPROJECT.ServiceRegistrations
             {
                 account.LastLogin = DateTime.UtcNow;
 
-                await logRepository.AddLogAsync($"User {username} logged in", account.Id);
+                await historyService.AddNewLogAsync($"User {username} logged in", account.Id);
 
                 await dbContext.SaveChangesAsync();
                 UpdateLastRecordedTime(account.Id);
