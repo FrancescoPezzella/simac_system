@@ -55,17 +55,22 @@ sendEmailBtn.addEventListener("click", async () => {
         return;
     }
 
-    const response = await fetch("SendNotifications?handler=SendEmailToSpecificUsers", {
+    // to get the token from the hidden input inside the form
+    const token = document.querySelector('#token-container input[name="__RequestVerificationToken"]')?.value;
+
+    const response = await fetch("/System/Notifications?handler=SendEmailToSpecificUsers", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "RequestVerificationToken": document.querySelector('input[name="__RequestVerificationToken"]').value
+            "RequestVerificationToken": token
         },
         body: JSON.stringify(selectedUsernames)
     });
 
     if (!response.ok) {
-        alert("Something went wrong with the request.");
+        const errText = await response.text();
+        console.error("Request failed:", errText);
+        alert("Something went wrong with the request:\n" + errText);
         return;
     }
 
