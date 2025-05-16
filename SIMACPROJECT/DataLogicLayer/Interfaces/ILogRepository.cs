@@ -6,5 +6,7 @@ namespace DataAccessLayer.Interfaces
     {
         Task<List<LogModel>> GetAllLogsAsync();
         Task AddLogAsync(string action, int accountId);
+        Task<LogModel> GenerateRandomLogAsync();
+        Task RemoveNearDuplicatesAsync(TimeSpan timeThreshold);
     }
 }

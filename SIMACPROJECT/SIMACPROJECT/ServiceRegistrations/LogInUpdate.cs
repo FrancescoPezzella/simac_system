@@ -7,9 +7,9 @@ namespace SIMACPROJECT.ServiceRegistrations
 {
     public static class LogInUpdate
     {
-        // Limited to one LogIn update per account every 10 minutes
+        // Limited to one LogIn update per account every 15 minutes
         private static readonly ConcurrentDictionary<int, DateTime> _lastUpdates = new();
-        private const int COOLDOWN_MINUTES = 10;
+        private const int COOLDOWN_MINUTES = 15;
 
         public static async Task UpdateLastLoginAndLogAsync(HttpContext context)
         {

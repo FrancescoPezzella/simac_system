@@ -6,6 +6,7 @@ namespace BusinessLogicLayer.Services
     public class HistoryService
     {
         private readonly ILogRepository _logRepository;
+        private readonly TimeSpan _duplicateThreshold = TimeSpan.FromMinutes(10);
 
         public HistoryService(ILogRepository logRepository)
         {
@@ -14,6 +15,9 @@ namespace BusinessLogicLayer.Services
 
         public async Task<List<LogModel>> GetFilteredLogsAsync(string time, string activity)
         {
+            // Clear out the Logs Table from extensive LogIn logs
+            await _logRepository.RemoveNearDuplicatesAsync(_duplicateThreshold);
+
             var allLogs = await _logRepository.GetAllLogsAsync();
             var logsQuery = allLogs.AsQueryable();
 

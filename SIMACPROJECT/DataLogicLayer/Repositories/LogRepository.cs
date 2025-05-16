@@ -1,5 +1,6 @@
 using DataAccessLayer.Data;
 using DataAccessLayer.Domain;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,7 @@ namespace DataAccessLayer.Repositories;
 public class LogRepository : ILogRepository
 {
     private readonly MyDbContext _dbContext;
+    private readonly Random _random = new Random();
 
     public LogRepository(MyDbContext dbContext)
     {
@@ -37,4 +39,55 @@ public class LogRepository : ILogRepository
         await _dbContext.SaveChangesAsync();
     }
 
+    public async Task<LogModel> GenerateRandomLogAsync()
+    {
+        var logActivities = Enum.GetValues(typeof(LogActivities));
+        var randomActivity = (LogActivities)logActivities.GetValue(_random.Next(logActivities.Length));
+
+        var log = new LogModel
+        {
+            Action = randomActivity.ToString(),
+            LogTime = DateTime.Now,
+            Account_Id = _random.Next(1, 100) // Random user ID between 1-100
+        };
+
+        _dbContext.Log.Add(log);
+        await _dbContext.SaveChangesAsync();
+
+        return log;
+    }
+
+    public async Task RemoveNearDuplicatesAsync(TimeSpan timeThreshold)
+    {
+        // Get all logs ordered by Account_Id and then by LogTime (ascending)
+        var allLogs = await _dbContext.Log
+            .OrderBy(l => l.Account_Id)
+            .ThenBy(l => l.LogTime)
+            .ToListAsync();
+
+        var logsToRemove = new List<LogModel>();
+        LogModel previousLog = null;
+
+        foreach (var currentLog in allLogs)
+        {
+            if (previousLog != null &&
+                currentLog.Account_Id == previousLog.Account_Id &&
+                (currentLog.LogTime - previousLog.LogTime) < timeThreshold)
+            {
+                // Current log is a near-duplicate (same user and within time threshold)
+                logsToRemove.Add(currentLog);
+            }
+            else
+            {
+                // Not a duplicate - this becomes the new reference for comparison
+                previousLog = currentLog;
+            }
+        }
+
+        if (logsToRemove.Any())
+        {
+            _dbContext.Log.RemoveRange(logsToRemove);
+            await _dbContext.SaveChangesAsync();
+        }
+    }
 }

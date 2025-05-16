@@ -8,15 +8,18 @@ namespace SIMACPROJECT.Pages.WebSystem
     public class HistoryModel : PageModel
     {
         private readonly HistoryService _historyService;
+        private readonly LogService _logService;
         private readonly UserService _userService;
 
         public List<LogModel> Logs { get; set; } = new();
         public string FilterTime { get; set; }
         public string FilterActivity { get; set; }
 
-        public HistoryModel(HistoryService historyService, UserService userService)
+        public HistoryModel(
+            HistoryService historyService, LogService logService, UserService userService)
         {
             _historyService = historyService;
+            _logService = logService;
             _userService = userService;
         }
 

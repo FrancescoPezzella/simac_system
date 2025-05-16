@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using SIMACPROJECT.BackgroundServices;
 using SIMACPROJECT.Middleware;
 using SIMACPROJECT.ServiceRegistrations;
 
@@ -35,7 +36,9 @@ builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddScoped<NotificationService>();
 // History
+builder.Services.AddHostedService<LogGenerationBackgroundService>();
 builder.Services.AddScoped<HistoryService>();
+builder.Services.AddScoped<LogService>();
 builder.Services.AddScoped<ILogRepository, LogRepository>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
