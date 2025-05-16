@@ -18,8 +18,4 @@
     <ProjectReference Include="..\DataLogicLayer\DataAccessLayer.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Enums\" />
-  </ItemGroup>
-
 </Project>

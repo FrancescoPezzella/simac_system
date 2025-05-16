@@ -1,5 +1,6 @@
 using DataAccessLayer.Data;
 using DataAccessLayer.Domain;
+using DataAccessLayer.Enums;
 using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,7 @@ namespace DataAccessLayer.Repositories;
 public class LogRepository : ILogRepository
 {
     private readonly MyDbContext _dbContext;
+    private readonly Random _random = new Random();
 
     public LogRepository(MyDbContext dbContext)
     {
@@ -35,6 +37,24 @@ public class LogRepository : ILogRepository
         _dbContext.Log.Add(newLog);
 
         await _dbContext.SaveChangesAsync();
+    }
+
+    public async Task<LogModel> GenerateRandomLogAsync()
+    {
+        var logActivities = Enum.GetValues(typeof(LogActivities));
+        var randomActivity = (LogActivities)logActivities.GetValue(_random.Next(logActivities.Length));
+
+        var log = new LogModel
+        {
+            Action = randomActivity.ToString(),
+            LogTime = DateTime.Now,
+            Account_Id = _random.Next(1, 100) // Random user ID between 1-100
+        };
+
+        _dbContext.Log.Add(log);
+        await _dbContext.SaveChangesAsync();
+
+        return log;
     }
 
     public async Task RemoveNearDuplicatesAsync(TimeSpan timeThreshold)
