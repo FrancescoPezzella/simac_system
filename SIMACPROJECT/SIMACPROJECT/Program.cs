@@ -4,8 +4,11 @@ using BusinessLogicLayer.Services.EmailServices;
 using DataAccessLayer.Data;
 using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
+using DiplomacyBoardgame.ProgramExtensions;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using SIMACPROJECT.Middleware;
 using SIMACPROJECT.ServiceRegistrations;
 
@@ -13,9 +16,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 var configuration = builder.Configuration;
 
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages()
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization();
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MyDbContext")));
+
+// Localization
+builder.Services.AddCustomLocalization();
 
 // API stubbing
 builder.Services.AddHttpClient();
@@ -62,6 +70,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 var app = builder.Build();
+
+// ===== Middleware Pipeline =====
+var locOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>();
+app.UseRequestLocalization(locOptions.Value);
 
 if (!app.Environment.IsDevelopment())
 {

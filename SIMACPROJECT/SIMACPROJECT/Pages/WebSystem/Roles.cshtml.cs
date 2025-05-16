@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace SIMACPROJECT.Pages.System
+namespace SIMACPROJECT.Pages.WebSystem
 {
     [Authorize]
     public class RolesModel : PageModel

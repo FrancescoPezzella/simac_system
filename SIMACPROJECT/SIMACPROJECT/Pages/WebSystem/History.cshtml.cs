@@ -4,7 +4,7 @@ using DataAccessLayer.Repositories;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace SIMACPROJECT.Pages.System
+namespace SIMACPROJECT.Pages.WebSystem
 {
     public class HistoryModel : PageModel
     {
