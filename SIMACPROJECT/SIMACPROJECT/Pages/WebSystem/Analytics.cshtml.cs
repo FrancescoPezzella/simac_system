@@ -1,8 +1,8 @@
+using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using BusinessLogicLayer.Services;
 
-namespace SIMACPROJECT.Pages.System
+namespace SIMACPROJECT.Pages.WebSystem
 {
     public class AnalyticsModel : PageModel
     {

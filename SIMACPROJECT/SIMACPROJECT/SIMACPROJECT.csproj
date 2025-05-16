@@ -24,9 +24,14 @@
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
     <PackageReference Include="MimeKit" Version="4.11.0" />
   </ItemGroup>
-
+	
   <ItemGroup>
     <ProjectReference Include="..\BusinessLogicLayer\BusinessLogicLayer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\Pages\System\" />
+    <Folder Include="Resources\Pages\Shared\" />
   </ItemGroup>
 
 </Project>
