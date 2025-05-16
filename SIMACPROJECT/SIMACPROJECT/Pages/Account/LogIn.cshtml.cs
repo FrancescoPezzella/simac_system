@@ -78,7 +78,7 @@ public class LogInModel : PageModel
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
 
-        return RedirectToPage("/System/Status");
+        return RedirectToPage("/WebSystem/Status");
 
     }
 }
