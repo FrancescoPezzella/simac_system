@@ -1,7 +1,6 @@
 ﻿using DataAccessLayer.Domain;
 using Microsoft.EntityFrameworkCore;
 
-
 namespace DataAccessLayer.Data
 {
     public class MyDbContext : DbContext
@@ -37,21 +36,13 @@ namespace DataAccessLayer.Data
                     .WithMany()
                     .HasForeignKey(a => a.Role_Id)
                     .OnDelete(DeleteBehavior.Cascade);
-
-                // AppProjectModel (not implemented) to AppRoleManager relationship
-                /*entity.HasOne(a => a.Project_Id)
-                    .WithMany()
-                    .HasForeignKey(a => a.Project_Id)
-                    .OnDelete(DeleteBehavior.Cascade);*/
             });
-            
+
             modelBuilder.Entity<LogModel>()
                 .HasOne(l => l.Account)
-                .WithMany() // Adjust with `.WithMany(a => a.Logs)` if you want a collection in AccountModel
+                .WithMany()
                 .HasForeignKey(l => l.Account_Id)
                 .OnDelete(DeleteBehavior.Cascade);
-
-
 
             // Add this if we want to add Custom Roles, then it needs to be adjusted also of course
             //modelBuilder.Entity<AppRoleModel>()

@@ -1,0 +1,53 @@
+﻿/* Switch Language Button design */
+
+.language-switch {
+    --active-color: #3b82f6;
+    --text-color: #333;
+    --hover-bg: #f3f4f6;
+    --transition: 0.25s ease;
+}
+
+.switch-buttons {
+    display: inline-flex;
+    position: relative;
+    background: transparent;
+    border-radius: 8px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.switch-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 16px;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 4px;
+    z-index: 2;
+}
+
+    .switch-btn:hover:not(.active) {
+        background: var(--hover-bg);
+    }
+
+    .switch-btn.active {
+        color: var(--active-color);
+    }
+
+/* Language Switching */
+.active-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 4px;
+    height: 2px;
+    width: calc(50% - 8px);
+    background: var(--active-color);
+    transition: var(--transition);
+    z-index: 1;
+}
+
+    .active-indicator.right {
+        transform: translateX(calc(100% + 4px));
+    }

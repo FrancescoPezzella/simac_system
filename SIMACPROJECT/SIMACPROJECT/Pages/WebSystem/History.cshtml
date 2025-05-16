@@ -1,5 +1,5 @@
 ﻿@page
-@model SIMACPROJECT.Pages.System.HistoryModel
+@model SIMACPROJECT.Pages.WebSystem.HistoryModel
 @{
     ViewData["Title"] = "History";
     Layout = "Shared/_LayoutSystem";
@@ -18,9 +18,10 @@
         <label for="activity" class="form-label">Filter by Activity:</label>
         <select id="activity" name="activity" class="form-control" asp-for="FilterActivity">
             <option value="">All</option>
-            <option value="Maintenance">Maintenance</option>
-            <option value="Update">Update</option>
-            <option value="Repair">Repair</option>
+            @foreach (var activity in Enum.GetValues(typeof(DataAccessLayer.Enums.LogActivities)))
+            {
+                <option value="@activity">@activity</option>
+            }
         </select>
     </div>
 

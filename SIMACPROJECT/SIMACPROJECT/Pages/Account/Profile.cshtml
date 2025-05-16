@@ -1,9 +1,13 @@
 ﻿@page
+@using Microsoft.AspNetCore.Mvc.Localization
 @using Org.BouncyCastle.Crypto.Engines
+@inject IViewLocalizer Localizer
+@inject IHttpContextAccessor HttpContextAccessor
 @model SIMACPROJECT.Pages.Account.ProfileModel
 @{
     ViewData["Title"] = "Account Settings";
     Layout = "Shared/_LayoutSystem";
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
 }
 
 <div class="container mt-4">
@@ -56,9 +60,33 @@
                         <span asp-validation-for="PhoneNumberDTO.PhoneNumber" class="text-danger"></span>
                     </div>
                 </div>
+            </form>
 
-                <hr />
+            <h4 class="mt-3">@Localizer["Switch Language"]</h4>
 
+            <div class="language-switch">
+                <form method="post" asp-page-handler="Language">
+                    <div class="switch-buttons">
+                        <button type="submit"
+                                name="culture"
+                                value="en"
+                                class="switch-btn @(currentCulture == "en" ? "active" : "")">
+                            EN
+                        </button>
+                        <button type="submit"
+                                name="culture"
+                                value="ro"
+                                class="switch-btn @(currentCulture == "ro" ? "active" : "")">
+                            RO
+                        </button>
+                        <div class="active-indicator @(currentCulture == "ro" ? "right" : "left")"></div>
+                    </div>
+                </form>
+            </div>
+
+            <hr />
+
+            <form method="post">
                 <!-- Editable Notifications Section -->
                 <h4 class="card-title mb-3">Notification Settings</h4>
                 <div class="mb-3">
@@ -156,6 +184,10 @@
 
     <br />
 </div>
+
+@section ProfileStyles {
+    <link rel="stylesheet" href="~/css/profile.css" />
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
