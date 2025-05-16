@@ -40,18 +40,28 @@ function sortTable(tableId, columnIndex, headerId) {
 
             return isAscending ? aPriority - bPriority : bPriority - aPriority;
         }
+        else if (tableId === 'historyTable' && columnIndex === 1) {
+            // Number filtering
+            const aNum = parseFloat(aValue) || 0;
+            const bNum = parseFloat(bValue) || 0;
+            return isAscending ? aNum - bNum : bNum - aNum;
+        }
         else if (tableId === 'historyTable' && columnIndex === 2) {
-            // Parse dates in DD.MM.YYYY HH:MM:SS format
+            // Parse dates in YYYY-MM-DD HH:MM:SS format (database format)
             const parseDate = (dateTimeStr) => {
-
-                const [datePart, timePart] = dateTimeStr.split(' ');
-                const [day, month, year] = datePart.split('.').map(Number);
-                const [hours, minutes, seconds] = timePart.split(':').map(Number);
-
-                return new Date(year, month - 1, day, hours, minutes, seconds);
+                // First try to parse as ISO (Database) format
+                const isoDate = new Date(dateTimeStr);
+                if (!isNaN(isoDate)) return isoDate;
             };
-            return isAscending ? parseDate(aValue) - parseDate(bValue)
-                : parseDate(bValue) - parseDate(aValue);
+
+            try {
+                const aDate = parseDate(aValue);
+                const bDate = parseDate(bValue);
+                return isAscending ? aDate - bDate : bDate - aDate;
+            } catch (e) {
+                console.error('Error parsing dates:', e, 'Value:', aValue);
+                return 0;
+            }
         }
         else {
             return isAscending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
