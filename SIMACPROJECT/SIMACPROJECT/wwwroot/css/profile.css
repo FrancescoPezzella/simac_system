@@ -1,15 +1,4 @@
-﻿.stat-item {
-    margin-bottom: 5px;
-    font-size: 1.1em;
-}
-
-.account-links {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-/* Switch Language Button design */
+﻿/* Switch Language Button design */
 
 .language-switch {
     --active-color: #3b82f6;
@@ -62,52 +51,3 @@
     .active-indicator.right {
         transform: translateX(calc(100% + 4px));
     }
-
-/* Background Switching */
-.background-switch {
-    --active-color: #3b82f6;
-    --text-color: #333;
-    --hover-bg: #f3f4f6;
-    --transition: 0.25s ease;
-}
-
-    .background-switch .switch-buttons {
-        display: flex;
-        position: relative;
-        background: transparent;
-        border-radius: 8px;
-        padding: 4px;
-    }
-
-    .background-switch .switch-btn {
-        border: none;
-        background: transparent;
-        padding: 8px 0;
-        font-weight: 500;
-        color: var(--text-color);
-        cursor: pointer;
-        transition: var(--transition);
-        border-radius: 4px;
-        z-index: 2;
-        flex: 1;
-        min-width: 120px;
-        text-align: center;
-    }
-
-        .background-switch .switch-btn:hover:not(.active) {
-            background: var(--hover-bg);
-        }
-
-        .background-switch .switch-btn.active {
-            color: var(--active-color);
-        }
-
-.active-indicator-pill {
-    position: absolute;
-    bottom: 4px;
-    height: calc(100% - 8px);
-    background: rgba(59, 130, 246, 0.1);
-    border-radius: 4px;
-    transition: all 0.3s ease;
-    z-index: 1;
-}
