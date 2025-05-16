@@ -1,15 +1,15 @@
 ﻿using System.Collections.Concurrent;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
-using DataAccessLayer.Domain;
 using Microsoft.EntityFrameworkCore;
 
 namespace SIMACPROJECT.ServiceRegistrations
 {
-    public static class LastLogInUpdate
+    public static class LogInUpdate
     {
-        // Limited to one LogIn update per account every 5 minutes
+        // Limited to one LogIn update per account every 10 minutes
         private static readonly ConcurrentDictionary<int, DateTime> _lastUpdates = new();
-        private const int COOLDOWN_MINUTES = 5;
+        private const int COOLDOWN_MINUTES = 10;
 
         public static async Task UpdateLastLoginAndLogAsync(HttpContext context)
         {
@@ -20,28 +20,23 @@ namespace SIMACPROJECT.ServiceRegistrations
             if (string.IsNullOrWhiteSpace(username))
                 return;
 
-            var db = context.RequestServices.GetRequiredService<MyDbContext>();
-            var account = await db.Account
+            var dbContext = context.RequestServices.GetRequiredService<MyDbContext>();
+            var historyService = context.RequestServices.GetRequiredService<HistoryService>();
+
+            var account = await dbContext.Account
                 .AsTracking()
                 .FirstOrDefaultAsync(u => u.Username == username);
 
             if (account == null)
                 return;
 
-            // Check if we need to update
             if (ShouldUpdate(account.Id))
             {
                 account.LastLogin = DateTime.UtcNow;
 
-                // Create LogModel entry
-                db.Log.Add(new LogModel
-                {
-                    Action = $"User {username} logged in",
-                    LogTime = DateTime.UtcNow,
-                    Account_Id = account.Id
-                });
+                await historyService.AddNewLogAsync($"User {username} logged in", account.Id);
 
-                await db.SaveChangesAsync();
+                await dbContext.SaveChangesAsync();
                 UpdateLastRecordedTime(account.Id);
             }
         }

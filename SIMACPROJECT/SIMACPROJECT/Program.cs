@@ -26,6 +26,9 @@ builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddScoped<NotificationService>();
+// History
+builder.Services.AddScoped<HistoryService>();
+builder.Services.AddScoped<ILogRepository, LogRepository>();
 // Roles
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
@@ -44,7 +47,6 @@ builder.Services.AddHttpClient<CpuUsageService>(client =>
 
 // Repositories
 builder.Services.AddScoped<UserRepository>();
-builder.Services.AddScoped<LogRepository>();
 builder.Services.AddScoped<EmailRepository>();
 
 
@@ -77,11 +79,11 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Updates the LogIn time of authenticated users
+// Updates the LogIn time of authenticated users and logs it
 app.Use(async (context, next) =>
 {
     await next();
-    await LastLogInUpdate.UpdateLastLoginAndLogAsync(context);
+    await LogInUpdate.UpdateLastLoginAndLogAsync(context);
 });
 
 // Pop-Ups
@@ -90,7 +92,6 @@ app.MapGet("/api/notifications/random", (NotificationService svc) =>
 
 app.MapGet("/api/notifications/interval", (NotificationService svc) =>
     svc.GetRandomInterval());
-
 
 app.UseMiddleware<NotificationPreferenceMiddleware>();
 
