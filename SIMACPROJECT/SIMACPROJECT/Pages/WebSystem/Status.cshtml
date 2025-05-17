@@ -146,40 +146,23 @@ else
     <link rel="stylesheet" href="~/css/status.css" />
 }
 
-@* @if (Model.SystemRefreshSpeed > 0) *@
-@* { *@
-@*     @section Scripts { *@
-@*         <script> *@
-@*             function fetchTableData() { *@
-@*                 fetch('/System/Status?handler=UpdatedTableData') *@
-@*                     .then(response => response.text()) *@
-@*                     .then(html => { *@
-@*                         const tableBody = document.getElementById("statusTableBody"); *@
-@*                         if (tableBody) { *@
-@*                             tableBody.innerHTML = html; *@
-@*                         } *@
-@*                     }) *@
-@*                     .catch(err => console.error('Error fetching system data:', err)); *@
-@*             } *@
-
-@*             function fetchDeviceTableData() { *@
-@*                 fetch('/System/Status?handler=UpdatedDeviceTableData') *@
-@*                     .then(response => response.text()) *@
-@*                     .then(html => { *@
-@*                         const tableBody = document.getElementById("deviceTableBody"); *@
-@*                         if (tableBody) { *@
-@*                             tableBody.innerHTML = html; *@
-@*                         } *@
-@*                     }) *@
-@*                     .catch(err => console.error('Error fetching device data:', err)); *@
-@*             } *@
-
-@*             setInterval(() => { *@
-@*                 fetchTableData(); *@
-@*                 fetchDeviceTableData(); *@
-@*             }, @Model.SystemRefreshSpeed * 1000); *@
-@*         </script> *@
-@*     } *@
-@* } *@
-
-
+@if (Model.SystemRefreshSpeed > 0)
+{
+    @section Scripts {
+        <script>
+        function fetchTableData() {
+            fetch('/WebSystem/Status?handler=UpdatedTableData')
+                .then(response => response.text())
+                .then(html => {
+                    const tableBody = document.getElementById("statusTableBody");
+                    if (tableBody) {
+                        tableBody.innerHTML = html;
+                    }
+                })
+                .catch(err => console.error('Error fetching table data:', err));
+        }
+    
+        setInterval(fetchTableData, @Model.SystemRefreshSpeed * 1000);
+    </script>
+    }
+}
