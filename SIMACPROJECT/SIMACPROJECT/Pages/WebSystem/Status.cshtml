@@ -1,103 +1,156 @@
 @page
 @model SIMACPROJECT.Pages.WebSystem.Status
+@using Microsoft.AspNetCore.Html
 @{
     ViewData["Title"] = "System";
     Layout = "Shared/_LayoutSystem";
 }
 
-<h1 class="header mt-3 mb-4">System status</h1>
+<br />
 
-<div class="d-flex align-items-center flex-wrap gap-3 mb-4">
-    <!-- Alphabetical Sorting -->
-    <div class="btn-group" role="group">
-        <a asp-page="./Status" asp-route-SortOrder="asc" asp-route-FilterCritical="@Model.FilterCritical"
-           class="btn btn-outline-dark @(Model.SortOrder == "asc" || string.IsNullOrEmpty(Model.SortOrder) ? "active" : "")">
-            A-Z
-        </a>
-        <a asp-page="./Status" asp-route-SortOrder="desc" asp-route-FilterCritical="@Model.FilterCritical"
-           class="btn btn-outline-dark @(Model.SortOrder == "desc" ? "active" : "")">
-            Z-A
-        </a>
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link @(Model.Tab != "device" ? "active" : "")"
+           href="?tab=system&SystemFilter=@Model.SystemFilter">System</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.Tab == "device" ? "active" : "")"
+           href="?tab=device&DeviceFilter=@Model.DeviceFilter">Devices</a>
+    </li>
+</ul>
+
+<!-- Tab Content -->
+@if (Model.Tab == "device")
+{
+    <!-- Filter Controls -->
+    <div class="btn-group mb-3" role="group">
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.DeviceFilter) ? "active" : "")">All</a>
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-online" class="btn btn-outline-dark @(Model.DeviceFilter == "only-online" ? "active" : "")">Online</a>
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-offline" class="btn btn-outline-dark @(Model.DeviceFilter == "only-offline" ? "active" : "")">Offline</a>
     </div>
 
-    <!-- Critical Filter -->
-    <div class="btn-group" role="group">
-        <a asp-page="./Status" asp-route-FilterCritical="" asp-route-SortOrder="@Model.SortOrder"
-           class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.FilterCritical) ? "active" : "")">
-            All
-        </a>
-        <a asp-page="./Status" asp-route-FilterCritical="only-critical" asp-route-SortOrder="@Model.SortOrder"
-           class="btn btn-outline-dark @(Model.FilterCritical == "only-critical" ? "active" : "")">
-            Critical
-        </a>
-        <a asp-page="./Status" asp-route-FilterCritical="only-noncritical" asp-route-SortOrder="@Model.SortOrder"
-           class="btn btn-outline-dark @(Model.FilterCritical == "only-noncritical" ? "active" : "")">
-            Non-Critical
-        </a>
-    </div>
-    
-</div>
+    <!-- Device Table -->
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-5">
+            <thead>
+                <tr>
+                    <th>Device ID</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Last Seen</th>
+                    <th>Location</th>
+                    <th>Details</th>
 
-<div class="table-responsive">
-    <table class="table table-striped table-hover mb-5">
-        <thead>
-            <tr>
-                <th>Metric</th>
-                <th>Usage</th>
-                <th>Critical</th>
-                <th>Timestamp</th>
-                <th>Details</th>
-            </tr>
-        </thead>
-        <tbody id="statusTableBody">
-            @foreach (var card in Model.StatusCards)
-            {
-                <tr class="@(card.Critical ? "table-danger" : "")">
-                    <td><strong>@card.Name</strong></td>
-
-                    <td>
-                        <div class="usage-bar-container">
-                            <div class="usage-bar" style="width: @($"{card.UsagePercentage}%")"></div>
-                            <span class="usage-label">@($"{card.UsagePercentage:0.#}%")</span>
-                        </div>
-                    </td>
-
-                    <td>
-                        @if (card.Critical)
-                        {
-                            <span class="badge bg-danger">Warning</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-success">OK</span>
-                        }
-                    </td>
-
-                    <td>@card.Timestamp</td>
-
-                    <td>
-                        <ul class="metric-details">
-                            @foreach (var info in card.Info)
-                            {
-                                <li><strong>@info.Key:</strong> @info.Value</li>
-                            }
-                        </ul>
-                    </td>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody id="deviceTableBody">
+                @foreach (var device in Model.DeviceCards)
+                {
+                    <tr class="@(device.Critical ? "table-danger" : "")">
+                        <td><strong>@device.DeviceId</strong></td>
+                        <td>@device.Type</td>
+                        <td>
+                            @if (device.Status == "Online")
+                            {
+                                <span class="badge bg-success">Online</span>
+                            }
+                            else if (device.Status == "Offline")
+                            {
+                                <span class="badge bg-danger">Offline</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Maintenance</span>
+                            }
+                        </td>
+                        <td>@(device.LastSeen?.ToString("g") ?? "-")</td>
+                        <td>@device.Location</td>
+                        <td>
+                            <ul class="metric-details">
+                                @foreach (var info in device.Info)
+                                {
+                                    <li><strong>@info.Key:</strong> @info.Value</li>
+                                }
+                            </ul>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <!-- Filter Controls -->
+    <div class="btn-group mb-3" role="group">
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.SystemFilter) ? "active" : "")">All</a>
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="only-critical" class="btn btn-outline-dark @(Model.SystemFilter == "only-critical" ? "active" : "")">Critical</a>
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="only-noncritical" class="btn btn-outline-dark @(Model.SystemFilter == "only-noncritical" ? "active" : "")">Non-Critical</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-5">
+            <thead data-header-for="system-table">
+                <tr>
+                    <th>Metric</th>
+                    <th>Usage</th>
+                    <th>Critical</th>
+                    <th>Timestamp</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody id="statusTableBody">
+                @foreach (var card in Model.StatusCards)
+                {
+                    <tr class="@(card.Critical ? "table-danger" : "")">
+                        <td><strong>@card.Name</strong></td>
+
+                        <td>
+                            <div class="usage-bar-container">
+                                <div class="usage-bar" style="width: @($"{card.UsagePercentage}%")"></div>
+                                <span class="usage-label">@($"{card.UsagePercentage:0.#}%")</span>
+                            </div>
+                        </td>
+
+                        <td>
+                            @if (card.Critical)
+                            {
+                                <span class="badge bg-danger">Warning</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">OK</span>
+                            }
+                        </td>
+
+                        <td>@card.Timestamp</td>
+
+                        <td>
+                            <ul class="metric-details">
+                                @foreach (var info in card.Info)
+                                {
+                                    <li><strong>@info.Key:</strong> @info.Value</li>
+                                }
+                            </ul>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
 
 @section StatusStyles {
-        <link rel="stylesheet" href="~/css/status.css"/>
+    <link rel="stylesheet" href="~/css/status.css" />
 }
 
 @if (Model.SystemRefreshSpeed > 0)
 {
     @section Scripts {
-        <script>
-        function fetchTableData() {
+    <script>
+        function fetchSystemTableData() {
             fetch('/WebSystem/Status?handler=UpdatedTableData')
                 .then(response => response.text())
                 .then(html => {
@@ -106,10 +159,29 @@
                         tableBody.innerHTML = html;
                     }
                 })
-                .catch(err => console.error('Error fetching table data:', err));
+                .catch(err => console.error('Error fetching system table data:', err));
         }
-    
-        setInterval(fetchTableData, @Model.SystemRefreshSpeed * 1000);
+
+        function fetchDeviceTableData() {
+            fetch('/WebSystem/Status?handler=UpdatedDeviceTableData')
+                .then(response => response.text())
+                .then(html => {
+                    const tableBody = document.querySelector("table tbody"); // safer generic fallback
+                    if (tableBody && document.location.href.includes("tab=device")) {
+                        tableBody.innerHTML = html;
+                    }
+                })
+                .catch(err => console.error('Error fetching device table data:', err));
+        }
+
+        setInterval(() => {
+            if (document.location.href.includes("tab=system")) {
+                fetchSystemTableData();
+            } else if (document.location.href.includes("tab=device")) {
+                fetchDeviceTableData();
+            }
+        }, @Model.SystemRefreshSpeed * 1000);
     </script>
     }
 }
+

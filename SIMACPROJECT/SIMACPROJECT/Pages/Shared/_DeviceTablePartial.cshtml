@@ -1,0 +1,33 @@
+﻿@model List<BusinessLogicLayer.Models.ViewModels.DeviceStatusCardViewModel>
+
+@foreach (var device in Model)
+{
+    <tr class="@(device.Critical ? "table-danger" : "")">
+        <td><strong>@device.DeviceId</strong></td>
+        <td>@device.Type</td>
+        <td>
+            @if (device.Status == "Online")
+            {
+                <span class="badge bg-success">Online</span>
+            }
+            else if (device.Status == "Offline")
+            {
+                <span class="badge bg-danger">Offline</span>
+            }
+            else
+            {
+                <span class="badge bg-warning text-dark">Maintenance</span>
+            }
+        </td>
+        <td>@(device.LastSeen?.ToString("g") ?? "-")</td>
+        <td>@device.Location</td>
+        <td>
+            <ul class="metric-details">
+                @foreach (var info in device.Info)
+                {
+                    <li><strong>@info.Key:</strong> @info.Value</li>
+                }
+            </ul>
+        </td>
+    </tr>
+}

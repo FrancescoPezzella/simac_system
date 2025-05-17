@@ -19,6 +19,9 @@ namespace SIMACPROJECT.ServiceRegistrations
 
             services.AddHttpClient<NetworkUsageService>(client =>
                 client.BaseAddress = new Uri(baseUrl));
+
+            services.AddHttpClient<DeviceStatusService>(client =>
+                client.BaseAddress = new Uri(baseUrl));
         }
     }
 }
