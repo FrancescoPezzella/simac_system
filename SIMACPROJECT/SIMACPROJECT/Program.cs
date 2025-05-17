@@ -33,6 +33,7 @@ builder.Services.AddStubApiClients(configuration);
 // Services
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
+builder.Services.AddScoped<ISystemMetricsProvider, SystemMetricsProvider>();
 builder.Services.AddSingleton<EmailService>();
 builder.Services.AddScoped<NotificationService>();
 // History
