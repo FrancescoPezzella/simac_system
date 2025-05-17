@@ -98,7 +98,7 @@
     @section Scripts {
         <script>
         function fetchTableData() {
-            fetch('/System/Status?handler=UpdatedTableData')
+            fetch('/WebSystem/Status?handler=UpdatedTableData')
                 .then(response => response.text())
                 .then(html => {
                     const tableBody = document.getElementById("statusTableBody");
