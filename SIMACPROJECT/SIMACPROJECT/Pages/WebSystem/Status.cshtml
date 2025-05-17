@@ -44,7 +44,7 @@
 
                 </tr>
             </thead>
-            <tbody @* id="deviceTableBody" *@>
+            <tbody id="deviceTableBody">
                 @foreach (var device in Model.DeviceCards)
                 {
                     <tr class="@(device.Critical ? "table-danger" : "")">
@@ -101,7 +101,7 @@ else
                 </tr>
             </thead>
 
-            <tbody @* id="statusTableBody" *@>
+            <tbody id="statusTableBody">
                 @foreach (var card in Model.StatusCards)
                 {
                     <tr class="@(card.Critical ? "table-danger" : "")">
@@ -149,8 +149,8 @@ else
 @if (Model.SystemRefreshSpeed > 0)
 {
     @section Scripts {
-        <script>
-        function fetchTableData() {
+    <script>
+        function fetchSystemTableData() {
             fetch('/WebSystem/Status?handler=UpdatedTableData')
                 .then(response => response.text())
                 .then(html => {
@@ -159,10 +159,29 @@ else
                         tableBody.innerHTML = html;
                     }
                 })
-                .catch(err => console.error('Error fetching table data:', err));
+                .catch(err => console.error('Error fetching system table data:', err));
         }
-    
-        setInterval(fetchTableData, @Model.SystemRefreshSpeed * 1000);
+
+        function fetchDeviceTableData() {
+            fetch('/WebSystem/Status?handler=UpdatedDeviceTableData')
+                .then(response => response.text())
+                .then(html => {
+                    const tableBody = document.querySelector("table tbody"); // safer generic fallback
+                    if (tableBody && document.location.href.includes("tab=device")) {
+                        tableBody.innerHTML = html;
+                    }
+                })
+                .catch(err => console.error('Error fetching device table data:', err));
+        }
+
+        setInterval(() => {
+            if (document.location.href.includes("tab=system")) {
+                fetchSystemTableData();
+            } else if (document.location.href.includes("tab=device")) {
+                fetchDeviceTableData();
+            }
+        }, @Model.SystemRefreshSpeed * 1000);
     </script>
     }
 }
+

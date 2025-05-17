@@ -19,7 +19,7 @@ namespace SIMACPROJECT.Pages.WebSystem
         [BindProperty(SupportsGet = true)] public string? SystemFilter { get; set; }
         [BindProperty(SupportsGet = true)] public string? DeviceFilter { get; set; }
 
-        //public int SystemRefreshSpeed { get; private set; } = -1;
+        public int SystemRefreshSpeed { get; private set; } = -1;
 
         public Status(
             ISystemMetricsProvider metrics,
@@ -55,22 +55,22 @@ namespace SIMACPROJECT.Pages.WebSystem
                     DeviceCards = DeviceCards.Where(d => d.Status == "Offline").ToList();
             }
 
-            //SystemRefreshSpeed = await _userService.SystemRefreshSpeed(username);
+            SystemRefreshSpeed = await _userService.SystemRefreshSpeed(username);
 
             return Page();
         }
 
-        //public async Task<IActionResult> OnGetUpdatedTableDataAsync()
-        //{
-        //    var statusCards = await LoadSystemMetricsAsync();
-        //    return Partial("_StatusTablePartial", statusCards);
-        //}
+        public async Task<IActionResult> OnGetUpdatedTableDataAsync()
+        {
+            var statusCards = await LoadSystemMetricsAsync();
+            return Partial("_StatusTablePartial", statusCards);
+        }
 
-        //public async Task<IActionResult> OnGetUpdatedDeviceTableDataAsync()
-        //{
-        //    var deviceCards = await _deviceService.GetDeviceStatusesAsync();
-        //    return Partial("_DeviceTablePartial", deviceCards);
-        //}
+        public async Task<IActionResult> OnGetUpdatedDeviceTableDataAsync()
+        {
+            var deviceCards = await _deviceService.GetDeviceStatusesAsync();
+            return Partial("_DeviceTablePartial", deviceCards);
+        }
 
 
         private async Task<List<SystemStatusCardViewModel>> LoadSystemMetricsAsync()
