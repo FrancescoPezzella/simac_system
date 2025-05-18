@@ -79,3 +79,54 @@ sendEmailBtn.addEventListener("click", async () => {
         alert("Error: " + result.message);
     }
 });
+document.addEventListener("DOMContentLoaded", () => {
+    const templates = {
+        welcome: {
+            subject: "Welcome to the Platform!",
+            message: "Welcome to our platform! We're happy to have you as our user! Let us know if you have any questions.Our team is here to support you and give proper help."
+        },
+        reminder: {
+            subject: "Update reminder",
+            message: "Dear User, We would like to inform you that our system will undergo scheduled maintenance to implement important update. Maintenance Window:Today from 18:00 to approximately 21:00(CET)We appreciate your understanding and patience.If you have any questions, feel free to contact our support team. Best regards, The Camis Team"
+        }
+    };
+
+    const subjectInput = document.getElementById("emailSubject");
+    const messageInput = document.getElementById("emailMessage");
+
+    // Apply template on card click
+    document.querySelectorAll(".template-card").forEach(card => {
+        card.addEventListener("click", () => {
+            const templateId = card.dataset.templateId;
+            const template = templates[templateId];
+            if (template) {
+                subjectInput.value = template.subject;
+                messageInput.value = template.message;
+            }
+
+            document.querySelectorAll(".template-card").forEach(c => c.classList.remove("border-primary"));
+            card.classList.add("border-primary");
+        });
+    });
+
+    // "Read more" toggle
+    document.querySelectorAll(".read-more-link").forEach(link => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const cardBody = link.closest(".card-body");
+            const shortText = cardBody.querySelector(".short-text");
+            const fullText = cardBody.querySelector(".full-text");
+
+            if (fullText.classList.contains("d-none")) {
+                fullText.classList.remove("d-none");
+                shortText.classList.add("d-none");
+                link.textContent = "Show less";
+            } else {
+                fullText.classList.add("d-none");
+                shortText.classList.remove("d-none");
+                link.textContent = "Read more";
+            }
+        });
+    });
+});
+
