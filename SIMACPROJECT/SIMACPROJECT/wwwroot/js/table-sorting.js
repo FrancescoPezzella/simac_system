@@ -4,7 +4,13 @@ const originalOrders = {};
 
 function sortTable(tableId, columnIndex, headerId) {
     const table = document.getElementById(tableId);
-    const rows = Array.from(table.querySelectorAll("div.javascript-marker"));
+    let rows;
+
+    if (tableId === 'deviceTable' || tableId === 'statusTable') {
+        rows = Array.from(table.querySelectorAll("tr:not(thead tr)"));
+    } else {
+        rows = Array.from(table.querySelectorAll("div.javascript-marker"));
+    }
 
     // Store original order on first sort
     if (!originalOrders[tableId]) {
@@ -16,8 +22,17 @@ function sortTable(tableId, columnIndex, headerId) {
     const isAscending = currentSort !== 'asc';
 
     rows.sort((a, b) => {
-        const aCell = a.querySelector(`div:nth-child(${columnIndex + 1})`);
-        const bCell = b.querySelector(`div:nth-child(${columnIndex + 1})`);
+        let aCell, bCell;
+
+        if (tableId === 'deviceTable' || tableId === 'statusTable') {
+            aCell = a.cells[columnIndex];
+            bCell = b.cells[columnIndex];
+        }
+        else {
+            aCell = a.querySelector(`div:nth-child(${columnIndex + 1})`);
+            bCell = b.querySelector(`div:nth-child(${columnIndex + 1})`);
+        } 
+
         const aValue = aCell ? aCell.textContent.trim().toLowerCase() : '';
         const bValue = bCell ? bCell.textContent.trim().toLowerCase() : '';
 
@@ -75,9 +90,15 @@ function sortTable(tableId, columnIndex, headerId) {
 }
 
 function updateSortIndicators(tableId, sortedColumnIndex, isAscending) {
-    const table = document.getElementById(tableId);
+    let headerRow;
 
-    const headerRow = document.querySelector(`[data-header-for="${tableId}"]`);
+    if (tableId === 'deviceTable' || tableId === 'statusTable') {
+        const table = document.getElementById(tableId);
+        headerRow = table.closest('table').querySelector('thead tr');
+    } else {
+        // UserTable and HistoryTable
+        headerRow = document.querySelector(`[data-header-for="${tableId}"]`);
+    }
 
     // Remove existing indicators
     headerRow.querySelectorAll('.sort-indicator').forEach(el => el.remove());
