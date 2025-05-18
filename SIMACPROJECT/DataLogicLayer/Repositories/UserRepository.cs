@@ -97,5 +97,16 @@ namespace DataAccessLayer.Repositories
             return user.TwoFactorAuthentification;
         }
 
+        public async Task<int> SystemRefreshSpeed(string username)
+        {
+            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username == username);
+            if (user == null)
+            {
+                return -1;
+            }
+
+            return user.SystemRefreshSpeed;
+        }
+
     }
 }

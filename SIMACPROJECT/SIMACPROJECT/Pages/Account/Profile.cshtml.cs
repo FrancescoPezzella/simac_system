@@ -1,9 +1,10 @@
 using BusinessLogicLayer.Models.DTOs;
 using BusinessLogicLayer.Services;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace SIMACPROJECT.Pages.Account
 {
@@ -22,6 +23,9 @@ namespace SIMACPROJECT.Pages.Account
         [BindProperty]
         public PhoneNumberDTO PhoneNumberDTO { get; set; } = new PhoneNumberDTO();
 
+        [BindProperty]
+        public int SystemRefreshSpeed { get; set; } = -1;
+
         public async Task<IActionResult> OnGetAsync()
         {
             var currentUser = User.Identity?.Name;
@@ -37,6 +41,8 @@ namespace SIMACPROJECT.Pages.Account
             }
 
             UserProfileDTO = profile;
+
+            SystemRefreshSpeed = await _userService.SystemRefreshSpeed(User.Identity.Name);
 
             return Page();
         }
@@ -69,6 +75,7 @@ namespace SIMACPROJECT.Pages.Account
                 }
             }
 
+
             // DOESN'T modify the existing Data
             var updateRequest = new UserProfileDTO
             {
@@ -81,7 +88,8 @@ namespace SIMACPROJECT.Pages.Account
                 PushNotifications = UserProfileDTO.PushNotifications,
                 EmailNotifications = UserProfileDTO.EmailNotifications,
                 SMSNotifications = UserProfileDTO.SMSNotifications,
-                TwoFactorAuthentification = UserProfileDTO.TwoFactorAuthentification
+                TwoFactorAuthentification = UserProfileDTO.TwoFactorAuthentification,
+                SystemRefreshSpeed = UserProfileDTO.SystemRefreshSpeed
             };
 
             var result = await _userService.UpdateUserProfileAsync(updateRequest);
@@ -95,6 +103,30 @@ namespace SIMACPROJECT.Pages.Account
 
             TempData["Success"] = "Settings updated successfully.";
             return RedirectToPage("/Account/Profile");
+        }
+
+        public async Task<IActionResult> OnPostLanguageAsync(string culture)
+        {
+            const string preferredCookieName = "LanguagePreference";
+
+            Response.Cookies.Delete(preferredCookieName);
+
+            if (!string.IsNullOrEmpty(culture))
+            {
+                Response.Cookies.Append(
+                    preferredCookieName,
+                    CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+                    new CookieOptions
+                    {
+                        Expires = DateTimeOffset.UtcNow.AddYears(1),
+                        IsEssential = true,
+                        Secure = true,
+                        SameSite = SameSiteMode.Lax
+                    }
+                );
+            }
+
+            return RedirectToPage();
         }
 
         public async Task<IActionResult> OnPostLogoutAsync()

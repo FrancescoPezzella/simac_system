@@ -1,0 +1,138 @@
+using BusinessLogicLayer.Interfaces;
+using BusinessLogicLayer.Models.ViewModels;
+using BusinessLogicLayer.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace SIMACPROJECT.Pages.WebSystem
+{
+    public class Status : PageModel
+    {
+        private readonly ISystemMetricsProvider _metrics;
+        private readonly UserService _userService;
+        private readonly DeviceStatusService _deviceService;
+
+        public List<SystemStatusCardViewModel> StatusCards { get; set; } = new();
+        public List<DeviceStatusCardViewModel> DeviceCards { get; set; } = new();
+
+        [BindProperty(SupportsGet = true)] public string? Tab { get; set; } = "system";
+        [BindProperty(SupportsGet = true)] public string? SystemFilter { get; set; }
+        [BindProperty(SupportsGet = true)] public string? DeviceFilter { get; set; }
+
+        public int SystemRefreshSpeed { get; private set; } = -1;
+
+        public Status(
+            ISystemMetricsProvider metrics,
+            UserService userService,
+            DeviceStatusService deviceService)
+        {
+            _metrics = metrics;
+            _userService = userService;
+            _deviceService = deviceService;
+        }
+
+        public async Task<IActionResult> OnGetAsync()
+        {
+            var username = User.Identity?.Name;
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(await _userService.GetRoleFromUsernameAsync(username)))
+                return RedirectToPage("/Index");
+
+            StatusCards = await LoadSystemMetricsAsync();
+            DeviceCards = await _deviceService.GetDeviceStatusesAsync();
+
+            if (Tab == "system")
+            {
+                if (SystemFilter == "only-critical")
+                    StatusCards = StatusCards.Where(c => c.Critical).ToList();
+                else if (SystemFilter == "only-noncritical")
+                    StatusCards = StatusCards.Where(c => !c.Critical).ToList();
+            }
+            else if (Tab == "device")
+            {
+                if (DeviceFilter == "only-online")
+                    DeviceCards = DeviceCards.Where(d => d.Status == "Online").ToList();
+                else if (DeviceFilter == "only-offline")
+                    DeviceCards = DeviceCards.Where(d => d.Status == "Offline").ToList();
+            }
+
+            SystemRefreshSpeed = await _userService.SystemRefreshSpeed(username);
+
+            return Page();
+        }
+
+        public async Task<IActionResult> OnGetUpdatedTableDataAsync()
+        {
+            var statusCards = await LoadSystemMetricsAsync();
+            return Partial("_StatusTablePartial", statusCards);
+        }
+
+        public async Task<IActionResult> OnGetUpdatedDeviceTableDataAsync()
+        {
+            var deviceCards = await _deviceService.GetDeviceStatusesAsync();
+            return Partial("_DeviceTablePartial", deviceCards);
+        }
+
+
+        private async Task<List<SystemStatusCardViewModel>> LoadSystemMetricsAsync()
+        {
+            var cpu = await _metrics.GetCpuUsageAsync() ?? new();
+            var mem = await _metrics.GetMemoryUsageAsync() ?? new();
+            var disk = await _metrics.GetDiskUsageAsync() ?? new();
+            var net = await _metrics.GetNetworkUsageAsync() ?? new();
+
+            return new List<SystemStatusCardViewModel>
+            {
+                new()
+                {
+                    Name = "CPU Usage",
+                    UsagePercentage = cpu.UsagePercentage,
+                    Timestamp = cpu.Timestamp.ToString("G"),
+                    Critical = cpu.Critical,
+                    Info = new()
+                    {
+                        { "Cores", cpu.Cores.ToString() },
+                        { "Critical", cpu.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Memory Usage",
+                    UsagePercentage = mem.UsagePercentage,
+                    Timestamp = mem.Timestamp.ToString("G"),
+                    Critical = mem.Critical,
+                    Info = new()
+                    {
+                        { "Total Memory", mem.TotalMemoryGB + " GB" },
+                        { "Critical", mem.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Disk Usage",
+                    UsagePercentage = disk.UsagePercentage,
+                    Timestamp = disk.Timestamp.ToString("G"),
+                    Critical = disk.Critical,
+                    Info = new()
+                    {
+                        { "Used Space", disk.UsedSpaceGB + " GB" },
+                        { "Total Space", disk.TotalSpaceGB + " GB" },
+                        { "Critical", disk.Critical ? "Yes" : "No" }
+                    }
+                },
+                new()
+                {
+                    Name = "Network Usage",
+                    UsagePercentage = net.UsagePercentage,
+                    Timestamp = net.Timestamp.ToString("G"),
+                    Critical = net.Critical,
+                    Info = new()
+                    {
+                        { "Download", net.DownloadSpeedMbps + " Mbps" },
+                        { "Upload", net.UploadSpeedMbps + " Mbps" },
+                        { "Critical", net.Critical ? "Yes" : "No" }
+                    }
+                }
+            };
+        }
+    }
+}

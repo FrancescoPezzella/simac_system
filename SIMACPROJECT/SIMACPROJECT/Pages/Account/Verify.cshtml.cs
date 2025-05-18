@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using BusinessLogicLayer.Models;
 using BusinessLogicLayer.Services;
 using DataAccessLayer.Data;
 using Microsoft.AspNetCore.Authentication;
@@ -7,7 +6,6 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.MinimalApi;
 
 public class VerifyModel : PageModel
 {
@@ -16,10 +14,10 @@ public class VerifyModel : PageModel
 
     [BindProperty]
     public string Code { get; set; }
-    
+
     [BindProperty(SupportsGet = true)]
     public string? Username { get; set; }
-    
+
     public VerifyModel(MyDbContext myDbContext, UserService userService)
     {
         _dbContext = myDbContext;
@@ -53,11 +51,11 @@ public class VerifyModel : PageModel
 
             ViewData["Message"] = $"Successfully logged in as {user.Username}";
 
-            return RedirectToPage("/System/Status");
+            return RedirectToPage("/WebSystem/Status");
         }
 
         ViewData["ErrorMessage"] = "Invalid code. Please try again.";
         return Page();
     }
-    
+
 }

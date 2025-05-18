@@ -4,7 +4,13 @@ const originalOrders = {};
 
 function sortTable(tableId, columnIndex, headerId) {
     const table = document.getElementById(tableId);
-    const rows = Array.from(table.querySelectorAll("div.javascript-marker"));
+    let rows;
+
+    if (tableId === 'deviceTable' || tableId === 'statusTable') {
+        rows = Array.from(table.querySelectorAll("tr:not(thead tr)"));
+    } else {
+        rows = Array.from(table.querySelectorAll("div.javascript-marker"));
+    }
 
     // Store original order on first sort
     if (!originalOrders[tableId]) {
@@ -16,8 +22,17 @@ function sortTable(tableId, columnIndex, headerId) {
     const isAscending = currentSort !== 'asc';
 
     rows.sort((a, b) => {
-        const aCell = a.querySelector(`div:nth-child(${columnIndex + 1})`);
-        const bCell = b.querySelector(`div:nth-child(${columnIndex + 1})`);
+        let aCell, bCell;
+
+        if (tableId === 'deviceTable' || tableId === 'statusTable') {
+            aCell = a.cells[columnIndex];
+            bCell = b.cells[columnIndex];
+        }
+        else {
+            aCell = a.querySelector(`div:nth-child(${columnIndex + 1})`);
+            bCell = b.querySelector(`div:nth-child(${columnIndex + 1})`);
+        } 
+
         const aValue = aCell ? aCell.textContent.trim().toLowerCase() : '';
         const bValue = bCell ? bCell.textContent.trim().toLowerCase() : '';
 
@@ -40,18 +55,28 @@ function sortTable(tableId, columnIndex, headerId) {
 
             return isAscending ? aPriority - bPriority : bPriority - aPriority;
         }
+        else if (tableId === 'historyTable' && columnIndex === 1) {
+            // Number filtering
+            const aNum = parseFloat(aValue) || 0;
+            const bNum = parseFloat(bValue) || 0;
+            return isAscending ? aNum - bNum : bNum - aNum;
+        }
         else if (tableId === 'historyTable' && columnIndex === 2) {
-            // Parse dates in DD.MM.YYYY HH:MM:SS format
+            // Parse dates in YYYY-MM-DD HH:MM:SS format (database format)
             const parseDate = (dateTimeStr) => {
-
-                const [datePart, timePart] = dateTimeStr.split(' ');
-                const [day, month, year] = datePart.split('.').map(Number);
-                const [hours, minutes, seconds] = timePart.split(':').map(Number);
-
-                return new Date(year, month - 1, day, hours, minutes, seconds);
+                // First try to parse as ISO (Database) format
+                const isoDate = new Date(dateTimeStr);
+                if (!isNaN(isoDate)) return isoDate;
             };
-            return isAscending ? parseDate(aValue) - parseDate(bValue)
-                : parseDate(bValue) - parseDate(aValue);
+
+            try {
+                const aDate = parseDate(aValue);
+                const bDate = parseDate(bValue);
+                return isAscending ? aDate - bDate : bDate - aDate;
+            } catch (e) {
+                console.error('Error parsing dates:', e, 'Value:', aValue);
+                return 0;
+            }
         }
         else {
             return isAscending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
@@ -65,9 +90,15 @@ function sortTable(tableId, columnIndex, headerId) {
 }
 
 function updateSortIndicators(tableId, sortedColumnIndex, isAscending) {
-    const table = document.getElementById(tableId);
+    let headerRow;
 
-    const headerRow = document.querySelector(`[data-header-for="${tableId}"]`);
+    if (tableId === 'deviceTable' || tableId === 'statusTable') {
+        const table = document.getElementById(tableId);
+        headerRow = table.closest('table').querySelector('thead tr');
+    } else {
+        // UserTable and HistoryTable
+        headerRow = document.querySelector(`[data-header-for="${tableId}"]`);
+    }
 
     // Remove existing indicators
     headerRow.querySelectorAll('.sort-indicator').forEach(el => el.remove());

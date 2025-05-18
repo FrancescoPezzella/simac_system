@@ -18,26 +18,26 @@ namespace BusinessLogicLayer.Services
             return await _roleRepository.GetAllUsersWithRolesQueryAsync();
         }
 
-        public async Task<string> AssignRoleToUserAsync(string username, int roleId)
+        public async Task<(bool Success, string Message)> AssignRoleToUserAsync(string username, int roleId)
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(username))
-                    return "Please enter a username.";
+                    return (false, "Please enter a username.");
 
                 if (roleId <= 0)
-                    return "Please select a valid role.";
+                    return (false, "Please select a valid role.");
 
                 string queryError = await _roleRepository.AssignRoleToUserQueryAsync(username, roleId);
 
                 if (queryError != null)
-                    return queryError;
+                    return (false, queryError);
 
-                return null; // Success
+                return (true, "You added a role. You a big boy now.");
             }
             catch (Exception ex)
             {
-                return $"An error occurred: {ex.Message}";
+                return (false, $"An error occurred: {ex.Message}");
 
             }
         }
