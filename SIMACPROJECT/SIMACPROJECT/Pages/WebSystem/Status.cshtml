@@ -25,9 +25,12 @@
 {
     <!-- Filter Controls -->
     <div class="btn-group mb-3" role="group">
-        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.DeviceFilter) ? "active" : "")">All</a>
-        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-online" class="btn btn-outline-dark @(Model.DeviceFilter == "only-online" ? "active" : "")">Online</a>
-        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-offline" class="btn btn-outline-dark @(Model.DeviceFilter == "only-offline" ? "active" : "")">Offline</a>
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="" 
+            class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.DeviceFilter) ? "active" : "")">All</a>
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-online" 
+            class="btn btn-outline-dark @(Model.DeviceFilter == "only-online" ? "active" : "")">Online</a>
+        <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-offline" 
+            class="btn btn-outline-dark @(Model.DeviceFilter == "only-offline" ? "active" : "")">Offline</a>
     </div>
 
     <!-- Device Table -->
@@ -35,16 +38,25 @@
         <table class="table table-striped table-hover mb-5">
             <thead>
                 <tr>
-                    <th>Device ID</th>
-                    <th>Type</th>
-                    <th>Status</th>
-                    <th>Last Seen</th>
-                    <th>Location</th>
-                    <th>Details</th>
-
+                    <th class="column-custom" onclick="sortTable('deviceTable', 0, this)">
+                        Device ID
+                    </th>
+                    <th class="column-custom" onclick="sortTable('deviceTable', 1, this)">
+                        Type
+                    </th>
+                    <th class="column-custom" onclick="sortTable('deviceTable', 2, this)">
+                        Status
+                    </th>
+                    <th class="column-custom" onclick="sortTable('deviceTable', 3, this)">
+                        Last Seen
+                    </th>
+                    <th class="column-custom" onclick="sortTable('deviceTable', 4, this)">
+                        Location
+                    </th>
+                    <th class="column-custom" onclick="sortTable('deviceTable', 5, this)">Details</th>
                 </tr>
             </thead>
-            <tbody id="deviceTableBody">
+            <tbody id="deviceTable">
                 @foreach (var device in Model.DeviceCards)
                 {
                     <tr class="@(device.Critical ? "table-danger" : "")">
@@ -64,7 +76,9 @@
                                 <span class="badge bg-warning text-dark">Maintenance</span>
                             }
                         </td>
-                        <td>@(device.LastSeen?.ToString("g") ?? "-")</td>
+                        <td data-sort-value="@device.LastSeen?.ToString("o")">
+                            @(device.LastSeen?.ToString("g") ?? "-")
+                        </td>
                         <td>@device.Location</td>
                         <td>
                             <ul class="metric-details">
@@ -93,15 +107,23 @@ else
         <table class="table table-striped table-hover mb-5">
             <thead data-header-for="system-table">
                 <tr>
-                    <th>Metric</th>
-                    <th>Usage</th>
-                    <th>Critical</th>
-                    <th>Timestamp</th>
-                    <th>Details</th>
+                    <th class="column-custom" onclick="sortTable('statusTable', 0, this)">
+                        Metric
+                    </th>
+                    <th class="column-custom" onclick="sortTable('statusTable', 1, this)">
+                        Usage
+                    </th>
+                    <th class="column-custom" onclick="sortTable('statusTable', 2, this)">
+                        Critical
+                    </th>
+                    <th class="column-custom" onclick="sortTable('statusTable', 3, this)">
+                        Timestamp
+                    </th>
+                    <th class="column-custom" onclick="sortTable('statusTable', 4, this)">Details</th>
                 </tr>
             </thead>
 
-            <tbody id="statusTableBody">
+            <tbody id="statusTable">
                 @foreach (var card in Model.StatusCards)
                 {
                     <tr class="@(card.Critical ? "table-danger" : "")">
@@ -146,9 +168,12 @@ else
     <link rel="stylesheet" href="~/css/status.css" />
 }
 
+@section Scripts {
+    <script src="~/js/table-sorting.js"></script>
+}
+
 @if (Model.SystemRefreshSpeed > 0)
 {
-    @section Scripts {
     <script>
         function fetchSystemTableData() {
             fetch('/WebSystem/Status?handler=UpdatedTableData')
@@ -182,6 +207,4 @@ else
             }
         }, @Model.SystemRefreshSpeed * 1000);
     </script>
-    }
 }
-
