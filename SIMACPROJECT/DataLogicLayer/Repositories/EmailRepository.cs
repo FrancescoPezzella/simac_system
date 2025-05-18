@@ -59,14 +59,9 @@ public class EmailRepository
         JOIN Role R ON R.Id = RM.Role_Id
         WHERE A.Email IS NOT NULL
         ORDER BY 
-            CASE R.Name
-                WHEN 'Administrator' THEN 1
-                WHEN 'SimacAdministrator' THEN 2
-                WHEN 'Developer' THEN 3
-                WHEN 'Reporter' THEN 4
-                ELSE 99
-            END,
-            A.Username";
+            R.Id,
+            A.Username
+        ";
 
         var result = await connection.QueryAsync<RoleManagerModel, AccountModel, RoleModel, RoleManagerModel>(
             sql,
@@ -81,4 +76,23 @@ public class EmailRepository
 
         return result.ToList();
     }
+    public async Task<List<string>> GetUsernamesByRoleAsync(string roleName)
+    {
+        var connection = _dbContext.Database.GetDbConnection();
+
+        if (connection.State != System.Data.ConnectionState.Open)
+            await connection.OpenAsync();
+
+        const string sql = @"
+        SELECT A.Username
+        FROM RoleManager RM
+        JOIN Account A ON A.Id = RM.User_Id
+        JOIN Role R ON R.Id = RM.Role_Id
+        WHERE R.Name = @RoleName
+        ";
+
+        var result = await connection.QueryAsync<string>(sql, new { RoleName = roleName });
+        return result.ToList();
+    }
+
 }

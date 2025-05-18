@@ -156,10 +156,7 @@ namespace SIMACPROJECT.Pages.System
             // Add users from selected role
             if (!string.IsNullOrWhiteSpace(SelectedRole))
             {
-                var allUsers = await _databaseService.GetAllUsernamesWithRolesAsync();
-                var roleUsers = allUsers
-                    .Where(u => u.Role.Name == SelectedRole)
-                    .Select(u => u.Account.Username);
+                var roleUsers = await _databaseService.GetUsernamesByRoleAsync(SelectedRole);
 
                 foreach (var user in roleUsers)
                     targetUsernames.Add(user);

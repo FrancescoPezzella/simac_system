@@ -127,3 +127,14 @@ h2 {
     #sort-name:hover {
         background-color: #5e4a7e;
     }
+
+.container-design select.form-select-role {
+    height: 38px !important;
+    padding: 4px 10px !important;
+    font-size: 0.95rem !important;
+    line-height: 1.4 !important;
+    border-radius: 5px !important;
+}
+
+
+

@@ -34,6 +34,10 @@ namespace BusinessLogicLayer.Services.EmailServices
         {
             return _emailRepository.GetAllUsersWithRolesAsync();
         }
+        public Task<List<string>> GetUsernamesByRoleAsync(string roleName)
+        {
+            return _emailRepository.GetUsernamesByRoleAsync(roleName);
+        }
 
     }
 }
