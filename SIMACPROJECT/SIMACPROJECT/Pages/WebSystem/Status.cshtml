@@ -179,7 +179,7 @@ else
             fetch('/WebSystem/Status?handler=UpdatedTableData')
                 .then(response => response.text())
                 .then(html => {
-                    const tableBody = document.getElementById("statusTableBody");
+                    const tableBody = document.getElementById("statusTable");
                     if (tableBody) {
                         tableBody.innerHTML = html;
                     }
