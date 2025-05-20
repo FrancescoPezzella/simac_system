@@ -52,6 +52,11 @@ namespace DataAccessLayer.Repositories
                 }
                 else
                 {
+                    if (existingRole.Role_Id == 1)
+                    {
+                        return $"You may not remove an Administrator's role.";
+                    }
+
                     existingRole.Role_Id = roleId;
                     _dbContext.RoleManager.Update(existingRole);
                 }

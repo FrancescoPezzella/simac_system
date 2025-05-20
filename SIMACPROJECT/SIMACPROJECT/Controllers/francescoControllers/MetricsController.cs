@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace SIMACPROJECT.Controllers
+namespace SIMACPROJECT.Controllers.francescoControllers
 {
     [ApiController]
     [Route("api/[controller]")]

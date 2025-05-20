@@ -1,5 +1,5 @@
 ﻿@page
-@model SIMACPROJECT.Pages.System.RolesModel
+@model SIMACPROJECT.Pages.WebSystem.RolesModel
 @{
     ViewData["Title"] = "Manage Roles";
     Layout = "Shared/_LayoutSystem";
@@ -88,7 +88,7 @@
                     <span class="d-inline d-sm-none mobile-title-text">Role:</span> @user.Role.Name
                 </div>
                 <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
-                    @if (Model.role == "Administrator")
+                    @if (Model.role == "Administrator" && user.Role.Name != "Administrator")
                     {
                         <div class="dropdown">
                             <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">

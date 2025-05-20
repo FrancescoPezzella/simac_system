@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace SIMACPROJECT.Pages.System
+namespace SIMACPROJECT.Pages.WebSystem
 {
     [Authorize]
     public class RolesModel : PageModel
@@ -48,23 +48,18 @@ namespace SIMACPROJECT.Pages.System
 
         public async Task<IActionResult> OnPost(string username, int roleId)
         {
-            if (username != User.Identity?.Name)
-            {
-                var error = await _roleService.AssignRoleToUserAsync(username, roleId);
+            var (success, result) = await _roleService.AssignRoleToUserAsync(username, roleId);
 
-                if (error != null)
-                {
-                    TempData["Error"] = error.ToString();
-                    AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
-                }
-                else
-                {
-                    TempData["Success"] = "Congrats. You added a role. You a big boy now, huh.";
-                }
-                return RedirectToPage();
+            if (success == false)
+            {
+                TempData["Error"] = result.ToString();
+                AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
+            }
+            else
+            {
+                TempData["Success"] = result.ToString();
             }
 
-            TempData["Error"] = "You cannot change your own role.";
             return RedirectToPage();
         }
 

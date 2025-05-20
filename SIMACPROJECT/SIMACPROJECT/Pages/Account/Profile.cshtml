@@ -1,8 +1,13 @@
 ﻿@page
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Org.BouncyCastle.Crypto.Engines
+@inject IViewLocalizer Localizer
+@inject IHttpContextAccessor HttpContextAccessor
 @model SIMACPROJECT.Pages.Account.ProfileModel
 @{
     ViewData["Title"] = "Account Settings";
     Layout = "Shared/_LayoutSystem";
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
 }
 
 <div class="container mt-4">
@@ -55,9 +60,33 @@
                         <span asp-validation-for="PhoneNumberDTO.PhoneNumber" class="text-danger"></span>
                     </div>
                 </div>
+            </form>
 
-                <hr />
+            <h4 class="mt-3">@Localizer["Switch Language"]</h4>
 
+            <div class="language-switch">
+                <form method="post" asp-page-handler="Language">
+                    <div class="switch-buttons">
+                        <button type="submit"
+                                name="culture"
+                                value="en"
+                                class="switch-btn @(currentCulture == "en" ? "active" : "")">
+                            EN
+                        </button>
+                        <button type="submit"
+                                name="culture"
+                                value="ro"
+                                class="switch-btn @(currentCulture == "ro" ? "active" : "")">
+                            RO
+                        </button>
+                        <div class="active-indicator @(currentCulture == "ro" ? "right" : "left")"></div>
+                    </div>
+                </form>
+            </div>
+
+            <hr />
+
+            <form method="post">
                 <!-- Editable Notifications Section -->
                 <h4 class="card-title mb-3">Notification Settings</h4>
                 <div class="mb-3">
@@ -88,11 +117,22 @@
                     </div>
                 </div>
 
+                <hr />
+                <h4 class="card-title mb-3">System Settings</h4>
+                <div class="mb-4">
+                    <div class="form-check d-flex align-items-center gap-2" style="position: relative; right: 1.3rem;">
+                        <label class="form-check-label mb-0" for="systemRefreshSpeedValue">Data refresh speed for Status page (s):</label>
+                        <input type="number" asp-for="UserProfileDTO.SystemRefreshSpeed" class="form-control w-auto" id="systemRefreshSpeedValue" placeholder="Enter value" min="0" value="@Model.SystemRefreshSpeed" style="position: relative; top: 0.5rem;" />
+                    </div>
+                </div>
+
+                <hr />
+            
+            
                 <!-- Save button -->
                 <div class="text-start mb-4">
-                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="submit" class="btn btn-primary">Save all settings</button>
                 </div>
-                
             </form>
 
             <hr />
@@ -144,6 +184,10 @@
 
     <br />
 </div>
+
+@section ProfileStyles {
+    <link rel="stylesheet" href="~/css/profile.css" />
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

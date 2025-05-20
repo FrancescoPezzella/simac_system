@@ -20,5 +20,6 @@ namespace DataAccessLayer.Domain
         public DateTime? LastLogin { get; set; } = DateTime.UtcNow;
         public string? TwoFactorCode { get; set; }
         public bool? TwoFactorAuthentification { get; set; }
+        public int SystemRefreshSpeed { get; set; }
     }
 }
