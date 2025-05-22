@@ -60,7 +60,7 @@ namespace SIMACPROJECT.Pages.WebSystem
             return Page();
         }
 
-        public async Task<IActionResult> OnGetUpdatedTableDataAsync()
+        public async Task<IActionResult> OnGetUpdatedSystemTableDataAsync()
         {
             var statusCards = await LoadSystemMetricsAsync();
             return Partial("_StatusTablePartial", statusCards);

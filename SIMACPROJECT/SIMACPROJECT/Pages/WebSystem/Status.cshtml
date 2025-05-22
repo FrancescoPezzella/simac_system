@@ -176,7 +176,7 @@ else
 {
     <script>
         function fetchSystemTableData() {
-            fetch('/WebSystem/Status?handler=UpdatedTableData')
+            fetch('/WebSystem/Status?handler=UpdatedSystemTableData')
                 .then(response => response.text())
                 .then(html => {
                     const tableBody = document.getElementById("statusTable");
