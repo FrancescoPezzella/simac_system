@@ -7,23 +7,38 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
+namespace SIMACPROJECT.Pages.Account;
 public class LogInModel : PageModel
 {
     private readonly MyDbContext _dbContext;
     private UserService _userService;
+    private readonly IStringLocalizer<LogInModel> _localizer;
+    
+    public string Heading;
+    public string Username;
+    public string Password;
+    public string ButtonText;
+    public string NoAccountText;
 
     [BindProperty]
     public AddLogInRequest AddNewLogInRequest { get; set; } = default!;
 
-    public LogInModel(MyDbContext myDbContext, UserService userService)
+    public LogInModel(MyDbContext myDbContext, UserService userService, IStringLocalizer<LogInModel> localizer)
     {
         _dbContext = myDbContext;
         _userService = userService;
+        _localizer = localizer;
     }
 
     public void OnGet()
     {
+        Heading = _localizer["Heading"];
+        Username = _localizer["Username"];
+        Password = _localizer["Password"];
+        ButtonText = _localizer["ButtonText"];
+        NoAccountText = _localizer["NoAccountText"];
     }
 
     public async Task<IActionResult> OnPostAsync()

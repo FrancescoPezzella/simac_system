@@ -4,16 +4,37 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.Extensions.Localization;
 
 namespace SIMACPROJECT.Pages.Account
 {
     public class ProfileModel : PageModel
     {
         private readonly UserService _userService;
+        private readonly IStringLocalizer<ProfileModel> _localizer;
 
-        public ProfileModel(UserService userService)
+        public string AccSettings;
+        public string ProfileInfo;
+        public string Username;
+        public string Email;
+        public string PhoneNumber;
+        public string NotificationSettings;
+        public string PushNotifications;
+        public string EmailNotifications;
+        public string SMSNotifications;
+        public string SaveBtnText;
+        public string LogoutBtn;
+        public string DeleteText;
+        public string DeleteAccountBtn;
+        public string ConfirmDeleteBtn;
+        public string AreYouSureText;
+        public string CancelText;
+        public string YesApproval;
+
+        public ProfileModel(UserService userService, IStringLocalizer<ProfileModel> localizer)
         {
             _userService = userService;
+            _localizer = localizer;
         }
 
         [BindProperty]
@@ -24,6 +45,24 @@ namespace SIMACPROJECT.Pages.Account
 
         public async Task<IActionResult> OnGetAsync()
         {
+            AccSettings = _localizer["AccSettings"];
+            ProfileInfo = _localizer["ProfileInfo"];
+            Username = _localizer["Username"];
+            Email = _localizer["Email"];
+            PhoneNumber = _localizer["PhoneNumber"];
+            NotificationSettings = _localizer["NotificationSettings"];
+            PushNotifications = _localizer["PushNotifications"];
+            EmailNotifications = _localizer["EmailNotifications"];
+            SMSNotifications = _localizer["SMSNotifications"];
+            SaveBtnText = _localizer["SaveBtnText"];
+            LogoutBtn = _localizer["LogoutBtn"];
+            DeleteText = _localizer["DeleteText"];
+            DeleteAccountBtn = _localizer["DeleteAccountBtn"];
+            ConfirmDeleteBtn = _localizer["ConfirmDeleteBtn"];
+            AreYouSureText = _localizer["AreYouSureText"];
+            CancelText = _localizer["CancelText"];
+            YesApproval = _localizer["YesApproval"];
+            
             var currentUser = User.Identity?.Name;
             if (string.IsNullOrEmpty(currentUser))
             {

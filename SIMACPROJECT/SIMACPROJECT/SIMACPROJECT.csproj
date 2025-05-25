@@ -30,6 +30,36 @@
       <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
       <DependentUpon>Index.cshtml</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Pages\Account\LogInModel.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <DependentUpon>Index.cshtml</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Pages\Account\LogInModel.nl.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <DependentUpon>Index.cshtml</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Pages\Account\SignUpModel.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <DependentUpon>Index.cshtml</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Pages\Account\SignUpModel.nl.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <DependentUpon>Index.cshtml</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Pages\Account\ProfileModel.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <DependentUpon>Index.cshtml</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Pages\Account\ProfileModel.nl.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <DependentUpon>Index.cshtml</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>

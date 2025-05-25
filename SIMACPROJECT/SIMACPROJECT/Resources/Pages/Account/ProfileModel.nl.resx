@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    
+    <!-- IMPORTANT -->
+    
+    <data name="AccSettings" xml:space="preserve">
+        <value>Accountinstellingen</value>
+    </data>
+        <data name="ProfileInfo" xml:space="preserve">
+        <value>Profielinformatie</value>
+    </data>
+        <data name="Username" xml:space="preserve">
+        <value>Gebruikersnaam:</value>
+    </data>
+        <data name="Email" xml:space="preserve">
+        <value>E-mail:</value>
+    </data>
+        <data name="PhoneNumber" xml:space="preserve">
+        <value>Telefoonnummer:</value>
+    </data>
+        <data name="NotificationSettings" xml:space="preserve">
+        <value>Meldingsinstellingen</value>
+    </data>
+        <data name="PushNotifications" xml:space="preserve">
+        <value>Pushmeldingen</value>
+    </data>
+        <data name="EmailNotifications" xml:space="preserve">
+        <value>E-mailmeldingen</value>
+    </data>
+        <data name="SMSNotifications" xml:space="preserve">
+        <value>SMS-meldingen</value>
+    </data>
+        <data name="SaveBtnText" xml:space="preserve">
+        <value>Opslaan</value>
+    </data>
+        <data name="LogoutBtn" xml:space="preserve">
+        <value>Uitloggen</value>
+    </data>
+        <data name="DeleteText" xml:space="preserve">
+        <value>Account verwijderen</value>
+    </data>
+        <data name="DeleteAccountBtn" xml:space="preserve">
+        <value>Account verwijderen</value>
+    </data>
+        <data name="ConfirmDeleteBtn" xml:space="preserve">
+        <value>Bevestig accountverwijdering</value>
+    </data>
+        <data name="AreYouSureText" xml:space="preserve">
+        <value>Weet je zeker dat je je account permanent wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.</value>
+    </data>
+        <data name="CancelText" xml:space="preserve">
+        <value>Annuleren</value>
+    </data>
+        <data name="YesApproval" xml:space="preserve">
+        <value>Ja, verwijder mijn account</value>
+    </data>
+</root>
