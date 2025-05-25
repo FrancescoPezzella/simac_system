@@ -130,4 +130,8 @@ sendEmailBtn?.addEventListener("click", async () => {
     } else {
         alert("Error: " + result.message);
     }
+
+    if (result.success) {
+        location.reload(); 
+    }
 });
