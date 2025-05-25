@@ -83,11 +83,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const templates = {
         welcome: {
             subject: "Welcome to the Platform!",
-            message: "Welcome to our platform! We're happy to have you as our user! Let us know if you have any questions.Our team is here to support you and give proper help."
+            message: "Welcome to our Camis Security System! We are happy to have you as our user and hoping to provide you the best service. If you have some questions, run into a problem - contact us, we are happy to help you and improve your experience"
         },
         reminder: {
             subject: "Update reminder",
-            message: "Dear User, We would like to inform you that our system will undergo scheduled maintenance to implement important update. Maintenance Window:Today from 18:00 to approximately 21:00(CET)We appreciate your understanding and patience.If you have any questions, feel free to contact our support team. Best regards, The Camis Team"
+            message: "Dear User, We would like to inform you that our system will be under maintenance for system update. Maintenance Window:Today from 18:00 to approximately 21:00(UTC). We appreciate your understanding and patience.If you have any questions, feel free to contact our support team. Best regards, The Camis Team"
         }
     };
 
