@@ -1,4 +1,36 @@
 window.addEventListener("DOMContentLoaded", () => {
+
+    const sendAllCheckbox = document.getElementById("sendAllCheckbox");
+    const usernameInputsContainer = document.getElementById("usernameInputsContainer");
+    const allUsernames = window.allUsernamesFromServer || [];
+
+    if (sendAllCheckbox && usernameInputsContainer) {
+        const roleDropdown = document.querySelector("select[name='SelectedRole']");
+
+        sendAllCheckbox.addEventListener("change", () => {
+            usernameInputsContainer.innerHTML = "";
+
+            const sendAllFlag = document.getElementById("sendAllFlag");
+            sendAllFlag.value = sendAllCheckbox.checked ? "true" : "false";
+
+            if (sendAllCheckbox.checked) {
+                allUsernames.forEach(username => {
+                    const input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = "SelectedUsernames";
+                    input.value = username;
+                    usernameInputsContainer.appendChild(input);
+                });
+
+                const roleDropdown = document.querySelector("select[name='SelectedRole']");
+                if (roleDropdown) roleDropdown.selectedIndex = 0;
+            }
+        });
+
+
+    }
+
+
     const sortNameBtn = document.getElementById("sort-name");
     const filterInput = document.getElementById("usernameFilter");
     const roleFilter = document.getElementById("roleFilter");
@@ -73,7 +105,7 @@ sendEmailBtn?.addEventListener("click", async () => {
 
     const token = document.querySelector('#token-container input[name="__RequestVerificationToken"]')?.value;
 
-    const response = await fetch("/System/Notifications?handler=SendEmailToSpecificUsers", {
+    const response = await fetch("/WebSystem/Notifications?handler=SendEmailToSpecificUsers", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using BusinessLogicLayer.Services;
 using BusinessLogicLayer.Services.EmailServices;
@@ -34,6 +34,9 @@ namespace SIMACPROJECT.Pages.WebSystem
 
         [BindProperty]
         public string SelectedRole { get; set; }
+
+        [BindProperty]
+        public bool SendToAll { get; set; }
 
         public List<string> AllRoles { get; private set; }
 
@@ -145,52 +148,46 @@ namespace SIMACPROJECT.Pages.WebSystem
 
         public async Task<IActionResult> OnPostSendToSelectionAsync()
         {
+            Console.WriteLine("=== OnPostSendToSelectionAsync ===");
+
             if (!ModelState.IsValid)
             {
+                Console.WriteLine("Model state is invalid.");
                 await ReloadUsersWithRoles();
                 return Page();
             }
 
             var targetUsernames = new HashSet<string>();
 
-            // Add users from selected role
-            if (!string.IsNullOrWhiteSpace(SelectedRole))
+            if (SendToAll)
             {
-                var roleUsers = await _databaseService.GetUsernamesByRoleAsync(SelectedRole);
-
-                foreach (var user in roleUsers)
+                var allUsernames = await _databaseService.GetAllUsernamesAsync();
+                foreach (var user in allUsernames)
                     targetUsernames.Add(user);
             }
-
-            // Manually fetch usernames from form if needed
-            if (Request.HasFormContentType)
-            {
-                var formValues = Request.Form["SelectedUsernames"];
-                SelectedUsernames = formValues.ToList();
-            }
-
-            if (SelectedUsernames != null && SelectedUsernames.Any())
+            else if (SelectedUsernames != null && SelectedUsernames.Any())
             {
                 foreach (var user in SelectedUsernames)
                     targetUsernames.Add(user);
             }
+            else if (!string.IsNullOrWhiteSpace(SelectedRole))
+            {
+                var roleUsers = await _databaseService.GetUsernamesByRoleAsync(SelectedRole);
+                foreach (var user in roleUsers)
+                    targetUsernames.Add(user);
+            }
+
+
+            Console.WriteLine("Final selected usernames: " + string.Join(", ", targetUsernames));
 
             if (!targetUsernames.Any())
             {
-                StatusMessage = "Please select a role and/or specific users to send the message to.";
+                StatusMessage = "Please select at least one user or role.";
                 await ReloadUsersWithRoles();
                 return Page();
             }
 
             var targetEmails = await _databaseService.GetEmailsByUsernamesAsync(targetUsernames.ToList());
-
-            if (!targetEmails.Any())
-            {
-                StatusMessage = "No email addresses found for the selected users.";
-                await ReloadUsersWithRoles();
-                return Page();
-            }
-
             var (sent, failed) = await _emailService.SendBulkEmailAsync(targetEmails, Subject, Message);
 
             StatusMessage = sent > 0 && failed.Count == 0
