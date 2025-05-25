@@ -22,7 +22,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\IndexModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
       <DependentUpon>Index.cshtml</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\IndexModel.nl.resx">
@@ -32,7 +32,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\LogInModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <LastGenOutput>LogInModel.Designer.cs</LastGenOutput>
       <DependentUpon>Index.cshtml</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\LogInModel.nl.resx">
@@ -42,7 +42,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\SignUpModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <LastGenOutput>SignUpModel.Designer.cs</LastGenOutput>
       <DependentUpon>Index.cshtml</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\SignUpModel.nl.resx">
@@ -52,7 +52,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\ProfileModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <LastGenOutput>ProfileModel.Designer.cs</LastGenOutput>
       <DependentUpon>Index.cshtml</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\ProfileModel.nl.resx">
@@ -83,6 +83,29 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BusinessLogicLayer\BusinessLogicLayer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Resources\Pages\Account\LogInModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>LogInModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\Account\ProfileModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProfileModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\Account\SignUpModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SignUpModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\IndexModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>IndexModel.resx</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>
