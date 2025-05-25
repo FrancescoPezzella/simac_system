@@ -6,6 +6,7 @@
         Update,
         Repair,
         Breach,
-        Apocalypse
+        Apocalypse,
+        UserLogIn
     }
 }

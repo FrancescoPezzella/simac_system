@@ -31,8 +31,17 @@ namespace BusinessLogicLayer.Services
 
             if (!string.IsNullOrEmpty(activity))
             {
-                logsQuery = logsQuery.Where(log =>
-                    log.Action.Equals(activity, StringComparison.OrdinalIgnoreCase));
+                // SPECIAL case for UserLogIn enum value
+                if (activity.Equals("UserLogIn", StringComparison.OrdinalIgnoreCase))
+                {
+                    logsQuery = logsQuery.Where(log =>
+                        log.Action.Contains("logged", StringComparison.OrdinalIgnoreCase));
+                }
+                else
+                {
+                    logsQuery = logsQuery.Where(log =>
+                        log.Action.Equals(activity, StringComparison.OrdinalIgnoreCase));
+                }
             }
 
             return logsQuery.ToList();
