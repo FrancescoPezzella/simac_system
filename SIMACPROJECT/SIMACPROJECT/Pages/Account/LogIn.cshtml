@@ -14,9 +14,11 @@
 
     @if (!string.IsNullOrWhiteSpace(message))
     {
-            <div class="alert alert-success" role="alert">
-            @message
-            </div>
+        <div class="alert alert-danger alert-dismissible fade show mt-3">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
     }
     else if (!ViewData.ModelState.IsValid)
     {
