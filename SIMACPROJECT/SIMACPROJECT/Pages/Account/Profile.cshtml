@@ -1,11 +1,10 @@
 ﻿@page
 @using Microsoft.AspNetCore.Mvc.Localization
-@using Org.BouncyCastle.Crypto.Engines
 @inject IViewLocalizer Localizer
 @inject IHttpContextAccessor HttpContextAccessor
 @model SIMACPROJECT.Pages.Account.ProfileModel
 @{
-    ViewData["Title"] = "Account Settings";
+    ViewData["Title"] = Localizer["Account Settings"];
     Layout = "Shared/_LayoutSystem";
     var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
 }
@@ -14,7 +13,7 @@
     <div class="card shadow-sm">
         <!-- Card Header -->
         <div class="card-header bg-primary text-white">
-            <h2 class="mb-0">Account Settings</h2>
+            <h2 class="mb-0">@Localizer["Account Settings"]</h2>
         </div>
         <!-- Card Body -->
         <div class="card-body">
@@ -22,27 +21,27 @@
             @if (TempData["Error"] != null)
             {
                 <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-                    @TempData["Error"]
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    @Localizer[TempData["Error"]?.ToString() ?? ""]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizer["Close"]"></button>
                 </div>
             }
             else if (TempData["Success"] != null)
             {
                 <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
-                    @TempData["Success"]
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    @Localizer[TempData["Success"]?.ToString() ?? ""]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@Localizer["Close"]"></button>
                 </div>
             }
 
-            <h4 class="card-title mb-4">Profile Information</h4>
+            <h4 class="card-title mb-4">@Localizer["Profile Information"]</h4>
 
             <!-- Display non-editable fields -->
             <div class="row mb-3">
-                <div class="col-md-3 fw-bold">Username:</div>
+                <div class="col-md-3 fw-bold">@Localizer["Username:"]</div>
                 <div class="col-md-9">@Model.UserProfileDTO.Username</div>
             </div>
             <div class="row mb-3">
-                <div class="col-md-3 fw-bold">Email:</div>
+                <div class="col-md-3 fw-bold">@Localizer["Email:"]</div>
                 <div class="col-md-9">@Model.UserProfileDTO.Email</div>
             </div>
 
@@ -53,126 +52,127 @@
 
                 <!-- Editable Phone Number -->
                 <div class="row mb-3">
-                    <div class="col-md-3 fw-bold">Phone Number:</div>
+                    <div class="col-md-3 fw-bold">@Localizer["Phone Number:"]</div>
                     <div class="col-md-9">
-                        <input type="text" class="form-control" 
-                               asp-for="PhoneNumberDTO.PhoneNumber" placeholder="@Model.UserProfileDTO.PhoneNumber" autocomplete="off" />
+                        <input type="text" class="form-control"
+                               asp-for="PhoneNumberDTO.PhoneNumber"
+                               placeholder="@Localizer["Enter your phone number"]"
+                               autocomplete="off" />
                         <span asp-validation-for="PhoneNumberDTO.PhoneNumber" class="text-danger"></span>
                     </div>
                 </div>
-            </form>
 
-            <h4 class="mt-3">@Localizer["Switch Language"]</h4>
+                <h4 class="mt-3">@Localizer["Switch Language"]</h4>
 
-            <div class="language-switch">
-                <form method="post" asp-page-handler="Language">
-                    <div class="switch-buttons">
-                        <button type="submit"
-                                name="culture"
-                                value="en"
-                                class="switch-btn @(currentCulture == "en" ? "active" : "")">
-                            EN
-                        </button>
-                        <button type="submit"
-                                name="culture"
-                                value="ro"
-                                class="switch-btn @(currentCulture == "ro" ? "active" : "")">
-                            RO
-                        </button>
-                        <div class="active-indicator @(currentCulture == "ro" ? "right" : "left")"></div>
-                    </div>
-                </form>
-            </div>
+                <div class="language-switch">
+                    <form method="post" asp-page-handler="Language">
+                        <div class="switch-buttons">
+                            <button type="submit"
+                                    name="culture"
+                                    value="en"
+                                    class="switch-btn @(currentCulture == "en" ? "active" : "")">
+                                EN
+                            </button>
+                            <button type="submit"
+                                    name="culture"
+                                    value="ro"
+                                    class="switch-btn @(currentCulture == "ro" ? "active" : "")">
+                                RO
+                            </button>
+                            <button type="submit"
+                                    name="culture"
+                                    value="nl"
+                                    class="switch-btn @(currentCulture == "nl" ? "active" : "")">
+                                NL
+                            </button>
+                            <div class="active-indicator @(currentCulture == "ro" ? "right" : "left")"></div>
+                        </div>
+                    </form>
+                </div>
 
-            <hr />
+                <hr />
 
-            <form method="post">
                 <!-- Editable Notifications Section -->
-                <h4 class="card-title mb-3">Notification Settings</h4>
+                <h4 class="card-title mb-3">@Localizer["Notification Settings"]</h4>
                 <div class="mb-3">
                     <div class="form-check">
                         <input class="form-check-input" asp-for="UserProfileDTO.PushNotifications" type="checkbox" id="pushNotifications" />
-                        <label class="form-check-label" for="pushNotifications">Push Notifications</label>
+                        <label class="form-check-label" for="pushNotifications">@Localizer["Push Notifications"]</label>
                     </div>
                 </div>
                 <div class="mb-3">
                     <div class="form-check">
                         <input class="form-check-input" asp-for="UserProfileDTO.EmailNotifications" type="checkbox" id="emailNotifications" />
-                        <label class="form-check-label" for="emailNotifications">Email Notifications</label>
+                        <label class="form-check-label" for="emailNotifications">@Localizer["Email Notifications"]</label>
                     </div>
                 </div>
                 <div class="mb-3">
                     <div class="form-check">
                         <input class="form-check-input" asp-for="UserProfileDTO.SMSNotifications" type="checkbox" id="smsNotifications" />
-                        <label class="form-check-label" for="smsNotifications">SMS Notifications</label>
+                        <label class="form-check-label" for="smsNotifications">@Localizer["SMS Notifications"]</label>
                     </div>
                 </div>
-                
+
                 <hr />
-                <h4 class="card-title mb-3">Security Settings</h4>
+                <h4 class="card-title mb-3">@Localizer["Security Settings"]</h4>
                 <div class="mb-4">
                     <div class="form-check">
                         <input class="form-check-input" asp-for="UserProfileDTO.TwoFactorAuthentification" type="checkbox" id="twoFactorAuthentification" />
-                        <label class="form-check-label" for="twoFactorAuthentification">Enable Two-Factor Authentication (2FA)</label>
+                        <label class="form-check-label" for="twoFactorAuthentification">@Localizer["Enable Two-Factor Authentication (2FA)"]</label>
                     </div>
                 </div>
 
                 <hr />
-                <h4 class="card-title mb-3">System Settings</h4>
+                <h4 class="card-title mb-3">@Localizer["System Settings"]</h4>
                 <div class="mb-4">
                     <div class="form-check d-flex align-items-center gap-2" style="position: relative; right: 1.3rem;">
-                        <label class="form-check-label mb-0" for="systemRefreshSpeedValue">Data refresh speed for Status page (s):</label>
-                        <input type="number" asp-for="UserProfileDTO.SystemRefreshSpeed" class="form-control w-auto" id="systemRefreshSpeedValue" placeholder="Enter value" min="0" value="@Model.SystemRefreshSpeed" style="position: relative; top: 0.5rem;" />
+                        <label class="form-check-label mb-0" for="systemRefreshSpeedValue">@Localizer["Data refresh speed for Status page (s):"]</label>
+                        <input type="number" asp-for="UserProfileDTO.SystemRefreshSpeed" class="form-control w-auto" id="systemRefreshSpeedValue" placeholder="@Localizer["Enter value"]" min="0" value="@Model.SystemRefreshSpeed" style="position: relative; top: 0.5rem;" />
                     </div>
                 </div>
 
                 <hr />
-            
-            
                 <!-- Save button -->
                 <div class="text-start mb-4">
-                    <button type="submit" class="btn btn-primary">Save all settings</button>
+                    <button type="submit" class="btn btn-primary">@Localizer["Save all settings"]</button>
                 </div>
             </form>
 
             <hr />
 
-            <h4 class="card-title mb-4">Account Controls</h4>
+            <h4 class="card-title mb-4">@Localizer["Account Controls"]</h4>
 
             <div class="row mt-4 align-items-center">
-
                 <!-- Logout button -->
                 <div class="col text-start">
-                    <div class="col text-start">
-                        <form method="post" asp-page-handler="Logout">
-                            <button type="submit" class="btn btn-danger">Logout</button>
-                        </form>
-                    </div>
+                    <form method="post" asp-page-handler="Logout">
+                        <button type="submit" class="btn btn-danger">@Localizer["Logout"]</button>
+                    </form>
                 </div>
 
                 <!-- Delete account button -->
                 <div class="col text-end">
                     <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal">
-                        Delete Account
+                        @Localizer["Delete Account"]
                     </button>
                 </div>
             </div>
 
             <!-- Confirmation modal for deleting account -->
-            <div class="modal fade" id="confirmDeleteModal" tabindex="-1">
+            <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header bg-danger text-white">
-                            <h5 class="modal-title" id="confirmDeleteLabel">Confirm Account Deletion</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <h5 class="modal-title" id="confirmDeleteLabel">@Localizer["Confirm Account Deletion"]</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Close"]"></button>
                         </div>
                         <div class="modal-body">
-                            Are you sure you want to permanently delete your account? This action cannot be undone.
+                            @Localizer["Are you sure you want to permanently delete your account? This action cannot be undone."]
                         </div>
                         <div class="modal-footer">
                             <form method="post" asp-page-handler="DeleteAccount">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                <button type="submit" class="btn btn-danger">Yes, Delete My Account</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localizer["Cancel"]</button>
+                                <button type="submit" class="btn btn-danger">@Localizer["Yes, Delete My Account"]</button>
                             </form>
                         </div>
                     </div>
@@ -192,4 +192,3 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
-

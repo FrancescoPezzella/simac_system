@@ -43,7 +43,7 @@ public class LogInModel : PageModel
 
         if (user == null || !BCrypt.Net.BCrypt.Verify(AddNewLogInRequest.Password, user.Password))
         {
-            TempData["Error"] = "Invalid username or password.";
+            TempData["Error"] = "InvalidUsernameOrPassword";
             return Page();
         }
 
@@ -79,6 +79,5 @@ public class LogInModel : PageModel
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
 
         return RedirectToPage("/WebSystem/Status");
-
     }
 }

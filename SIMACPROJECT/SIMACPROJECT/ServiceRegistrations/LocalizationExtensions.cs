@@ -21,7 +21,8 @@ namespace DiplomacyBoardgame.ProgramExtensions
                 var supportedCultures = new[]
                 {
                     new CultureInfo(defaultCulture),
-                    new CultureInfo("ro")
+                    new CultureInfo("ro"),
+                     new CultureInfo("nl")
                 };
 
                 options.DefaultRequestCulture = new RequestCulture(defaultCulture);

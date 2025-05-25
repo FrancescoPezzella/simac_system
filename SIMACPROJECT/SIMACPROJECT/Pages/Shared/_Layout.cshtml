@@ -35,7 +35,11 @@
                 {
                     <a href="/Account/LogIn" class="nav-link">Log In</a>
                     <a href="/Account/SignUp" class="nav-link">Register</a>
+                   
                 }
+                <a asp-page-handler="SetLanguage" asp-route-culture="ro" asp-route-returnUrl="@Context.Request.Path">Română</a> |
+                <a asp-page-handler="SetLanguage" asp-route-culture="nl" asp-route-returnUrl="@Context.Request.Path">Nederlands</a>
+
             </div>
         </nav>
 
@@ -44,6 +48,7 @@
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
+
     </div>
 
     <footer class="footer">
