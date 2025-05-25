@@ -29,7 +29,8 @@ namespace BusinessLogicLayer.Services
                 }
             }
 
-            if (!string.IsNullOrEmpty(activity))
+            if (!string.IsNullOrEmpty(activity) &&
+                !activity.Equals("All", StringComparison.OrdinalIgnoreCase))
             {
                 // SPECIAL case for UserLogIn enum value
                 if (activity.Equals("UserLogIn", StringComparison.OrdinalIgnoreCase))

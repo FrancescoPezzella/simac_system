@@ -17,7 +17,7 @@
     <div class="col-6 col-sm-4 col-md-3 col-lg-2">
         <label for="activity" class="form-label">Filter by Activity:</label>
         <select id="activity" name="activity" class="form-control" asp-for="FilterActivity">
-            <option value="">All</option>
+            <option value="All">All</option>
             @foreach (var activity in Enum.GetValues(typeof(DataAccessLayer.Enums.LogActivities)))
             {
                 <option value="@activity">@activity</option>
