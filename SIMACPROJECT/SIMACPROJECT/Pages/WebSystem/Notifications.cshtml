@@ -4,6 +4,11 @@
     ViewData["Title"] = "Notifications";
     Layout = "Shared/_LayoutSystem";
 }
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+
+<div style="display:none;" id="token-container">
+    @Html.AntiForgeryToken()
+</div>
 
 <div class="container container-design">
     <h2>Send Emails</h2>
@@ -17,11 +22,12 @@
     }
 
     <div class="card">
-        <div class="card-header">
-            Compose Email:
-        </div>
+        <div class="card-header">Compose Email:</div>
         <div class="card-body">
-            <form method="post">
+
+            <form method="post" asp-page-handler="SendToSelection" id="notificationForm">
+                <input type="hidden" id="sendAllFlag" name="SendToAll" value="false" />
+
                 <div class="mb-3">
                     <label asp-for="Subject" class="form-label">Subject</label>
                     <input asp-for="Subject" class="form-control" />
@@ -32,30 +38,47 @@
                     <label asp-for="Message" class="form-label">Message Content</label>
                     <textarea asp-for="Message" class="form-control" rows="10"></textarea>
                     <span asp-validation-for="Message" class="text-danger"></span>
-                    <small class="form-text text-muted">
-                        You can use HTML tags for formatting if needed.
-                    </small>
+                    <small class="form-text text-muted">You can use HTML tags for formatting.</small>
                 </div>
+
+                @if (Model.AllRoles != null && Model.AllRoles.Any())
+                {
+                    <div class="mb-3 mt-3">
+                        <select asp-for="SelectedRole" class="form-select-role">
+                            <option value="">-- Select a Role --</option>
+                            @foreach (var role in Model.AllRoles)
+                            {
+                                <option value="@role">@role</option>
+                            }
+                        </select>
+                    </div>
+                }
 
                 @if (Model.role == "Administrator" || Model.role == "Developer")
                 {
-                    <button type="submit" class="btn btn-primary">
-                        Send to All Users (@Model.UserCount)
-                    </button>
+                    <div class="form-check mb-3">
+                        <!-- checkbox to select all users -->
+                        <input type="checkbox" class="form-check-input" id="sendAllCheckbox" />
+                        <label class="form-check-label" for="sendAllCheckbox">Send to all users (@Model.UserCount)</label>
+                    </div>
 
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#selectUsersModal">
-                        Select Users
-                    </button>
+                    <!-- hidden input to hold usernames -->
+                    <div id="usernameInputsContainer"></div>
+
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button type="submit" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#selectUsersModal">
+                            Select Specific Users
+                        </button>
+
+                        <button type="submit" class="btn btn-primary">Send Email</button>
+                    </div>
                 }
                 else
                 {
-                    <button class="btn btn-primary" disabled>
-                        Send to All Users (@Model.UserCount)
-                    </button>
-
-                    <button class="btn btn-primary" disabled>
-                        Select Users
-                    </button>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button class="btn btn-primary" disabled>Send Email</button>
+                        <button class="btn btn-secondary" disabled>Select Users</button>
+                    </div>
                 }
             </form>
         </div>
@@ -71,23 +94,41 @@
             </div>
             <div class="modal-body">
                 <div class="container">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-2">
+                            <input type="text" id="usernameFilter" class="form-control" placeholder="Search by username..." />
+                        </div>
+                        <div class="col-md-6">
+                            <select id="roleFilter" class="form-select">
+                                <option value="">-- Filter by Role --</option>
+                                @foreach (var role in Model.AllRoles)
+                                {
+                                    <option value="@role">@role</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="row mb-3">
                         <div class="col-12">
-                            <button class="btn btn-outline-secondary" type="button" id="sort-name">Sort by Name</button>
+                            <button class="btn btn-outline-secondary" type="button" id="sort-name">Sort A-Z / Z-A</button>
                         </div>
                     </div>
 
                     <div class="row g-2">
-                        @foreach (var username in Model.Usernames)
+                        @foreach (var user in Model.UsersWithRoles)
                         {
-                            <div class="col-md-4">
-                                <button class="btn btn-outline-primary w-100 username-btn">@username</button>
+                            <div class="col-md-4 user-entry">
+                                <button class="btn btn-outline-primary w-100 username-btn" data-role="@user.Role.Name">
+                                    @user.Account.Username
+                                </button>
                             </div>
                         }
                     </div>
 
                     <div class="text-center mt-3">
-                        <button type="button" class="btn btn-success" id="send-selected-users">Send Email to Selected Users</button>
+                        <button type="button" class="btn btn-primary" id="send-selected-users">Send Email to Selected Users</button>
                     </div>
                 </div>
             </div>
@@ -95,10 +136,18 @@
     </div>
 </div>
 
+
+
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    <script src="~/js/notifications.js"></script>
+    <script>
+        window.allUsernamesFromServer = @Html.Raw(Json.Serialize(Model.Usernames));
+        console.log("Injected allUsernamesFromServer:", window.allUsernamesFromServer);
+    </script>
+    <script src="~/js/notifications.js" asp-append-version="true"></script>
 }
+
 
 @section NotificationsStyles {
     <link rel="stylesheet" href="~/css/notifications.css" />

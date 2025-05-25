@@ -1,28 +1,77 @@
 window.addEventListener("DOMContentLoaded", () => {
 
-    // sorting
-    const sortNameBtn = document.getElementById("sort-name");
+    const sendAllCheckbox = document.getElementById("sendAllCheckbox");
+    const usernameInputsContainer = document.getElementById("usernameInputsContainer");
+    const allUsernames = window.allUsernamesFromServer || [];
 
+    if (sendAllCheckbox && usernameInputsContainer) {
+        const roleDropdown = document.querySelector("select[name='SelectedRole']");
+
+        sendAllCheckbox.addEventListener("change", () => {
+            usernameInputsContainer.innerHTML = "";
+
+            const sendAllFlag = document.getElementById("sendAllFlag");
+            sendAllFlag.value = sendAllCheckbox.checked ? "true" : "false";
+
+            if (sendAllCheckbox.checked) {
+                allUsernames.forEach(username => {
+                    const input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = "SelectedUsernames";
+                    input.value = username;
+                    usernameInputsContainer.appendChild(input);
+                });
+
+                const roleDropdown = document.querySelector("select[name='SelectedRole']");
+                if (roleDropdown) roleDropdown.selectedIndex = 0;
+            }
+        });
+
+
+    }
+
+
+    const sortNameBtn = document.getElementById("sort-name");
+    const filterInput = document.getElementById("usernameFilter");
+    const roleFilter = document.getElementById("roleFilter");
+    const userEntries = document.querySelectorAll(".user-entry");
     const usernameButtons = [...document.querySelectorAll(".username-btn")];
     let isAscending = true;
 
-    // Sort by Name (toggle between A-Z and Z-A)
+    // sort by Name (toggle A-Z and Z-A)
     sortNameBtn.addEventListener("click", () => {
-        const sortedByName = [...usernameButtons].sort((a, b) => {
+        const sorted = [...usernameButtons].sort((a, b) => {
             const nameA = a.textContent.trim().toLowerCase();
             const nameB = b.textContent.trim().toLowerCase();
-
-            return isAscending ? nameA > nameB ? 1 : -1 : nameA < nameB ? 1 : -1;
+            return isAscending ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
         });
 
         const container = document.querySelector(".row.g-2");
-        sortedByName.forEach(button => container.appendChild(button.closest(".col-md-4")));
-
+        sorted.forEach(btn => container.appendChild(btn.closest(".col-md-4")));
         isAscending = !isAscending;
     });
+
+    // filter function (username + role)
+    const filterUsers = () => {
+        const search = filterInput?.value.toLowerCase() || "";
+        const selectedRole = roleFilter?.value || "";
+
+        userEntries.forEach(entry => {
+            const btn = entry.querySelector(".username-btn");
+            const username = btn.textContent.toLowerCase();
+            const role = btn.getAttribute("data-role");
+
+            const matchName = username.includes(search);
+            const matchRole = selectedRole === "" || role === selectedRole;
+
+            entry.style.display = (matchName && matchRole) ? "block" : "none";
+        });
+    };
+
+    filterInput?.addEventListener("input", filterUsers);
+    roleFilter?.addEventListener("change", filterUsers);
 });
 
-//update localstorage
 const usernameBtnElements = document.querySelectorAll(".username-btn");
 
 usernameBtnElements.forEach(btn => {
@@ -36,7 +85,6 @@ usernameBtnElements.forEach(btn => {
             localStorage.setItem("selectedUsernames", JSON.stringify(updated));
             btn.classList.remove("active");
         } else {
-            // Add username to the array
             selected.push(username);
             localStorage.setItem("selectedUsernames", JSON.stringify(selected));
             btn.classList.add("active");
@@ -44,28 +92,32 @@ usernameBtnElements.forEach(btn => {
     });
 });
 
-// send emails
+// Send emails to selected users
 const sendEmailBtn = document.getElementById("send-selected-users");
 
-sendEmailBtn.addEventListener("click", async () => {
+sendEmailBtn?.addEventListener("click", async () => {
     const selectedUsernames = JSON.parse(localStorage.getItem("selectedUsernames") || "[]");
 
-    if (!selectedUsernames || selectedUsernames.length === 0) {
+    if (!selectedUsernames.length) {
         alert("Please select at least one user.");
         return;
     }
 
-    const response = await fetch("SendNotifications?handler=SendEmailToSpecificUsers", {
+    const token = document.querySelector('#token-container input[name="__RequestVerificationToken"]')?.value;
+
+    const response = await fetch("/WebSystem/Notifications?handler=SendEmailToSpecificUsers", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "RequestVerificationToken": document.querySelector('input[name="__RequestVerificationToken"]').value
+            "RequestVerificationToken": token
         },
         body: JSON.stringify(selectedUsernames)
     });
 
     if (!response.ok) {
-        alert("Something went wrong with the request.");
+        const errText = await response.text();
+        console.error("Request failed:", errText);
+        alert("Something went wrong:\n" + errText);
         return;
     }
 
@@ -77,5 +129,9 @@ sendEmailBtn.addEventListener("click", async () => {
         document.querySelectorAll(".username-btn.active").forEach(btn => btn.classList.remove("active"));
     } else {
         alert("Error: " + result.message);
+    }
+
+    if (result.success) {
+        location.reload(); 
     }
 });

@@ -1,4 +1,6 @@
-﻿namespace BusinessLogicLayer.Services.EmailServices
+﻿using DataAccessLayer.Domain;
+
+namespace BusinessLogicLayer.Services.EmailServices
 {
     public class DatabaseService
     {
@@ -23,5 +25,19 @@
         {
             return _emailRepository.GetEmailsByUsernamesAsync(usernames);
         }
+        public Task<List<string>> GetAllRoleNamesAsync()
+        {
+            return _emailRepository.GetAllRoleNamesAsync();
+        }
+
+        public Task<List<RoleManagerModel>> GetAllUsernamesWithRolesAsync()
+        {
+            return _emailRepository.GetAllUsersWithRolesAsync();
+        }
+        public Task<List<string>> GetUsernamesByRoleAsync(string roleName)
+        {
+            return _emailRepository.GetUsernamesByRoleAsync(roleName);
+        }
+
     }
 }
