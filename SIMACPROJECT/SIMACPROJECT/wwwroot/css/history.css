@@ -1,34 +1,76 @@
-﻿/* history.css */
+﻿/* Buttons */
 .btn-primary {
-    background-color: #304864;
-    padding: 10px 20px;
+    background-color: #0d6efd;
+    padding: 0.5rem 1rem;
     border: none;
-    margin-bottom: 16px;
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
 }
 
     .btn-primary:hover {
-        background-color: #5e4a7e;
+        background-color: #2563eb;
     }
 
+/* Form Controls */
 .form-control {
-    border: 1px solid #7113aa;
+    border: 1px solid #b8dcff;
+    border-radius: 0.25rem;
+    padding: 0.375rem 0.75rem;
+    height: 40px;
 }
 
     .form-control:focus {
-        border-color: #0c174e;
-        box-shadow: 0 0 0 0.2rem rgba(113, 19, 170, 0.25);
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
     }
+
+/* Spacing */
+.custom-margin {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Table Headers */
+.column-header {
+    background-color: #4a47e6;
+    color: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+    height: 50px;
+    align-items: center;
+    display: flex;
+}
 
 .column-custom {
     cursor: pointer;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: white;
+    transition: color 0.2s;
 }
 
-.column-header {
-    height: 50px;
+/* Table Rows */
+.table-row {
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.5rem 0;
+    display: flex;
     align-items: center;
 }
 
-.custom-margin {
-    margin-top: 8px; 
-    margin-bottom: 8px; 
+/* Responsive Text Labels */
+@media (max-width: 576px) {
+    .table-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mobile-title-text {
+        font-weight: 600;
+        display: inline-block;
+        min-width: 80px;
+    }
 }

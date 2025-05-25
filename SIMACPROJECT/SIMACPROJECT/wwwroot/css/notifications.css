@@ -1,6 +1,6 @@
 ﻿/* General container */
 .container-design {
-    background-color: #f4f4f9;
+    background-color: #eaf3fc; 
     padding: 10px 20px 20px 20px;
     border-radius: 8px;
     margin-top: 1.5rem;
@@ -10,7 +10,7 @@
 /* Heading */
 h2 {
     font-size: 1.8rem;
-    color: #2c3e50;
+    color: #0d6efd; 
     font-weight: bold;
 }
 
@@ -18,13 +18,13 @@ h2 {
 .card {
     border: none;
     border-radius: 8px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.05);
     margin-top: 20px;
 }
 
 /* Card header */
 .card-header {
-    background-color: darkblue;
+    background: linear-gradient(to right, #0d6efd, #2563eb);
     color: white;
     font-weight: bold;
 }
@@ -38,24 +38,26 @@ h2 {
 
 /* Form inputs and textareas */
 .form-control {
-    border: 1px solid #5e4a7e;
+    border: 1px solid #b8dcff;
     border-radius: 5px;
 }
 
     .form-control:focus {
-        box-shadow: 0 0 5px rgba(62, 58, 90, 0.3);
+        border-color: #0d6efd;
+        box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
     }
 
 /* Submit buttons */
 .btn-primary {
-    background-color: darkslateblue;
+    background: linear-gradient(to right, #0d6efd, #2563eb);
     color: white;
     border: none;
     cursor: pointer;
+    font-weight: 600;
 }
 
     .btn-primary:hover {
-        background-color: #3e3a5a;
+        background: linear-gradient(to right, #2563eb, #0d6efd);
     }
 
 /* Disabled buttons */
@@ -64,34 +66,32 @@ h2 {
     cursor: not-allowed;
 }
 
-
-
 /* Modal header */
 .modal-header {
-    background-color: #5e4a7e;
+    background: linear-gradient(to right, #0d6efd, #2563eb);
     color: white;
     font-weight: bold;
 }
 
 /* Modal body */
 .modal-body {
-    background-color: #f4f4f9;
+    background-color: #eaf3fc;
 }
 
 /* Modal button */
 .btn-outline-secondary {
-    background-color: #2c3e50;
+    background-color: #2563eb;
     color: white;
     border: none;
 }
 
     .btn-outline-secondary:hover {
-        background-color: #5e4a7e;
+        background-color: #0d6efd;
     }
 
 /* Username button style in the modal */
 .username-btn {
-    background-color: #5e4a7e;
+    background: linear-gradient(to right, #0d6efd, #2563eb);
     color: white;
     width: 100%;
     margin-bottom: 10px;
@@ -99,12 +99,12 @@ h2 {
 }
 
     .username-btn:hover {
-        background-color: #2c3e50;
+        background: linear-gradient(to right, #2563eb, #0d6efd);
     }
 
 /* "Send Email to Selected Users" button */
 .btn-success {
-    background-color: #5e4a7e;
+    background: linear-gradient(to right, #0d6efd, #2563eb);
     color: white;
     border-radius: 5px;
     width: 100%;
@@ -112,12 +112,12 @@ h2 {
 }
 
     .btn-success:hover {
-        background-color: #3e3a5a;
+        background: linear-gradient(to right, #2563eb, #0d6efd);
     }
 
 /* Sorting button in the modal */
 #sort-name {
-    background-color: #2c3e50;
+    background-color: #2563eb;
     color: white;
     border: none;
     padding: 10px;
@@ -125,5 +125,5 @@ h2 {
 }
 
     #sort-name:hover {
-        background-color: #5e4a7e;
+        background-color: #0d6efd;
     }

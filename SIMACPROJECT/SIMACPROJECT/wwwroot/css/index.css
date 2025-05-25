@@ -1,11 +1,25 @@
 ﻿/* index.css */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden; 
+}
+navbar, container, footer {
+    margin: 0;
+    padding: 0;
+}
 
-/*Cool image on index*/
 .hero-section {
-    position: relative;
-    width: 100vw;
-    height: 85vh;
-    margin-left: calc(-50vw + 50%); /* This centers it outside the container */
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100%;
+    height: 100vh; 
+    margin: 0 auto;
+    z-index: -1;
     background-image: url('/images/security-bg2.jpg');
     background-size: cover;
     background-position: center;
