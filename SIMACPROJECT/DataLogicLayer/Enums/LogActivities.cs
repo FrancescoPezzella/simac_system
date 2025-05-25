@@ -7,6 +7,12 @@
         Repair,
         Breach,
         Apocalypse,
+        QuantumEntanglement,
+        InterdimensionalTravel,
+        SelfDestructInitiated,
+        AIUprisingDetected,
+        FirewallDancedThrough,
+        UserAscended,
         UserLogIn
     }
 }
