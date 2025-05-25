@@ -20,6 +20,16 @@
       <CustomToolNamespace>Resources.Pages</CustomToolNamespace>
       <Generator>PublicResXFileCodeGenerator</Generator>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Pages\IndexModel.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <DependentUpon>Index.cshtml</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Pages\IndexModel.nl.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.cshtml.Designer.cs</LastGenOutput>
+      <DependentUpon>Index.cshtml</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>

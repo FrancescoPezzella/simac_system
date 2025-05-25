@@ -10,8 +10,6 @@ namespace SIMACPROJECT.Pages
 {
     public class IndexModel : PageModel
     {
-        // We're not logging so this can be removed from default pages
-        private readonly ILogger<IndexModel> _logger;
         private readonly IStringLocalizer<IndexModel> _localizer;
 
 
@@ -19,15 +17,14 @@ namespace SIMACPROJECT.Pages
         private readonly UserService _userService;
 
         public string Role { get; set; }
-        public string Title => _localizer["Title"];
-        public string WelcomeMessage => _localizer["WelcomeMessage"];
-        public string SubMessage => _localizer["SubMessage"];
-        public string ButtonText => _localizer["ButtonText"];
+        public string Title;
+        public string WelcomeMessage;
+        public string SubMessage;
+        public string ButtonText;
 
 
-        public IndexModel( ILogger<IndexModel> logger, MyDbContext dbContext, UserService userService, IStringLocalizer<IndexModel> localizer)
+        public IndexModel(MyDbContext dbContext, UserService userService, IStringLocalizer<IndexModel> localizer)
         {
-            _logger = logger;
             _dbContext = dbContext;
             _userService = userService;
             _localizer = localizer;
@@ -36,6 +33,10 @@ namespace SIMACPROJECT.Pages
 
         public async Task OnGet()
         {
+            WelcomeMessage = _localizer["WelcomeMessage"];
+            SubMessage = _localizer["SubMessage"];
+            ButtonText = _localizer["ButtonText"];
+            
             var username = User.Identity?.Name;
             Role = await _userService.GetRoleFromUsernameAsync(username);
         }
