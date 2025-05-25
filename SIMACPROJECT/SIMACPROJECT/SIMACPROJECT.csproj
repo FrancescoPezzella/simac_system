@@ -30,6 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Resources\Pages\Account\" />
     <Folder Include="Resources\Pages\WebSystem\" />
     <Folder Include="Resources\Pages\Shared\" />
   </ItemGroup>
