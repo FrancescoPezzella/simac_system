@@ -3,6 +3,7 @@ using BusinessLogicLayer.Models.ViewModels;
 using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace SIMACPROJECT.Pages.WebSystem
 {
@@ -11,6 +12,8 @@ namespace SIMACPROJECT.Pages.WebSystem
         private readonly ISystemMetricsProvider _metrics;
         private readonly UserService _userService;
         private readonly DeviceStatusService _deviceService;
+        
+        private readonly IStringLocalizer<Status> _localizer;
 
         public List<SystemStatusCardViewModel> StatusCards { get; set; } = new();
         public List<DeviceStatusCardViewModel> DeviceCards { get; set; } = new();
@@ -20,19 +23,65 @@ namespace SIMACPROJECT.Pages.WebSystem
         [BindProperty(SupportsGet = true)] public string? DeviceFilter { get; set; }
 
         public int SystemRefreshSpeed { get; private set; } = -1;
+        
+        public string PageTitle;
+        public string SystemCategory;
+        public string DevicesCategory;
+        public string AllCategory;
+        public string Online;
+        public string Offline;
+        public string DeviceId;
+        public string DeviceType;
+        public string DeviceStatus;
+        public string LastSeen;
+        public string DeviceLocation;
+        public string DeviceDetails;
+        public string Maintenance;
+        public string CriticalCategory;
+        public string NonCriticalCategory;
+        public string Metric;
+        public string Usage;
+        public string Timestamp;
+        public string Details;
+        public string Warning;
+        public string OK;
 
         public Status(
             ISystemMetricsProvider metrics,
             UserService userService,
-            DeviceStatusService deviceService)
+            DeviceStatusService deviceService,
+            IStringLocalizer<Status> localizer)
         {
             _metrics = metrics;
             _userService = userService;
             _deviceService = deviceService;
+            _localizer = localizer;
         }
 
         public async Task<IActionResult> OnGetAsync()
         {
+            PageTitle = _localizer["PageTitle"];
+            SystemCategory = _localizer["SystemCategory"];
+            DevicesCategory = _localizer["DevicesCategory"];
+            DeviceId = _localizer["DeviceId"];
+            DeviceType = _localizer["DeviceType"];
+            DeviceStatus = _localizer["DeviceStatus"];
+            LastSeen = _localizer["LastSeen"];
+            DeviceLocation = _localizer["DeviceLocation"];
+            DeviceDetails = _localizer["DeviceDetails"];
+            Online = _localizer["Online"];
+            Offline = _localizer["Offline"];
+            Maintenance = _localizer["Maintenance"];
+            AllCategory = _localizer["AllCategory"];
+            CriticalCategory = _localizer["CriticalCategory"];
+            NonCriticalCategory = _localizer["NonCriticalCategory"];
+            Metric = _localizer["Metric"];
+            Usage = _localizer["Usage"];
+            Timestamp = _localizer["Timestamp"];
+            Details = _localizer["Details"];
+            Warning = _localizer["Warning"];
+            OK = _localizer["OK"];
+            
             var username = User.Identity?.Name;
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(await _userService.GetRoleFromUsernameAsync(username)))
                 return RedirectToPage("/Index");
