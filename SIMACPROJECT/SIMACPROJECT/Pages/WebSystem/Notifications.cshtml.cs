@@ -5,6 +5,7 @@ using BusinessLogicLayer.Services.EmailServices;
 using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace SIMACPROJECT.Pages.WebSystem
 {
@@ -13,6 +14,8 @@ namespace SIMACPROJECT.Pages.WebSystem
         private readonly DatabaseService _databaseService;
         private readonly EmailService _emailService;
         private readonly UserService _userService;
+        
+        private readonly IStringLocalizer<NotificationModel> _localizer;
 
         public string role { get; private set; }
         public int UserCount { get; private set; }
@@ -41,17 +44,49 @@ namespace SIMACPROJECT.Pages.WebSystem
         public List<string> AllRoles { get; private set; }
 
         public List<RoleManagerModel> UsersWithRoles { get; private set; }
+        
+        public string PageTitle;
+        public string Header;
+        public string ComposeEmail;
+        public string SubjectText;
+        public string MessageContent;
+        public string HtmlText;
+        public string SelectRole;
+        public string SendToAllText;
+        public string SelectSpecificUsers;
+        public string SendEmailText;
+        public string SelectUsers;
+        public string FilterRoles;
+        public string Sorting;
+        public string SendEmailToSelectedUsers;
 
 
-        public NotificationModel(DatabaseService db, EmailService es, UserService userService)
+        public NotificationModel(DatabaseService db, EmailService es, UserService userService, IStringLocalizer<NotificationModel> localizer)
         {
             _databaseService = db;
             _emailService = es;
             _userService = userService;
+            _localizer = localizer;
         }
 
         public async Task<IActionResult> OnGetAsync()
         {
+            PageTitle = _localizer["PageTitle"];
+            Header = _localizer["Header"];
+            ComposeEmail = _localizer["ComposeEmail"];
+            SubjectText = _localizer["SubjectText"];
+            MessageContent = _localizer["MessageContent"];
+            HtmlText = _localizer["HtmlText"];
+            SelectRole = _localizer["SelectRole"];
+            SendToAllText = _localizer["SendToAllText"];
+            SelectSpecificUsers = _localizer["SelectSpecificUsers"];
+            SendEmailText = _localizer["SendEmailText"];
+            SelectUsers = _localizer["SelectUsers"];
+            FilterRoles = _localizer["FilterRoles"];
+            Sorting = _localizer["Sorting"];
+            SendEmailToSelectedUsers = _localizer["SendEmailToSelectedUsers"];
+            
+            
             var emails = await _databaseService.GetAllUserEmailsAsync();
             UserCount = emails.Count;
             Usernames = await _databaseService.GetAllUsernamesAsync();

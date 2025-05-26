@@ -1,7 +1,7 @@
 ﻿@page
 @model SIMACPROJECT.Pages.WebSystem.NotificationModel
 @{
-    ViewData["Title"] = "Notifications";
+    ViewData["Title"] = @Model.PageTitle;
     Layout = "Shared/_LayoutSystem";
 }
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
@@ -11,7 +11,7 @@
 </div>
 
 <div class="container container-design">
-    <h2>Send Emails</h2>
+    <h2>@Model.Header</h2>
 
     @if (!string.IsNullOrEmpty(Model.StatusMessage))
     {
@@ -22,30 +22,30 @@
     }
 
     <div class="card">
-        <div class="card-header">Compose Email:</div>
+        <div class="card-header">@Model.ComposeEmail</div>
         <div class="card-body">
 
             <form method="post" asp-page-handler="SendToSelection" id="notificationForm">
                 <input type="hidden" id="sendAllFlag" name="SendToAll" value="false" />
 
                 <div class="mb-3">
-                    <label asp-for="Subject" class="form-label">Subject</label>
+                    <label asp-for="Subject" class="form-label">@Model.SubjectText</label>
                     <input asp-for="Subject" class="form-control" />
                     <span asp-validation-for="Subject" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="Message" class="form-label">Message Content</label>
+                    <label asp-for="Message" class="form-label">@Model.MessageContent</label>
                     <textarea asp-for="Message" class="form-control" rows="10"></textarea>
                     <span asp-validation-for="Message" class="text-danger"></span>
-                    <small class="form-text text-muted">You can use HTML tags for formatting.</small>
+                    <small class="form-text text-muted">@Model.HtmlText</small>
                 </div>
 
                 @if (Model.AllRoles != null && Model.AllRoles.Any())
                 {
                     <div class="mb-3 mt-3">
                         <select asp-for="SelectedRole" class="form-select-role">
-                            <option value="">-- Select a Role --</option>
+                            <option value="">@Model.SelectRole</option>
                             @foreach (var role in Model.AllRoles)
                             {
                                 <option value="@role">@role</option>
@@ -59,7 +59,7 @@
                     <div class="form-check mb-3">
                         <!-- checkbox to select all users -->
                         <input type="checkbox" class="form-check-input" id="sendAllCheckbox" />
-                        <label class="form-check-label" for="sendAllCheckbox">Send to all users (@Model.UserCount)</label>
+                        <label class="form-check-label" for="sendAllCheckbox">@Model.SendToAllText (@Model.UserCount)</label>
                     </div>
 
                     <!-- hidden input to hold usernames -->
@@ -67,17 +67,17 @@
 
                     <div class="d-flex gap-2 flex-wrap">
                         <button type="submit" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#selectUsersModal">
-                            Select Specific Users
+                            @Model.SelectSpecificUsers
                         </button>
 
-                        <button type="submit" class="btn btn-primary">Send Email</button>
+                        <button type="submit" class="btn btn-primary">@Model.SendEmailText</button>
                     </div>
                 }
                 else
                 {
                     <div class="d-flex gap-2 flex-wrap">
-                        <button class="btn btn-primary" disabled>Send Email</button>
-                        <button class="btn btn-secondary" disabled>Select Users</button>
+                        <button class="btn btn-primary" disabled>@Model.SendEmailText</button>
+                        <button class="btn btn-secondary" disabled>@Model.SelectUsers</button>
                     </div>
                 }
             </form>
@@ -89,7 +89,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="selectUsersModalLabel">Select Users</h5>
+                <h5 class="modal-title" id="selectUsersModalLabel">@Model.SelectUsers</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -101,7 +101,7 @@
                         </div>
                         <div class="col-md-6">
                             <select id="roleFilter" class="form-select">
-                                <option value="">-- Filter by Role --</option>
+                                <option value="">@Model.FilterRoles</option>
                                 @foreach (var role in Model.AllRoles)
                                 {
                                     <option value="@role">@role</option>
@@ -112,7 +112,7 @@
 
                     <div class="row mb-3">
                         <div class="col-12">
-                            <button class="btn btn-outline-secondary" type="button" id="sort-name">Sort A-Z / Z-A</button>
+                            <button class="btn btn-outline-secondary" type="button" id="sort-name">@Model.Sorting</button>
                         </div>
                     </div>
 
@@ -128,7 +128,7 @@
                     </div>
 
                     <div class="text-center mt-3">
-                        <button type="button" class="btn btn-primary" id="send-selected-users">Send Email to Selected Users</button>
+                        <button type="button" class="btn btn-primary" id="send-selected-users">@Model.SendEmailToSelectedUsers</button>
                     </div>
                 </div>
             </div>
