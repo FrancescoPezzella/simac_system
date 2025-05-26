@@ -1,10 +1,10 @@
 ﻿@page
 @model ContactUsModel
 @{
-    ViewData["Title"] = "Contact Us";
+    ViewData["Title"] = @Model.PageTitle;
 }
 
-<h1 class="text-black fw-bold p-2 text-center mb-4" style="font-size: 2.5rem;">@ViewData["Title"]</h1>
+<h1 class="text-black fw-bold p-2 text-center mb-4" style="font-size: 2.5rem;">@Model.Header</h1>
 
 <div class="container">
     <div class="row justify-content-center">
@@ -12,10 +12,10 @@
             <div class="card shadow-lg">
                 <div class="card-body text-center">
                     <p class="fw-semibold fs-4 mb-3">
-                        Our work email: <a href="mailto:francesco.pezzella15" class="text-decoration-none text-primary">camiss@gmail.com</a>
+                        @Model.Email <a href="mailto:francesco.pezzella15" class="text-decoration-none text-primary">camiss@gmail.com</a>
                     </p>
                     <p class="text-muted fs-6 mb-4">
-                        Available every day from 9:00-16:00.
+                        @Model.Availability
                     </p>
                     <button class="btn btn-primary btn-lg mb-4" data-bs-toggle="modal" data-bs-target="#locationModal">View Location on Map</button>
                 </div>
@@ -28,7 +28,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="locationModalLabel">Our Location</h5>
+                    <h5 class="modal-title" id="locationModalLabel">@Model.Location</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">

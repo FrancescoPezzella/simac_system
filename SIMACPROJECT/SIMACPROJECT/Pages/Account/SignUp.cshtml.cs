@@ -3,22 +3,46 @@ using BusinessLogicLayer.Models;
 using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
+namespace SIMACPROJECT.Pages.Account;
 public class SignUpModel : PageModel
 {
     [BindProperty]
     public AddAccount AddNewUserRequest { get; set; } = default!;
     public SignUpService _accountService { get; set; }
+    private readonly IStringLocalizer<SignUpModel> _localizer;
+    
+    public string PageTitle;
+    public string EnterDetails;
+    public string Username;
+    public string Email;
+    public string PhoneNumber;
+    public string Password;
+    public string ConfirmPassword;
+    public string ButtonText;
+    public string AlreadyAccount;
 
-    public SignUpModel(SignUpService accountService)
+    public SignUpModel(SignUpService accountService, IStringLocalizer<SignUpModel> localizer)
     {
         _accountService = accountService;
+        _localizer = localizer;
     }
 
     public void OnGet()
     {
+        PageTitle = _localizer["PageTitle"];
+        EnterDetails = _localizer["EnterDetails"];
+        Username = _localizer["Username"];
+        Email = _localizer["Email"];
+        PhoneNumber = _localizer["PhoneNumber"];
+        Password = _localizer["Password"];
+        ConfirmPassword = _localizer["ConfirmPassword"];
+        ButtonText = _localizer["ButtonText"];
+        AlreadyAccount = _localizer["AlreadyAccount"];
     }
 
     public bool PasswordsMatch()
@@ -67,5 +91,22 @@ public class SignUpModel : PageModel
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
 
         return RedirectToPage("/Index");
+    }
+    
+    public IActionResult OnPostSetLanguage(string culture)
+    {
+        if (!string.IsNullOrEmpty(culture))
+        {
+            Response.Cookies.Append(
+                CookieRequestCultureProvider.DefaultCookieName,
+                CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+                new CookieOptions
+                {
+                    Expires = DateTimeOffset.UtcNow.AddYears(1)
+                }
+            );
+        }
+
+        return Redirect(Request.Headers["Referer"].ToString());
     }
 }
