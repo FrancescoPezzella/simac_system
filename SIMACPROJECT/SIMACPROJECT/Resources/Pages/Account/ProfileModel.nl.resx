@@ -85,5 +85,8 @@
     <data name="YesDelete" xml:space="preserve">
       <value>Ja, verwijder mijn account</value>
     </data>
+    <data name="SwitchLanguage" xml:space="preserve">
+        <value>Wissel taal</value>
+    </data>
     
 </root>

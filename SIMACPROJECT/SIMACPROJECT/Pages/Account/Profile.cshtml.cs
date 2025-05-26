@@ -36,6 +36,7 @@ namespace SIMACPROJECT.Pages.Account
         public string AreYouSure;
         public string Cancel;
         public string YesDelete;
+        public string SwitchLanguage;
 
         public ProfileModel(UserService userService, IStringLocalizer<ProfileModel> localizer)
         {
@@ -76,6 +77,7 @@ namespace SIMACPROJECT.Pages.Account
             AreYouSure = _localizer["AreYouSure"];
             Cancel = _localizer["Cancel"];
             YesDelete = _localizer["YesDelete"];
+            SwitchLanguage = _localizer["SwitchLanguage"];
             
             
             var currentUser = User.Identity?.Name;

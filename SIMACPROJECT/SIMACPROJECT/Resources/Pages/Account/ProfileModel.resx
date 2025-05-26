@@ -107,4 +107,8 @@
         <value>Yes, Delete My Account</value>
     </data>
     
+    <data name="SwitchLanguage" xml:space="preserve">
+        <value>Switch Language</value>
+    </data>
+    
 </root>
