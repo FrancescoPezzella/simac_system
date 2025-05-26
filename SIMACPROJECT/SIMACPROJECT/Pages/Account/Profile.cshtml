@@ -62,38 +62,6 @@
                 </div>
             </form>
 
-            <h4 class="mt-3">@Model.SwitchLanguage</h4>
-
-            <div class="language-switch">
-                <form method="post" asp-page-handler="SetLanguage">
-                    <div class="switch-buttons">
-                        <button type="submit"
-                                name="culture"
-                                value="en"
-                                class="switch-btn @(currentCulture == "en" ? "active" : "")">
-                            EN
-                        </button>
-                        <button type="submit"
-                                name="culture"
-                                value="nl"
-                                class="switch-btn @(currentCulture == "nl" ? "active" : "")">
-                            NL
-                        </button>
-                        <button type="submit"
-                                name="culture"
-                                value="ro"
-                                class="switch-btn @(currentCulture == "ro" ? "active" : "")">
-                            RO
-                        </button>
-                        <div class="active-indicator 
-                            @(currentCulture == "en" ? "left" :
-                            currentCulture == "nl" ? "middle" :
-                            currentCulture == "ro" ? "right" : "")">
-                        </div>
-                    </div>
-                </form>
-            </div>
-
             <hr />
 
             <form method="post">

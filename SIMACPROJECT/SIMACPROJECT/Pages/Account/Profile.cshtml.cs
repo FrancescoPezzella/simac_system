@@ -2,7 +2,6 @@ using BusinessLogicLayer.Models.DTOs;
 using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
@@ -78,8 +77,8 @@ namespace SIMACPROJECT.Pages.Account
             Cancel = _localizer["Cancel"];
             YesDelete = _localizer["YesDelete"];
             SwitchLanguage = _localizer["SwitchLanguage"];
-            
-            
+
+
             var currentUser = User.Identity?.Name;
             if (string.IsNullOrEmpty(currentUser))
             {
@@ -155,23 +154,6 @@ namespace SIMACPROJECT.Pages.Account
 
             TempData["Success"] = "Settings updated successfully.";
             return RedirectToPage("/Account/Profile");
-        }
-
-        public IActionResult OnPostSetLanguage(string culture)
-        {
-            if (!string.IsNullOrEmpty(culture))
-            {
-                Response.Cookies.Append(
-                    CookieRequestCultureProvider.DefaultCookieName,
-                    CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
-                    new CookieOptions
-                    {
-                        Expires = DateTimeOffset.UtcNow.AddYears(1)
-                    }
-                );
-            }
-
-            return Redirect(Request.Headers["Referer"].ToString());
         }
 
         public async Task<IActionResult> OnPostLogoutAsync()
