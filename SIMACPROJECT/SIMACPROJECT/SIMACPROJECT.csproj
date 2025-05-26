@@ -31,6 +31,19 @@
   </ItemGroup>
 	
   <ItemGroup>
+    <Compile Update="Resources\Pages\WebSystem\AnalyticsModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AnalyticsModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\WebSystem\RolesModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RolesModel.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+	
+  <ItemGroup>
     <EmbeddedResource Update="Resources\Pages\IndexModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
@@ -73,7 +86,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\AnalyticsModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>AnalyticsModel.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\AnalyticsModel.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -97,7 +110,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\RolesModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>RolesModel.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\RolesModel.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>

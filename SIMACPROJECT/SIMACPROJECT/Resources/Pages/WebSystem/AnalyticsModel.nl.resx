@@ -39,7 +39,7 @@
         <value>GPU-gebruik</value>
     </data>
 
-    <data name="Memory Usage" xml:space="preserve">
+    <data name="MemoryUsage" xml:space="preserve">
         <value>Geheugengebruik</value>
     </data>
 
