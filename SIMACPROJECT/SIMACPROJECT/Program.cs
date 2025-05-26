@@ -16,7 +16,7 @@ using SIMACPROJECT.ServiceRegistrations;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var supportedCultures = new[] { "en", "nl", "it" };
+var supportedCultures = new[] { "en", "nl", "ro" };
 var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture("en")
     .AddSupportedCultures(supportedCultures)
