@@ -2,7 +2,7 @@
 @model SIMACPROJECT.Pages.WebSystem.Status
 @using Microsoft.AspNetCore.Html
 @{
-    ViewData["Title"] = "System";
+    ViewData["Title"] = @Model.PageTitle;
     Layout = "Shared/_LayoutSystem";
 }
 
@@ -12,11 +12,11 @@
 <ul class="nav nav-tabs mb-4">
     <li class="nav-item">
         <a class="nav-link @(Model.Tab != "device" ? "active" : "")"
-           href="?tab=system&SystemFilter=@Model.SystemFilter">System</a>
+           href="?tab=system&SystemFilter=@Model.SystemFilter">@Model.SystemCategory</a>
     </li>
     <li class="nav-item">
         <a class="nav-link @(Model.Tab == "device" ? "active" : "")"
-           href="?tab=device&DeviceFilter=@Model.DeviceFilter">Devices</a>
+           href="?tab=device&DeviceFilter=@Model.DeviceFilter">@Model.DevicesCategory</a>
     </li>
 </ul>
 
@@ -26,11 +26,11 @@
     <!-- Filter Controls -->
     <div class="btn-group mb-3" role="group">
         <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="" 
-            class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.DeviceFilter) ? "active" : "")">All</a>
+            class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.DeviceFilter) ? "active" : "")">@Model.AllCategory</a>
         <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-online" 
-            class="btn btn-outline-dark @(Model.DeviceFilter == "only-online" ? "active" : "")">Online</a>
+            class="btn btn-outline-dark @(Model.DeviceFilter == "only-online" ? "active" : "")">@Model.Online</a>
         <a asp-page="./Status" asp-route-tab="device" asp-route-DeviceFilter="only-offline" 
-            class="btn btn-outline-dark @(Model.DeviceFilter == "only-offline" ? "active" : "")">Offline</a>
+            class="btn btn-outline-dark @(Model.DeviceFilter == "only-offline" ? "active" : "")">@Model.Offline</a>
     </div>
 
     <!-- Device Table -->
@@ -39,21 +39,23 @@
             <thead>
                 <tr>
                     <th class="column-custom" onclick="sortTable('deviceTable', 0, this)">
-                        Device ID
+                        @Model.DeviceId
                     </th>
                     <th class="column-custom" onclick="sortTable('deviceTable', 1, this)">
-                        Type
+                        @Model.DeviceType
                     </th>
                     <th class="column-custom" onclick="sortTable('deviceTable', 2, this)">
-                        Status
+                        @Model.DeviceStatus
                     </th>
                     <th class="column-custom" onclick="sortTable('deviceTable', 3, this)">
-                        Last Seen
+                        @Model.LastSeen
                     </th>
                     <th class="column-custom" onclick="sortTable('deviceTable', 4, this)">
-                        Location
+                        @Model.DeviceLocation
                     </th>
-                    <th class="column-custom" onclick="sortTable('deviceTable', 5, this)">Details</th>
+                    <th class="column-custom" onclick="sortTable('deviceTable', 5, this)">
+                        @Model.DeviceDetails
+                    </th>
                 </tr>
             </thead>
             <tbody id="deviceTable">
@@ -65,15 +67,15 @@
                         <td>
                             @if (device.Status == "Online")
                             {
-                                <span class="badge bg-success">Online</span>
+                                <span class="badge bg-success">@Model.Online</span>
                             }
                             else if (device.Status == "Offline")
                             {
-                                <span class="badge bg-danger">Offline</span>
+                                <span class="badge bg-danger">@Model.Offline</span>
                             }
                             else
                             {
-                                <span class="badge bg-warning text-dark">Maintenance</span>
+                                <span class="badge bg-warning text-dark">@Model.Maintenance</span>
                             }
                         </td>
                         <td data-sort-value="@device.LastSeen?.ToString("o")">
@@ -98,9 +100,9 @@ else
 {
     <!-- Filter Controls -->
     <div class="btn-group mb-3" role="group">
-        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.SystemFilter) ? "active" : "")">All</a>
-        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="only-critical" class="btn btn-outline-dark @(Model.SystemFilter == "only-critical" ? "active" : "")">Critical</a>
-        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="only-noncritical" class="btn btn-outline-dark @(Model.SystemFilter == "only-noncritical" ? "active" : "")">Non-Critical</a>
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="" class="btn btn-outline-dark @(string.IsNullOrEmpty(Model.SystemFilter) ? "active" : "")">@Model.AllCategory</a>
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="only-critical" class="btn btn-outline-dark @(Model.SystemFilter == "only-critical" ? "active" : "")">@Model.CriticalCategory</a>
+        <a asp-page="./Status" asp-route-tab="system" asp-route-SystemFilter="only-noncritical" class="btn btn-outline-dark @(Model.SystemFilter == "only-noncritical" ? "active" : "")">@Model.NonCriticalCategory</a>
     </div>
 
     <div class="table-responsive">
@@ -108,18 +110,20 @@ else
             <thead data-header-for="system-table">
                 <tr>
                     <th class="column-custom" onclick="sortTable('statusTable', 0, this)">
-                        Metric
+                        @Model.Metric
                     </th>
                     <th class="column-custom" onclick="sortTable('statusTable', 1, this)">
-                        Usage
+                        @Model.Usage
                     </th>
                     <th class="column-custom" onclick="sortTable('statusTable', 2, this)">
-                        Critical
+                        @Model.CriticalCategory
                     </th>
                     <th class="column-custom" onclick="sortTable('statusTable', 3, this)">
-                        Timestamp
+                        @Model.Timestamp
                     </th>
-                    <th class="column-custom" onclick="sortTable('statusTable', 4, this)">Details</th>
+                    <th class="column-custom" onclick="sortTable('statusTable', 4, this)">
+                        @Model.DeviceDetails
+                    </th>
                 </tr>
             </thead>
 
@@ -139,11 +143,11 @@ else
                         <td>
                             @if (card.Critical)
                             {
-                                <span class="badge bg-danger">Warning</span>
+                                <span class="badge bg-danger">@Model.Warning</span>
                             }
                             else
                             {
-                                <span class="badge bg-success">OK</span>
+                                <span class="badge bg-success">@Model.OK</span>
                             }
                         </td>
 

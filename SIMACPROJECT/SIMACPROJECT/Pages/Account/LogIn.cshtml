@@ -1,11 +1,11 @@
 ﻿@page
 @model LogInModel
 @{
-    ViewData["Title"] = "Log In";
+    ViewData["Title"] = @Model.PageTitle;
 }
 
 <div class="login-container">
-    <h2>Enter your details</h2>
+    <h2>@Model.EnterDetails</h2>
 
     <!-- Display messages -->
     @if (TempData["Error"] != null)
@@ -18,19 +18,19 @@
 
     <form method="post">
         <div class="form-group">
-            <label class="form-label">Username</label>
+            <label class="form-label">@Model.Username</label>
             <input type="text" class="form-control" asp-for="AddNewLogInRequest.Username" />
         </div>
 
         <div class="form-group">
-            <label class="form-label">Password</label>
+            <label class="form-label">@Model.Password</label>
             <input type="password" class="form-control" asp-for="AddNewLogInRequest.Password" />
         </div>
 
-        <button type="submit" class="btn-login">Log In</button>
+        <button type="submit" class="btn-login">@Model.ButtonText</button>
 
         <div>
-            <a asp-page="/Account/SignUp">No account? Make one here.</a>
+            <a asp-page="/Account/SignUp">@Model.NoAccount</a>
         </div>
     </form>
 </div>

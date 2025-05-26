@@ -5,16 +5,42 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace SIMACPROJECT.Pages.Account
 {
     public class ProfileModel : PageModel
     {
         private readonly UserService _userService;
+        private readonly IStringLocalizer<ProfileModel> _localizer;
 
-        public ProfileModel(UserService userService)
+        public string PageTitle;
+        public string Header;
+        public string ProfileInfo;
+        public string Username;
+        public string Email;
+        public string PhoneNumber;
+        public string NotificationSettings;
+        public string PushNotifications;
+        public string EmailNotifications;
+        public string SMSNotifications;
+        public string SecuritySettingsText;
+        public string Enable2FA;
+        public string SystemSettings;
+        public string RefreshSpeed;
+        public string SaveSettings;
+        public string AccountControls;
+        public string Logout;
+        public string DeleteAccount;
+        public string ConfirmAccDel;
+        public string AreYouSure;
+        public string Cancel;
+        public string YesDelete;
+
+        public ProfileModel(UserService userService, IStringLocalizer<ProfileModel> localizer)
         {
             _userService = userService;
+            _localizer = localizer;
         }
 
         [BindProperty]
@@ -28,6 +54,30 @@ namespace SIMACPROJECT.Pages.Account
 
         public async Task<IActionResult> OnGetAsync()
         {
+            PageTitle = _localizer["PageTitle"];
+            Header = _localizer["Header"];
+            ProfileInfo = _localizer["ProfileInfo"];
+            Username = _localizer["Username"];
+            Email = _localizer["Email"];
+            PhoneNumber = _localizer["PhoneNumber"];
+            NotificationSettings = _localizer["NotificationSettings"];
+            PushNotifications = _localizer["PushNotifications"];
+            EmailNotifications = _localizer["EmailNotifications"];
+            SMSNotifications = _localizer["SMSNotifications"];
+            SecuritySettingsText = _localizer["SecuritySettingsText"];
+            Enable2FA = _localizer["Enable2FA"];
+            SystemSettings = _localizer["SystemSettings"];
+            RefreshSpeed = _localizer["RefreshSpeed"];
+            SaveSettings = _localizer["SaveSettings"];
+            AccountControls = _localizer["AccountControls"];
+            Logout = _localizer["Logout"];
+            DeleteAccount = _localizer["DeleteAccount"];
+            ConfirmAccDel = _localizer["ConfirmAccDel"];
+            AreYouSure = _localizer["AreYouSure"];
+            Cancel = _localizer["Cancel"];
+            YesDelete = _localizer["YesDelete"];
+            
+            
             var currentUser = User.Identity?.Name;
             if (string.IsNullOrEmpty(currentUser))
             {
@@ -105,28 +155,21 @@ namespace SIMACPROJECT.Pages.Account
             return RedirectToPage("/Account/Profile");
         }
 
-        public async Task<IActionResult> OnPostLanguageAsync(string culture)
+        public IActionResult OnPostSetLanguage(string culture)
         {
-            const string preferredCookieName = "LanguagePreference";
-
-            Response.Cookies.Delete(preferredCookieName);
-
             if (!string.IsNullOrEmpty(culture))
             {
                 Response.Cookies.Append(
-                    preferredCookieName,
+                    CookieRequestCultureProvider.DefaultCookieName,
                     CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
                     new CookieOptions
                     {
-                        Expires = DateTimeOffset.UtcNow.AddYears(1),
-                        IsEssential = true,
-                        Secure = true,
-                        SameSite = SameSiteMode.Lax
+                        Expires = DateTimeOffset.UtcNow.AddYears(1)
                     }
                 );
             }
 
-            return RedirectToPage();
+            return Redirect(Request.Headers["Referer"].ToString());
         }
 
         public async Task<IActionResult> OnPostLogoutAsync()

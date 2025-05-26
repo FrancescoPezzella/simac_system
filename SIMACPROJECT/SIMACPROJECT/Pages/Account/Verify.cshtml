@@ -1,13 +1,13 @@
 ﻿@page
 @model VerifyModel
 @{
-    ViewData["Title"] = "Verify Account";
+    ViewData["Title"] = @Model.PageTitle;
     var message = ViewData["Message"]?.ToString();
     var errorMessage = ViewData["ErrorMessage"]?.ToString();
 }
     
 <div class="login-container">
-    <h2>2 Factor Authentification</h2>
+    <h2>@Model.Header</h2>
 
     @if (!string.IsNullOrWhiteSpace(ViewData["Message"]?.ToString()))
     {
@@ -30,10 +30,10 @@
         
     <form method="post">
         <div class="form-group">
-            <label class="form-label">Enter the code you received on email</label>
+            <label class="form-label">@Model.EnterCode</label>
             <input type="text" class="form-control" asp-for="Code"/>
         </div>
 
-        <button type="submit" class="btn-login">Send</button>
+        <button type="submit" class="btn-login">@Model.SendBtn</button>
     </form>
 </div>

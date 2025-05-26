@@ -1,11 +1,11 @@
 ﻿@page
 @model SIMACPROJECT.Pages.WebSystem.RolesModel
 @{
-    ViewData["Title"] = "Manage Roles";
+    ViewData["Title"] = @Model.PageTitle;
     Layout = "Shared/_LayoutSystem";
 }
 
-<h1 class="header mt-3 mb-4">Manage Roles</h1>
+<h1 class="header mt-3 mb-4">@Model.Header</h1>
 
 @if (Model.role == "Administrator")
 {
@@ -22,16 +22,16 @@
                 <select class="form-select w-100"
                         name="roleId"
                         style="border-color: black;">
-                    <option value="" disabled selected>Select Role</option>
-                    <option value="1">Administrator</option>
-                    <option value="2">Simac Administrator</option>
-                    <option value="3">Developer</option>
-                    <option value="4">Reporter</option>
+                    <option value="" disabled selected>@Model.SelectRole</option>
+                    <option value="1">@Model.Admin</option>
+                    <option value="2">@Model.SimacAdmin</option>
+                    <option value="3">@Model.Dev</option>
+                    <option value="4">@Model.Reporter</option>
                 </select>
             </div>
             <div class="col-auto mb-3 pe-5">
                 <button type="submit" class="btn btn-add btn-outline-dark w-100">
-                    Add User
+                    @Model.AddUser
                 </button>
             </div>
         </div>
@@ -58,15 +58,15 @@
 <div class="d-flex marker-class" style="background-color: #4a47e6; height: 50px; align-items: center;" data-header-for="userTable">
     <div class="col-4 column-custom ps-3"
         id="id01" onclick="sortTable('userTable', 0, 'id01')">
-        User
+        @Model.UserText
     </div>
     <div class="col-4 column-custom"
         id="id02" onclick="sortTable('userTable', 1, 'id02')">
-        Project
+        @Model.Project
     </div>
     <div class="col-3 column-custom"
         id="id03" onclick="sortTable('userTable', 2, 'id03')">
-        Role
+        @Model.Role
     </div>
     <div class="col-sm-1 ps-2"></div>
 </div>
@@ -79,13 +79,13 @@
         {
             <div class="row row-middle border-bottom py-2 javascript-marker">
                 <div class="col-12 col-sm-4">
-                    <span class="d-inline d-sm-none mobile-title-text">User:</span> @user.Account.Username
+                    <span class="d-inline d-sm-none mobile-title-text">@Model.UserTable</span> @user.Account.Username
                 </div>
                 <div class="col-12 col-sm-4">
-                    <span class="d-inline d-sm-none mobile-title-text">Project:</span> "Default Project"
+                    <span class="d-inline d-sm-none mobile-title-text">@Model.ProjectTable</span> "Default Project"
                 </div>
                 <div class="col-10 col-sm-3">
-                    <span class="d-inline d-sm-none mobile-title-text">Role:</span> @user.Role.Name
+                    <span class="d-inline d-sm-none mobile-title-text">@Model.RoleTable</span> @user.Role.Name
                 </div>
                 <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
                     @if (Model.role == "Administrator" && user.Role.Name != "Administrator")
@@ -99,11 +99,11 @@
                                     <form method="post">
                                         <input type="hidden" name="username" value="@user.Account.Username" />
                                         <select name="roleId" class="form-select dropdown-item" onchange="this.form.submit()">
-                                            <option value="" disabled selected>Change Role</option>
-                                            <option value="1">Administrator</option>
-                                            <option value="2">Simac Administrator</option>
-                                            <option value="3">Developer</option>
-                                            <option value="4">Reporter</option>
+                                            <option value="" disabled selected>@Model.ChangeRole</option>
+                                            <option value="1">@Model.Admin</option>
+                                            <option value="2">@Model.SimacAdmin</option>
+                                            <option value="3">@Model.Dev</option>
+                                            <option value="4">@Model.Reporter</option>
                                         </select>
                                     </form>
                                 </li>
@@ -111,7 +111,7 @@
                                     <form method="post" asp-page-handler="DeleteUser">
                                         <input type="hidden" name="username" value="@user.Account.Username" />
                                         <input type="hidden" name="projectId" value="@user.Project_Id" />
-                                        <button type="submit" class="dropdown-item">Remove User</button>
+                                        <button type="submit" class="dropdown-item">@Model.RemoveUser</button>
                                     </form>
                                 </li>
                             </ul>

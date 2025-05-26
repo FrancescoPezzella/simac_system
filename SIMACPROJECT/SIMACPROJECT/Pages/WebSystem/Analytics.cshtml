@@ -1,30 +1,30 @@
 ﻿@page
 @model SIMACPROJECT.Pages.WebSystem.AnalyticsModel
 @{
-    ViewData["Title"] = "Analytics";
+    ViewData["Title"] = @Model.PageTitle;
     Layout = "Shared/_LayoutSystem";
 }
 
-<h1 class="header mt-3 mb-4">Analytics</h1>
+<h1 class="header mt-3 mb-4">@Model.Header</h1>
 
 <div class="container mt-4">
     <div class="card shadow-sm">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <div>
-                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Activity Trend</h5>
+                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>@Model.ActivityTrend</h5>
             </div>
             <div class="dropdown ms-2">
                 <button class="btn btn-sm btn-outline-light dropdown-toggle" 
                         type="button" 
                         data-bs-toggle="dropdown">
-                    <i class="fas fa-chart-bar me-1"></i> Metric
+                    <i class="fas fa-chart-bar me-1"></i> @Model.Metric
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#" data-metric="gpu">GPU Usage</a></li>
-                    <li><a class="dropdown-item" href="#" data-metric="memory">Memory Usage</a></li>
-                    <li><a class="dropdown-item" href="#" data-metric="temperature">Temperature</a></li>
-                    <li><a class="dropdown-item" href="#" data-metric="disk">Disk I/O</a></li>
-                    <li><a class="dropdown-item" href="#" data-metric="devices">Disconnected Devices</a></li>
+                    <li><a class="dropdown-item" href="#" data-metric="gpu">@Model.GPUUsage</a></li>
+                    <li><a class="dropdown-item" href="#" data-metric="memory">@Model.MemoryUsage</a></li>
+                    <li><a class="dropdown-item" href="#" data-metric="temperature">@Model.Temperature</a></li>
+                    <li><a class="dropdown-item" href="#" data-metric="disk">@Model.Disk</a></li>
+                    <li><a class="dropdown-item" href="#" data-metric="devices">@Model.DisconnectedDevices</a></li>
                 </ul>
             </div>
         </div>
@@ -37,7 +37,7 @@
             </div>
         </div>
         <div class="card-footer text-muted">
-            <small>Last updated: @DateTime.Now.ToString("MMMM dd, yyyy")</small>
+            <small>@Model.LastUpdated @DateTime.Now.ToString("MMMM dd, yyyy")</small>
         </div>
     </div>
 </div>
