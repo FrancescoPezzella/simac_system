@@ -79,7 +79,17 @@
                                 class="switch-btn @(currentCulture == "nl" ? "active" : "")">
                             NL
                         </button>
-                        <div class="active-indicator @(currentCulture == "nl" ? "right" : "left")"></div>
+                        <button type="submit"
+                                name="culture"
+                                value="ro"
+                                class="switch-btn @(currentCulture == "ro" ? "active" : "")">
+                            RO
+                        </button>
+                        <div class="active-indicator 
+                            @(currentCulture == "en" ? "left" :
+                            currentCulture == "nl" ? "middle" :
+                            currentCulture == "ro" ? "right" : "")">
+                        </div>
                     </div>
                 </form>
             </div>
