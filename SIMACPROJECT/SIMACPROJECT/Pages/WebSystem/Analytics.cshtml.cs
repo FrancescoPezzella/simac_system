@@ -10,9 +10,9 @@ namespace SIMACPROJECT.Pages.WebSystem
         private readonly HttpClient _httpClient;
         private readonly IConfiguration _config;
         private readonly UserService _userService;
-        
+
         private readonly IStringLocalizer<AnalyticsModel> _localizer;
-        
+
         public string PageTitle;
         public string Header;
         public string ActivityTrend;
@@ -44,7 +44,7 @@ namespace SIMACPROJECT.Pages.WebSystem
             Disk = _localizer["Disk"];
             DisconnectedDevices = _localizer["DisconnectedDevices"];
             LastUpdated = _localizer["LastUpdated"];
-            
+
             var username = User.Identity?.Name;
 
             var role = await _userService.GetRoleFromUsernameAsync(username);
