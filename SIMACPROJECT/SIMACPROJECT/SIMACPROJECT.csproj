@@ -31,15 +31,55 @@
   </ItemGroup>
 	
   <ItemGroup>
+    <Compile Update="Resources\Pages\Account\LogInModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>LogInModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\Account\ProfileModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ProfileModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\Account\SignUpModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>SignUpModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\Account\VerifyModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>VerifyModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\IndexModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>IndexModel.resx</DependentUpon>
+    </Compile>
     <Compile Update="Resources\Pages\WebSystem\AnalyticsModel.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>AnalyticsModel.resx</DependentUpon>
     </Compile>
+    <Compile Update="Resources\Pages\WebSystem\HistoryModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>HistoryModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\WebSystem\NotificationModel.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>NotificationModel.resx</DependentUpon>
+    </Compile>
     <Compile Update="Resources\Pages\WebSystem\RolesModel.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>RolesModel.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Pages\WebSystem\Status.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Status.resx</DependentUpon>
     </Compile>
   </ItemGroup>
 	
@@ -54,7 +94,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\LogInModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>LogInModel.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\LogInModel.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -62,7 +102,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\SignUpModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>SignUpModel.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\SignUpModel.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -78,7 +118,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\ProfileModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>ProfileModel.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\ProfileModel.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -94,7 +134,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\HistoryModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>HistoryModel.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\HistoryModel.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -102,7 +142,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\NotificationModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>NotificationModel.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\NotificationModel.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -118,7 +158,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\Status.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>Status.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\WebSystem\Status.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -126,7 +166,7 @@
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\VerifyModel.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>IndexModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>VerifyModel.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Pages\Account\VerifyModel.nl.resx">
       <Generator>ResXFileCodeGenerator</Generator>
