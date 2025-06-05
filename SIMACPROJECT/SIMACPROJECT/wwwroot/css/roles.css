@@ -4,6 +4,10 @@
     }
 }
 
+.container-smaller {
+    max-width: 600px;
+}
+
 .form-control, .form-select, .btn-add {
     height: 40px;
 }

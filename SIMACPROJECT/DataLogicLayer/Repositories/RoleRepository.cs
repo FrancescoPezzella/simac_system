@@ -132,5 +132,18 @@ namespace DataAccessLayer.Repositories
                 return $"Error assigning role: {ex.Message}";
             }
         }
+
+        public async Task CreateRoleAsync(RoleModel roleDTO)
+        {
+            try
+            {
+                await _dbContext.Role.AddAsync(roleDTO);
+                await _dbContext.SaveChangesAsync();
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to create a new role", ex, isRecoverable: true);
+            }
+        }
     }
 }

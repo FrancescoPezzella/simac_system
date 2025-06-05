@@ -14,6 +14,12 @@ namespace SIMACPROJECT.Pages.WebSystem
         private PagePermissionService _permissionService;
         private readonly IStringLocalizer<RolesModel> _localizer;
 
+        [BindProperty(SupportsGet = true)] public string? Tab { get; set; } = "ManageRoles";
+
+        [BindProperty]
+        public RoleModel RoleDTO { get; set; }
+
+
         public List<RoleModel> AvailableRoles { get; private set; }
         public bool CanEditRoles { get; private set; }
 
@@ -100,21 +106,57 @@ namespace SIMACPROJECT.Pages.WebSystem
             return Page();
         }
 
-        public async Task<IActionResult> OnPost(string username, int roleId)
+        public async Task<IActionResult> OnPostAssignRole(string username, int roleId)
         {
             var (success, result) = await _roleService.AssignRoleToUserAsync(username, roleId);
 
             if (success == false)
             {
                 TempData["Error"] = result.ToString();
-                AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
             }
             else
             {
                 TempData["Success"] = result.ToString();
             }
 
-            return RedirectToPage();
+            // These are important to update all data without errors
+            AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
+            await OnGet();
+
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPostCreateRole()
+        {
+            var newRoleRequest = new RoleModel
+            {
+                Name = RoleDTO.Name,
+                Description = RoleDTO.Description,
+                StatusPageAccess = RoleDTO.StatusPageAccess,
+                RolesPageAccess = RoleDTO.RolesPageAccess,
+                HistoryPageAccess = RoleDTO.HistoryPageAccess,
+                AnalyticsPageAccess = RoleDTO.AnalyticsPageAccess,
+                NotificationsPageAccess = RoleDTO.NotificationsPageAccess,
+                EditRoles = RoleDTO.EditRoles,
+                SendEmails = RoleDTO.SendEmails
+            };
+
+            var result = await _roleService.CreateRoleAsync(newRoleRequest);
+
+            if (!result.Success)
+            {
+                TempData["Error"] = result.ErrorMessage;
+            }
+            else
+            {
+                TempData["Success"] = result.SuccessMessage;
+            }
+
+            // These are important to update all data without errors
+            AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
+            await OnGet();
+
+            return Page();
         }
 
         public async Task<IActionResult> OnPostDeleteUser(string username, int projectId)

@@ -9,5 +9,6 @@ namespace DataAccessLayer.Interfaces
         Task<RoleModel> GetRolePermissions(string role);
         Task<string> AssignRoleToUserQueryAsync(string username, int roleId, int projectId = 1);
         Task<string> RemoveRoleFromUserQueryAsync(string username, int projectId = 1);
+        Task CreateRoleAsync(RoleModel roleDTO);
     }
 }

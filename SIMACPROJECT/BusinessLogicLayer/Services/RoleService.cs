@@ -81,5 +81,25 @@ namespace BusinessLogicLayer.Services
 
             }
         }
+
+        public async Task<DefaultResult> CreateRoleAsync(RoleModel roleDTO)
+        {
+            var result = new DefaultResult();
+
+            try
+            {
+                await _roleRepository.CreateRoleAsync(roleDTO);
+
+                result.Success = true;
+                result.SuccessMessage = "A new role has been added to the universe!";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error creating a new role");
+                result.ErrorMessage = "Failed to create a new role.";
+            }
+
+            return result;
+        }
     }
 }

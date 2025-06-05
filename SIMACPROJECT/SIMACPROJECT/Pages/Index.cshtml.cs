@@ -11,6 +11,7 @@ namespace SIMACPROJECT.Pages
         private readonly PagePermissionService _permissionService;
         private readonly IStringLocalizer<IndexModel> _localizer;
 
+        public string FirstAvailablePage { get; set; }
         public bool HasRole { get; set; }
 
         public string PageTitle;
@@ -31,6 +32,26 @@ namespace SIMACPROJECT.Pages
             SubHeader = _localizer["SubHeader"];
             ButtonText = _localizer["ButtonText"];
 
+            await DetermineRole();
+
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPost()
+        {
+            await DetermineRole();
+
+            if (HasRole)
+            {
+                return RedirectToPage(FirstAvailablePage);
+            }
+
+            // Safety layer, shouldn't be accessible
+            return RedirectToPage("/Account/LogIn");
+        }
+
+        public async Task DetermineRole()
+        {
             var username = User.Identity?.Name;
 
             var resultTwo = await _permissionService.GetRolePermissionsAsync(username);
@@ -40,18 +61,28 @@ namespace SIMACPROJECT.Pages
                 HasRole = true;
             }
 
-            return Page();
+            if (resultTwo.HasStatusPageAccess)
+            {
+                FirstAvailablePage = "/WebSystem/Status";
+            }
+            else if (resultTwo.HasRolesPageAccess)
+            {
+                FirstAvailablePage = "/WebSystem/Roles";
+            }
+            else if (resultTwo.HasHistoryPageAccess)
+            {
+                FirstAvailablePage = "/WebSystem/History";
+            }
+            else if (resultTwo.HasAnalyticsPageAccess)
+            {
+                FirstAvailablePage = "/WebSystem/Analytics";
+            }
+            else if (resultTwo.HasNotificationsPageAccess)
+            {
+                FirstAvailablePage = "/WebSystem/Notifications";
+            }
         }
 
-        public async Task<IActionResult> OnPost()
-        {
-            if (HasRole)
-            {
-                return RedirectToPage("/WebSystem/Status");
-            }
-            // Safety layer, shouldn't be accessible
-            return RedirectToPage("/Account/LogIn");
-        }
         public IActionResult OnPostSetLanguage(string culture)
         {
             if (!string.IsNullOrEmpty(culture))

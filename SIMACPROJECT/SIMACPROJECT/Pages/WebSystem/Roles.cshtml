@@ -4,123 +4,237 @@
     ViewData["Title"] = @Model.PageTitle;
     Layout = "Shared/_LayoutSystem";
 }
-<h1 class="header mt-3 mb-4">@Model.Header</h1>
 
-@if (Model.CanEditRoles)
+<br />
+
+<!-- Tabs -->
+<ul class="nav nav-tabs mb-4">
+    <li class="nav-item">
+        <a class="nav-link @(Model.Tab == "ManageRoles" ? "active" : "")"
+            href="?tab=ManageRoles">
+            Manage Roles
+       </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.Tab != "ManageRoles" ? "active" : "")"
+            href="?tab=CreateNewRole">
+            Create New Role
+        </a>
+    </li>
+</ul>
+
+@if (Model.Tab == "ManageRoles")
 {
-    <!-- Add user form -->
-    <form method="post">
-        <div class="row g-2 align-items-start">
-            <div class="col-sm-3">
-                <input type="text" class="form-control px-3 w-100"
-                        name="username"
-                        placeholder="Add new user here..."
-                        style="border-color: black;">
+    <h1 class="header mt-3 mb-4">@Model.Header</h1>
+
+    @if (Model.CanEditRoles)
+    {
+        <!-- Add user form -->
+        <form method="post" asp-page-handler="AssignRole">
+            <div class="row g-2 align-items-start">
+                <div class="col-sm-3">
+                    <input type="text" class="form-control px-3 w-100"
+                    name="username"
+                    placeholder="Add new user here..."
+                    style="border-color: black;">
+                </div>
+                <div class="col-auto mb-3">
+                    <select class="form-select w-100"
+                    name="roleId"
+                    style="border-color: black;">
+                        <option value="" disabled selected>@Model.SelectRole</option>
+                        @foreach (var role in Model.AvailableRoles)
+                        {
+                            <option value="@role.Id">@role.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto mb-3 pe-5">
+                    <button type="submit" class="btn btn-add btn-outline-dark w-100">
+                        @Model.AddUser
+                    </button>
+                </div>
             </div>
-            <div class="col-auto mb-3">
-                <select class="form-select w-100"
-                        name="roleId"
-                        style="border-color: black;">
-                    <option value="" disabled selected>@Model.SelectRole</option>
-                    @foreach (var role in Model.AvailableRoles)
-                    {
-                        <option value="@role.Id">@role.Name</option>
-                    }
-                </select>
+        </form>
+    }
+
+    <!-- Display messages -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mt-2">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-2">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Column headers (hidden on mobile) -->
+    <div class="d-flex marker-class" style="background-color: #4a47e6; height: 50px; align-items: center;" data-header-for="userTable">
+        <div class="col-4 column-custom ps-3"
+        id="id01" onclick="sortTable('userTable', 0, 'id01')">
+            @Model.UserText
+        </div>
+        <div class="col-4 column-custom"
+        id="id02" onclick="sortTable('userTable', 1, 'id02')">
+            @Model.Project
+        </div>
+        <div class="col-3 column-custom"
+        id="id03" onclick="sortTable('userTable', 2, 'id03')">
+            @Model.Role
+        </div>
+        <div class="col-sm-1 ps-2"></div>
+    </div>
+
+    <div class="container-fluid mb-5" style="background-color: #f0eff6;">
+
+        <div id="userTable">
+            <!-- Users list -->
+            @foreach (var user in Model.AllUsersWithRoles)
+            {
+                <div class="row row-middle border-bottom py-2 javascript-marker">
+                    <div class="col-12 col-sm-4">
+                        <span class="d-inline d-sm-none mobile-title-text">@Model.UserTable</span> @user.Account.Username
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <span class="d-inline d-sm-none mobile-title-text">@Model.ProjectTable</span> "Default Project"
+                    </div>
+                    <div class="col-10 col-sm-3">
+                        <span class="d-inline d-sm-none mobile-title-text">@Model.RoleTable</span> @user.Role.Name
+                    </div>
+                    <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
+                        @if (Model.CanEditRoles && user.Role.EditRoles == false)
+                        {
+                            <div class="dropdown">
+                                <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-three-dots"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-custom">
+                                    <li>
+                                        <form method="post" asp-page-handler="AssignRole">
+                                            <input type="hidden" name="username" value="@user.Account.Username" />
+                                            <select name="roleId" class="form-select dropdown-item" onchange="this.form.submit()">
+                                                <option value="" disabled selected>@Model.ChangeRole</option>
+                                                @foreach (var role in Model.AvailableRoles)
+                                                {
+                                                    <option value="@role.Id">@role.Name</option>
+                                                }
+                                            </select>
+                                        </form>
+                                    </li>
+                                    <li>
+                                        <form method="post" asp-page-handler="DeleteUser">
+                                            <input type="hidden" name="username" value="@user.Account.Username" />
+                                            <input type="hidden" name="projectId" value="@user.Project_Id" />
+                                            <button type="submit" class="dropdown-item">@Model.RemoveUser</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="container container-smaller mt-4">
+        <div class="card shadow-sm">
+            <!-- Card Header -->
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">Create New Role</h2>
             </div>
-            <div class="col-auto mb-3 pe-5">
-                <button type="submit" class="btn btn-add btn-outline-dark w-100">
-                    @Model.AddUser
-                </button>
+
+            <!-- Card Body -->
+            <div class="card-body">
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                        @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                else if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                        @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <form method="post" asp-page-handler="CreateRole">
+                    <div class="form-group">
+                        <label class="form-label md-3">Role Name</label>
+                        <input type="text" class="form-control" asp-for="RoleDTO.Name" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label md-3">Short Description</label>
+                        <textarea class="form-control" rows="5" asp-for="RoleDTO.Description" required></textarea>
+                    </div>
+
+                    <label class="form-label md-3">
+                        Choose what permissions this role can have (for reference, Admin has all of these)
+                    </label>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="RoleDTO.StatusPageAccess" type="checkbox" id="statusPageAccess" />
+                            <label class="form-check-label" for="statusPageAccess">Status Page Access</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="RoleDTO.RolesPageAccess" type="checkbox" id="rolesPageAccess" />
+                            <label class="form-check-label" for="rolesPageAccess">Roles Page Access</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="RoleDTO.HistoryPageAccess" type="checkbox" id="historyPageAccess" />
+                            <label class="form-check-label" for="historyPageAccess">History Page Access</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="RoleDTO.AnalyticsPageAccess" type="checkbox" id="analyticsPageAccess" />
+                            <label class="form-check-label" for="analyticsPageAccess">Analytics Page Access</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="RoleDTO.NotificationsPageAccess" type="checkbox" id="notificationsPageAccess" />
+                            <label class="form-check-label" for="notificationsPageAccess">Notifications Page Access</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="RoleDTO.EditRoles" type="checkbox" id="editRoles" />
+                            <label class="form-check-label" for="editRoles">Can Edit and Add Roles</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" asp-for="RoleDTO.SendEmails" type="checkbox" id="sendEmails" />
+                            <label class="form-check-label" for="sendEmails">Can Send Emails</label>
+                        </div>
+                    </div>
+                
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">Create Role</button>
+                    </div>
+                </form>
             </div>
         </div>
-    </form>
-}
-
-<!-- Display messages -->
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show mt-2">
-        @TempData["Error"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show mt-2">
-        @TempData["Success"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-}
-
-<!-- Column headers (hidden on mobile) -->
-<div class="d-flex marker-class" style="background-color: #4a47e6; height: 50px; align-items: center;" data-header-for="userTable">
-    <div class="col-4 column-custom ps-3"
-        id="id01" onclick="sortTable('userTable', 0, 'id01')">
-        @Model.UserText
-    </div>
-    <div class="col-4 column-custom"
-        id="id02" onclick="sortTable('userTable', 1, 'id02')">
-        @Model.Project
-    </div>
-    <div class="col-3 column-custom"
-        id="id03" onclick="sortTable('userTable', 2, 'id03')">
-        @Model.Role
-    </div>
-    <div class="col-sm-1 ps-2"></div>
-</div>
-
-<div class="container-fluid mb-5" style="background-color: #f0eff6;">
-
-    <div id="userTable">
-        <!-- Users list -->
-        @foreach (var user in Model.AllUsersWithRoles)
-        {
-            <div class="row row-middle border-bottom py-2 javascript-marker">
-                <div class="col-12 col-sm-4">
-                    <span class="d-inline d-sm-none mobile-title-text">@Model.UserTable</span> @user.Account.Username
-                </div>
-                <div class="col-12 col-sm-4">
-                    <span class="d-inline d-sm-none mobile-title-text">@Model.ProjectTable</span> "Default Project"
-                </div>
-                <div class="col-10 col-sm-3">
-                    <span class="d-inline d-sm-none mobile-title-text">@Model.RoleTable</span> @user.Role.Name
-                </div>
-                <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
-                    @if (Model.CanEditRoles && user.Role.Name != "Administrator")
-                    {
-                        <div class="dropdown">
-                            <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-three-dots"></i>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-custom">
-                                <li>
-                                    <form method="post">
-                                        <input type="hidden" name="username" value="@user.Account.Username" />
-                                        <select name="roleId" class="form-select dropdown-item" onchange="this.form.submit()">
-                                            <option value="" disabled selected>@Model.ChangeRole</option>
-                                            @foreach (var role in Model.AvailableRoles)
-                                            {
-                                                <option value="@role.Id">@role.Name</option>
-                                            }
-                                        </select>
-                                    </form>
-                                </li>
-                                <li>
-                                    <form method="post" asp-page-handler="DeleteUser">
-                                        <input type="hidden" name="username" value="@user.Account.Username" />
-                                        <input type="hidden" name="projectId" value="@user.Project_Id" />
-                                        <button type="submit" class="dropdown-item">@Model.RemoveUser</button>
-                                    </form>
-                                </li>
-                            </ul>
-                        </div>
-                    }
-                </div>
-            </div>
-        }
-    </div>
-</div>
 
 @section RolesStyles {
     <link rel="stylesheet" href="~/css/roles.css" />

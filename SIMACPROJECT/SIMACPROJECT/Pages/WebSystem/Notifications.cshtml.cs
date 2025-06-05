@@ -103,7 +103,7 @@ namespace SIMACPROJECT.Pages.WebSystem
 
             var resultTwo = await _permissionService.GetRolePermissionsAsync(username);
 
-            if (!resultTwo.HasRolesPageAccess)
+            if (!resultTwo.HasNotificationsPageAccess)
             {
                 return RedirectToPage("/Index");
             }
