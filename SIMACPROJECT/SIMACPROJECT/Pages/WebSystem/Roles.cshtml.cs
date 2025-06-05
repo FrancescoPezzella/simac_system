@@ -156,6 +156,8 @@ namespace SIMACPROJECT.Pages.WebSystem
             AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
             await OnGet();
 
+            Tab = "StayOnTheSameGodDamnPage";
+
             return Page();
         }
 

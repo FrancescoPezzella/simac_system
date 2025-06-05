@@ -88,6 +88,14 @@ namespace BusinessLogicLayer.Services
 
             try
             {
+                bool roleExists = await _roleRepository.DoesRoleExistAsync(roleDTO.Name);
+
+                if (roleExists)
+                {
+                    result.ErrorMessage = "Role with given name already exists.";
+                    return result;
+                }
+
                 await _roleRepository.CreateRoleAsync(roleDTO);
 
                 result.Success = true;

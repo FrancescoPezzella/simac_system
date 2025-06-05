@@ -17,6 +17,25 @@ namespace DataAccessLayer.Repositories
             _dbContext = dbContext;
         }
 
+        public async Task<bool> DoesRoleExistAsync(string role)
+        {
+            try
+            {
+                var roleExists = await _dbContext.Role.AnyAsync(r => r.Name == role);
+
+                if (roleExists)
+                {
+                    return true;
+                }
+
+                return false;
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to check if role exists", ex, isRecoverable: true);
+            }
+        }
+
         public async Task<List<RoleModel>> GetAllRolesQueryAsync()
         {
             try

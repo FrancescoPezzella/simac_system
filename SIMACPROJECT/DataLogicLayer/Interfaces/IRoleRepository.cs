@@ -4,6 +4,7 @@ namespace DataAccessLayer.Interfaces
 {
     public interface IRoleRepository
     {
+        Task<bool> DoesRoleExistAsync(string role);
         Task<List<RoleModel>> GetAllRolesQueryAsync();
         Task<List<RoleManagerModel>> GetAllUsersWithRolesQueryAsync();
         Task<RoleModel> GetRolePermissions(string role);
