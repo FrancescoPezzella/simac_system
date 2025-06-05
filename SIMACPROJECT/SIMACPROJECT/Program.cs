@@ -47,7 +47,7 @@ builder.Services.AddScoped<HistoryService>();
 builder.Services.AddScoped<LogService>();
 builder.Services.AddScoped<ILogRepository, LogRepository>();
 // Roles
-builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
 builder.Services.AddScoped<RoleBasedNavService>();
