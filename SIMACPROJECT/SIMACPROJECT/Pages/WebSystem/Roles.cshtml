@@ -11,13 +11,13 @@
 <ul class="nav nav-tabs mb-4">
     <li class="nav-item">
         <a class="nav-link @(Model.Tab == "ManageRoles" ? "active" : "")"
-            href="?tab=ManageRoles">
+        href="?tab=ManageRoles">
             Manage Roles
-       </a>
+        </a>
     </li>
     <li class="nav-item">
         <a class="nav-link @(Model.Tab != "ManageRoles" ? "active" : "")"
-            href="?tab=CreateNewRole">
+        href="?tab=CreateNewRole">
             Create New Role
         </a>
     </li>
@@ -56,6 +56,12 @@
                 </div>
             </div>
         </form>
+    }
+    else
+    {
+        <div class="form-group">
+            <label class="form-label md-3">You don't have permissions to edit or change roles.</label>
+        </div>
     }
 
     <!-- Display messages -->
@@ -108,7 +114,7 @@
                         <span class="d-inline d-sm-none mobile-title-text">@Model.RoleTable</span> @user.Role.Name
                     </div>
                     <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
-                        @if (Model.CanEditRoles && user.Role.EditRoles == false)
+                        @if (Model.CanEditRoles && user.Role.Name != "Administrator")
                         {
                             <div class="dropdown">
                                 <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -226,10 +232,19 @@ else
                             <label class="form-check-label" for="sendEmails">Can Send Emails</label>
                         </div>
                     </div>
-                
-                    <div class="text-end">
-                        <button type="submit" class="btn btn-primary">Create Role</button>
-                    </div>
+
+                    @if (Model.CanEditRoles)
+                    {
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">Create Role</button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label class="form-label md-3">You don't have permissions to add new roles.</label>
+                        </div>
+                    }
                 </form>
             </div>
         </div>
