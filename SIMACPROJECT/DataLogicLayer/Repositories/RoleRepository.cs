@@ -1,7 +1,9 @@
 ﻿using DataAccessLayer.Data;
 using DataAccessLayer.Domain;
+using DataAccessLayer.Exceptions;
 using DataAccessLayer.Interfaces;
 using Microsoft.CodeAnalysis;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories
@@ -13,6 +15,19 @@ namespace DataAccessLayer.Repositories
         public RoleRepository(MyDbContext dbContext)
         {
             _dbContext = dbContext;
+        }
+
+        public async Task<List<RoleModel>> GetAllRolesQueryAsync()
+        {
+            try
+            {
+                return await _dbContext.Role
+                    .ToListAsync();
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to retrieve all roles", ex, isRecoverable: true);
+            }
         }
 
         public async Task<List<RoleManagerModel>> GetAllUsersWithRolesQueryAsync()
