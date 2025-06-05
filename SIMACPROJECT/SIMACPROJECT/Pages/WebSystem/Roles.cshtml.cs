@@ -1,4 +1,3 @@
-using BusinessLogicLayer.Interfaces;
 using BusinessLogicLayer.Services;
 using DataAccessLayer.Domain;
 using Microsoft.AspNetCore.Authorization;
@@ -14,10 +13,12 @@ namespace SIMACPROJECT.Pages.WebSystem
         private readonly UserService _userService;
         public string role { get; private set; }
 
-        private readonly IRoleService _roleService;
+        public List<RoleModel> AvailableRoles { get; private set; }
+
+        private readonly RoleService _roleService;
         private readonly IStringLocalizer<RolesModel> _localizer;
         public List<RoleManagerModel> AllUsersWithRoles { get; set; }
-        
+
         public string PageTitle;
         public string Header;
         public string SelectRole;
@@ -35,7 +36,7 @@ namespace SIMACPROJECT.Pages.WebSystem
         public string ChangeRole;
         public string RemoveUser;
 
-        public RolesModel(UserService userService, IRoleService roleService, IStringLocalizer<RolesModel> localizer)
+        public RolesModel(UserService userService, RoleService roleService, IStringLocalizer<RolesModel> localizer)
         {
             _userService = userService;
             _roleService = roleService;
@@ -60,9 +61,18 @@ namespace SIMACPROJECT.Pages.WebSystem
             RoleTable = _localizer["RoleTable"];
             ChangeRole = _localizer["ChangeRole"];
             RemoveUser = _localizer["RemoveUser"];
-            
+
             try
             {
+                var result = await _roleService.GetAllRolesAsync();
+
+                if (!result.Success)
+                {
+                    TempData["Success"] = result.ErrorMessage;
+                }
+
+                AvailableRoles = result.AllRoles;
+
                 AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
             }
             catch (Exception ex)

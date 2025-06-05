@@ -23,10 +23,10 @@
                         name="roleId"
                         style="border-color: black;">
                     <option value="" disabled selected>@Model.SelectRole</option>
-                    <option value="1">@Model.Admin</option>
-                    <option value="2">@Model.SimacAdmin</option>
-                    <option value="3">@Model.Dev</option>
-                    <option value="4">@Model.Reporter</option>
+                    @foreach (var role in Model.AvailableRoles)
+                    {
+                        <option value="@role.Id">@role.Name</option>
+                    }
                 </select>
             </div>
             <div class="col-auto mb-3 pe-5">
@@ -100,10 +100,10 @@
                                         <input type="hidden" name="username" value="@user.Account.Username" />
                                         <select name="roleId" class="form-select dropdown-item" onchange="this.form.submit()">
                                             <option value="" disabled selected>@Model.ChangeRole</option>
-                                            <option value="1">@Model.Admin</option>
-                                            <option value="2">@Model.SimacAdmin</option>
-                                            <option value="3">@Model.Dev</option>
-                                            <option value="4">@Model.Reporter</option>
+                                            @foreach (var role in Model.AvailableRoles)
+                                            {
+                                                <option value="@role.Id">@role.Name</option>
+                                            }
                                         </select>
                                     </form>
                                 </li>
