@@ -15,7 +15,7 @@ public class SignUpModel : PageModel
     public AddAccount AddNewUserRequest { get; set; } = default!;
     public SignUpService _accountService { get; set; }
     private readonly IStringLocalizer<SignUpModel> _localizer;
-    
+
     public string PageTitle;
     public string EnterDetails;
     public string Username;
@@ -52,6 +52,8 @@ public class SignUpModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
+        OnGet();
+
         if (!ModelState.IsValid)
         {
             TempData["Error"] = ModelState.Values
@@ -92,7 +94,7 @@ public class SignUpModel : PageModel
 
         return RedirectToPage("/Index");
     }
-    
+
     public IActionResult OnPostSetLanguage(string culture)
     {
         if (!string.IsNullOrEmpty(culture))

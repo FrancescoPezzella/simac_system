@@ -10,13 +10,19 @@ namespace SIMACPROJECT.Pages.WebSystem
     [Authorize]
     public class RolesModel : PageModel
     {
-        private readonly UserService _userService;
-        public string UserRole { get; private set; }
-        public List<RoleModel> AvailableRoles { get; private set; }
-
         private readonly RoleService _roleService;
-
+        private PagePermissionService _permissionService;
         private readonly IStringLocalizer<RolesModel> _localizer;
+
+        [BindProperty(SupportsGet = true)] public string? Tab { get; set; } = "ManageRoles";
+
+        [BindProperty]
+        public RoleModel RoleDTO { get; set; }
+
+
+        public List<RoleModel> AvailableRoles { get; private set; }
+        public bool CanEditRoles { get; private set; }
+
         public List<RoleManagerModel> AllUsersWithRoles { get; set; }
 
         public string PageTitle;
@@ -36,10 +42,12 @@ namespace SIMACPROJECT.Pages.WebSystem
         public string ChangeRole;
         public string RemoveUser;
 
-        public RolesModel(UserService userService, RoleService roleService, IStringLocalizer<RolesModel> localizer)
+        public RolesModel(RoleService roleService,
+            PagePermissionService permissionService,
+            IStringLocalizer<RolesModel> localizer)
         {
-            _userService = userService;
             _roleService = roleService;
+            _permissionService = permissionService;
             _localizer = localizer;
         }
 
@@ -62,6 +70,7 @@ namespace SIMACPROJECT.Pages.WebSystem
             ChangeRole = _localizer["ChangeRole"];
             RemoveUser = _localizer["RemoveUser"];
 
+            // Retrieve all ROLES from DB instead of hardcoded values
             var result = await _roleService.GetAllRolesAsync();
 
             if (!result.Success)
@@ -71,6 +80,20 @@ namespace SIMACPROJECT.Pages.WebSystem
 
             AvailableRoles = result.AllRoles;
 
+            // Role settings are now ALL set in DB and no longer hardcoded into FrontEnd
+            // This can now be scaled
+            var username = User.Identity?.Name;
+
+            var resultTwo = await _permissionService.GetRolePermissionsAsync(username);
+
+            if (!resultTwo.HasRolesPageAccess)
+            {
+                return RedirectToPage("/Index");
+            }
+
+            CanEditRoles = resultTwo.CanEditRoles;
+
+            // Old code
             try
             {
                 AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
@@ -80,34 +103,62 @@ namespace SIMACPROJECT.Pages.WebSystem
                 TempData["Error"] = $"Error (Are you connected to a Database?): {ex}";
             }
 
-            var username = User.Identity?.Name;
-
-            UserRole = await _userService.GetRoleFromUsernameAsync(username);
-
-            if (UserRole == "Administrator" || UserRole == "SimacAdministrator")
-            {
-                return Page();
-            }
-
-            return RedirectToPage("/Index");
-
+            return Page();
         }
 
-        public async Task<IActionResult> OnPost(string username, int roleId)
+        public async Task<IActionResult> OnPostAssignRole(string username, int roleId)
         {
             var (success, result) = await _roleService.AssignRoleToUserAsync(username, roleId);
 
             if (success == false)
             {
                 TempData["Error"] = result.ToString();
-                AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
             }
             else
             {
                 TempData["Success"] = result.ToString();
             }
 
-            return RedirectToPage();
+            // These are important to update all data without errors
+            AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
+            await OnGet();
+
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPostCreateRole()
+        {
+            var newRoleRequest = new RoleModel
+            {
+                Name = RoleDTO.Name,
+                Description = RoleDTO.Description,
+                StatusPageAccess = RoleDTO.StatusPageAccess,
+                RolesPageAccess = RoleDTO.RolesPageAccess,
+                HistoryPageAccess = RoleDTO.HistoryPageAccess,
+                AnalyticsPageAccess = RoleDTO.AnalyticsPageAccess,
+                NotificationsPageAccess = RoleDTO.NotificationsPageAccess,
+                EditRoles = RoleDTO.EditRoles,
+                SendEmails = RoleDTO.SendEmails
+            };
+
+            var result = await _roleService.CreateRoleAsync(newRoleRequest);
+
+            if (!result.Success)
+            {
+                TempData["Error"] = result.ErrorMessage;
+            }
+            else
+            {
+                TempData["Success"] = result.SuccessMessage;
+            }
+
+            // These are important to update all data without errors
+            AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
+            await OnGet();
+
+            Tab = "StayOnTheSameGodDamnPage";
+
+            return Page();
         }
 
         public async Task<IActionResult> OnPostDeleteUser(string username, int projectId)

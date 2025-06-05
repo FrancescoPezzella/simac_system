@@ -52,10 +52,21 @@ namespace DataAccessLayer.Repositories
 
         public async Task DeleteUserByUsernameAsync(string username)
         {
-            var user = await _context.Account.FirstOrDefaultAsync(u => u.Username.Equals(username));
+            var user = await _context.Account
+                .FirstOrDefaultAsync(u => u.Username.Equals(username));
+
             if (user != null)
             {
+                var roleManager = await _context.RoleManager
+                    .Where(rm => rm.User_Id == user.Id)
+                    .ToListAsync();
+
+                // Remove the role selected to avoid Foreign Key conflict
+                _context.RoleManager.RemoveRange(roleManager);
+
+                // Remove user
                 _context.Account.Remove(user);
+
                 await _context.SaveChangesAsync();
             }
         }

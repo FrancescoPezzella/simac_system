@@ -1,69 +1,45 @@
 ﻿@using BusinessLogicLayer.Services;
-@inject RoleBasedNavService RoleViewService
+@inject PagePermissionService RoleViewService
 @{
-    var userRoles = await RoleViewService.GetUserRoles();
+    var userPermissions = await RoleViewService.GetRolePermissionsAsync(User.Identity.Name);
 }
 
 <div class="bottom-nav"> 
-     <nav class="nav-container"> 
-        @if (userRoles.Contains("Reporter")) 
-         { 
-             <button class="nav-button" onclick="switchTab(0)"> 
-                 <i class="ri-dashboard-line"></i> 
-                 <span>Status</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(2)"> 
-                 <i class="ri-history-line"></i> 
-                 <span>History</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(3)"> 
-                 <i class="ri-bar-chart-line"></i> 
-                 <span>Analytics</span> 
-             </button> 
-         } 
-        
-         @if (userRoles.Contains("Developer")) 
-         { 
-             <button class="nav-button" onclick="switchTab(0)"> 
-                 <i class="ri-dashboard-line"></i> 
-                 <span>Status</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(2)"> 
-                 <i class="ri-history-line"></i> 
-                 <span>History</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(3)"> 
-                 <i class="ri-bar-chart-line"></i> 
-                 <span>Analytics</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(4)"> 
-                 <i class="ri-bar-chart-line"></i> 
-                 <span>Notifications</span> 
-             </button> 
-         }
-
-        @if (userRoles.Contains("Administrator") || userRoles.Contains("SimacAdministrator"))
-        { 
-             <button class="nav-button" onclick="switchTab(0)"> 
-                 <i class="ri-dashboard-line"></i> 
-                 <span>Status</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(1)">
-                 <i class="ri-user-settings-line"></i> 
-                 <span>Roles</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(2)"> 
-                <i class="ri-history-line"></i> 
-                 <span>History</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(3)"> 
-                 <i class="ri-bar-chart-line"></i> 
-                 <span>Analytics</span> 
-             </button> 
-             <button class="nav-button" onclick="switchTab(4)"> 
-                 <i class="ri-bar-chart-line"></i> 
-                 <span>Notifications</span> 
-             </button> 
-         }
+     <nav class="nav-container">
+		@if (userPermissions.HasStatusPageAccess)
+		{
+            <button class="nav-button" onclick="switchTab(0)">
+                <i class="ri-dashboard-line"></i>
+                <span>Status</span>
+            </button>
+        }
+        @if (userPermissions.HasRolesPageAccess)
+        {
+            <button class="nav-button" onclick="switchTab(1)">
+                <i class="ri-user-settings-line"></i>
+                <span>Roles</span>
+            </button>
+        }
+        @if (userPermissions.HasHistoryPageAccess)
+        {
+            <button class="nav-button" onclick="switchTab(2)">
+                <i class="ri-history-line"></i>
+                <span>History</span>
+            </button>
+        }
+        @if (userPermissions.HasAnalyticsPageAccess)
+        {
+            <button class="nav-button" onclick="switchTab(3)">
+                <i class="ri-bar-chart-line"></i>
+                <span>Analytics</span>
+            </button>
+        }
+        @if (userPermissions.HasNotificationsPageAccess)
+        {
+            <button class="nav-button" onclick="switchTab(4)">
+                <i class="ri-bar-chart-line"></i>
+                <span>Notifications</span>
+            </button>
+        }
     </nav> 
  </div>

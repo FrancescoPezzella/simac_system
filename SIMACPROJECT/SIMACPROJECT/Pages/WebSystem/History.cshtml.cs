@@ -10,14 +10,14 @@ namespace SIMACPROJECT.Pages.WebSystem
     {
         private readonly HistoryService _historyService;
         private readonly LogService _logService;
-        private readonly UserService _userService;
-        
+        private PagePermissionService _permissionService;
+
         private readonly IStringLocalizer<HistoryModel> _localizer;
 
         public List<LogModel> Logs { get; set; } = new();
         public string FilterTime { get; set; }
         public string FilterActivity { get; set; }
-        
+
         public string PageTitle;
         public string Header;
         public string FilterByTime;
@@ -28,11 +28,12 @@ namespace SIMACPROJECT.Pages.WebSystem
         public string Time;
 
         public HistoryModel(
-            HistoryService historyService, LogService logService, UserService userService, IStringLocalizer<HistoryModel> localizer)
+            HistoryService historyService, LogService logService,
+            PagePermissionService permissionService, IStringLocalizer<HistoryModel> localizer)
         {
             _historyService = historyService;
             _logService = logService;
-            _userService = userService;
+            _permissionService = permissionService;
             _localizer = localizer;
         }
 
@@ -46,11 +47,13 @@ namespace SIMACPROJECT.Pages.WebSystem
             Activity = _localizer["Activity"];
             UserText = _localizer["UserText"];
             Time = _localizer["Time"];
-            
-            var username = User.Identity?.Name;
-            var role = await _userService.GetRoleFromUsernameAsync(username);
 
-            if (string.IsNullOrEmpty(role))
+            // Role permission feature
+            var username = User.Identity?.Name;
+
+            var resultTwo = await _permissionService.GetRolePermissionsAsync(username);
+
+            if (!resultTwo.HasHistoryPageAccess)
             {
                 return RedirectToPage("/Index");
             }

@@ -35,6 +35,8 @@ builder.Services.AddHttpClient();
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddControllers();
 builder.Services.AddStubApiClients(configuration);
+// All
+builder.Services.AddScoped<PagePermissionService>();
 // Services
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
@@ -49,8 +51,6 @@ builder.Services.AddScoped<ILogRepository, LogRepository>();
 // Roles
 builder.Services.AddScoped<RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
-builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
-builder.Services.AddScoped<RoleBasedNavService>();
 // Sign Up
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();

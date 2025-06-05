@@ -10,9 +10,10 @@ namespace SIMACPROJECT.Pages.WebSystem
     public class Status : PageModel
     {
         private readonly ISystemMetricsProvider _metrics;
-        private readonly UserService _userService;
+        private UserService _userService;
+        private PagePermissionService _permissionService;
         private readonly DeviceStatusService _deviceService;
-        
+
         private readonly IStringLocalizer<Status> _localizer;
 
         public List<SystemStatusCardViewModel> StatusCards { get; set; } = new();
@@ -23,7 +24,7 @@ namespace SIMACPROJECT.Pages.WebSystem
         [BindProperty(SupportsGet = true)] public string? DeviceFilter { get; set; }
 
         public int SystemRefreshSpeed { get; private set; } = -1;
-        
+
         public string PageTitle;
         public string SystemCategory;
         public string DevicesCategory;
@@ -49,11 +50,13 @@ namespace SIMACPROJECT.Pages.WebSystem
         public Status(
             ISystemMetricsProvider metrics,
             UserService userService,
+            PagePermissionService permissionService,
             DeviceStatusService deviceService,
             IStringLocalizer<Status> localizer)
         {
             _metrics = metrics;
             _userService = userService;
+            _permissionService = permissionService;
             _deviceService = deviceService;
             _localizer = localizer;
         }
@@ -81,10 +84,16 @@ namespace SIMACPROJECT.Pages.WebSystem
             Details = _localizer["Details"];
             Warning = _localizer["Warning"];
             OK = _localizer["OK"];
-            
+
+            // Role permission feature
             var username = User.Identity?.Name;
-            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(await _userService.GetRoleFromUsernameAsync(username)))
+
+            var resultTwo = await _permissionService.GetRolePermissionsAsync(username);
+
+            if (!resultTwo.HasStatusPageAccess)
+            {
                 return RedirectToPage("/Index");
+            }
 
             StatusCards = await LoadSystemMetricsAsync();
             DeviceCards = await _deviceService.GetDeviceStatusesAsync();

@@ -17,9 +17,9 @@ public class LogInModel : PageModel
     private readonly MyDbContext _dbContext;
     private readonly UserService _userService;
     private readonly EmailService _emailService;
-    
+
     private readonly IStringLocalizer<LogInModel> _localizer;
-    
+
     public string PageTitle;
     public string EnterDetails;
     public string Username;
@@ -50,6 +50,8 @@ public class LogInModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
+        OnGet();
+
         if (!ModelState.IsValid)
         {
             return Page();
@@ -98,9 +100,8 @@ public class LogInModel : PageModel
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
 
         return RedirectToPage("/WebSystem/Status");
-
     }
-    
+
     public IActionResult OnPostSetLanguage(string culture)
     {
         if (!string.IsNullOrEmpty(culture))

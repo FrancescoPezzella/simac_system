@@ -16,11 +16,6 @@ namespace BusinessLogicLayer.Services
             _logger = logger;
         }
 
-        public async Task<List<RoleManagerModel>> GetAllUsersWithRolesAsync()
-        {
-            return await _roleRepository.GetAllUsersWithRolesQueryAsync();
-        }
-
         public async Task<RolesResult> GetAllRolesAsync()
         {
             var result = new RolesResult();
@@ -38,6 +33,11 @@ namespace BusinessLogicLayer.Services
             }
 
             return result;
+        }
+
+        public async Task<List<RoleManagerModel>> GetAllUsersWithRolesAsync()
+        {
+            return await _roleRepository.GetAllUsersWithRolesQueryAsync();
         }
 
         public async Task<(bool Success, string Message)> AssignRoleToUserAsync(string username, int roleId)
@@ -80,6 +80,34 @@ namespace BusinessLogicLayer.Services
                 return $"An error occurred: {ex.Message}";
 
             }
+        }
+
+        public async Task<DefaultResult> CreateRoleAsync(RoleModel roleDTO)
+        {
+            var result = new DefaultResult();
+
+            try
+            {
+                bool roleExists = await _roleRepository.DoesRoleExistAsync(roleDTO.Name);
+
+                if (roleExists)
+                {
+                    result.ErrorMessage = "Role with given name already exists.";
+                    return result;
+                }
+
+                await _roleRepository.CreateRoleAsync(roleDTO);
+
+                result.Success = true;
+                result.SuccessMessage = "A new role has been added to the universe!";
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error creating a new role");
+                result.ErrorMessage = "Failed to create a new role.";
+            }
+
+            return result;
         }
     }
 }
