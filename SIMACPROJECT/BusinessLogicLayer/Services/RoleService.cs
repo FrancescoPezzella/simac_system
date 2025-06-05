@@ -16,11 +16,6 @@ namespace BusinessLogicLayer.Services
             _logger = logger;
         }
 
-        public async Task<List<RoleManagerModel>> GetAllUsersWithRolesAsync()
-        {
-            return await _roleRepository.GetAllUsersWithRolesQueryAsync();
-        }
-
         public async Task<RolesResult> GetAllRolesAsync()
         {
             var result = new RolesResult();
@@ -38,6 +33,11 @@ namespace BusinessLogicLayer.Services
             }
 
             return result;
+        }
+
+        public async Task<List<RoleManagerModel>> GetAllUsersWithRolesAsync()
+        {
+            return await _roleRepository.GetAllUsersWithRolesQueryAsync();
         }
 
         public async Task<(bool Success, string Message)> AssignRoleToUserAsync(string username, int roleId)

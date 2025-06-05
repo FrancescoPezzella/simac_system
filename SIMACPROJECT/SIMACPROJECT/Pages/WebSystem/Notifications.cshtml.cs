@@ -14,10 +14,11 @@ namespace SIMACPROJECT.Pages.WebSystem
         private readonly DatabaseService _databaseService;
         private readonly EmailService _emailService;
         private readonly UserService _userService;
-        
+        private PagePermissionService _permissionService;
+
         private readonly IStringLocalizer<NotificationModel> _localizer;
 
-        public string role { get; private set; }
+        public bool CanSendEmails { get; private set; }
         public int UserCount { get; private set; }
 
         [TempData]
@@ -44,7 +45,7 @@ namespace SIMACPROJECT.Pages.WebSystem
         public List<string> AllRoles { get; private set; }
 
         public List<RoleManagerModel> UsersWithRoles { get; private set; }
-        
+
         public string PageTitle;
         public string Header;
         public string ComposeEmail;
@@ -61,11 +62,15 @@ namespace SIMACPROJECT.Pages.WebSystem
         public string SendEmailToSelectedUsers;
 
 
-        public NotificationModel(DatabaseService db, EmailService es, UserService userService, IStringLocalizer<NotificationModel> localizer)
+        public NotificationModel(
+            DatabaseService db, EmailService es,
+            UserService userService, PagePermissionService permissionService,
+            IStringLocalizer<NotificationModel> localizer)
         {
             _databaseService = db;
             _emailService = es;
             _userService = userService;
+            _permissionService = permissionService;
             _localizer = localizer;
         }
 
@@ -85,28 +90,27 @@ namespace SIMACPROJECT.Pages.WebSystem
             FilterRoles = _localizer["FilterRoles"];
             Sorting = _localizer["Sorting"];
             SendEmailToSelectedUsers = _localizer["SendEmailToSelectedUsers"];
-            
-            
+
+
             var emails = await _databaseService.GetAllUserEmailsAsync();
             UserCount = emails.Count;
             Usernames = await _databaseService.GetAllUsernamesAsync();
             AllRoles = await _databaseService.GetAllRoleNamesAsync();
             UsersWithRoles = await _databaseService.GetAllUsernamesWithRolesAsync();
 
+            // Role permission feature
             var username = User.Identity?.Name;
 
-            role = await _userService.GetRoleFromUsernameAsync(username);
-            if (string.IsNullOrEmpty(role))
+            var resultTwo = await _permissionService.GetRolePermissionsAsync(username);
+
+            if (!resultTwo.HasRolesPageAccess)
             {
                 return RedirectToPage("/Index");
             }
 
-            if (role == "Administrator" || role == "Developer" || role == "SimacAdministrator")
-            {
-                return Page();
-            }
+            CanSendEmails = resultTwo.CanSendEmails;
 
-            return RedirectToPage("/Index");
+            return Page();
         }
 
         public async Task<IActionResult> OnPostAsync()

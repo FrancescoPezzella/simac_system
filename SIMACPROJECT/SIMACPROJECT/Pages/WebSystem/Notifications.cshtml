@@ -54,7 +54,7 @@
                     </div>
                 }
 
-                @if (Model.role == "Administrator" || Model.role == "Developer")
+                @if (Model.CanSendEmails)
                 {
                     <div class="form-check mb-3">
                         <!-- checkbox to select all users -->

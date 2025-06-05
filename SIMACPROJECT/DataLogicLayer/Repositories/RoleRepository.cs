@@ -32,10 +32,30 @@ namespace DataAccessLayer.Repositories
 
         public async Task<List<RoleManagerModel>> GetAllUsersWithRolesQueryAsync()
         {
-            return await _dbContext.RoleManager
-                .Include(rm => rm.Account)
-                .Include(rm => rm.Role)
-                .ToListAsync();
+            try
+            {
+                return await _dbContext.RoleManager
+                    .Include(rm => rm.Account)
+                    .Include(rm => rm.Role)
+                    .ToListAsync();
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to retrieve all roles assigned to users", ex, isRecoverable: true);
+            }
+        }
+
+        public async Task<RoleModel> GetRolePermissions(string role)
+        {
+            try
+            {
+                return await _dbContext.Role
+                    .FirstOrDefaultAsync(r => r.Name == role);
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to retrieve the permissions assigned to a role", ex, isRecoverable: true);
+            }
         }
 
         public async Task<string> AssignRoleToUserQueryAsync(string username, int roleId, int projectId = 1)

@@ -9,8 +9,8 @@ namespace SIMACPROJECT.Pages.WebSystem
     {
         private readonly HttpClient _httpClient;
         private readonly IConfiguration _config;
-        private readonly UserService _userService;
 
+        private PagePermissionService _permissionService;
         private readonly IStringLocalizer<AnalyticsModel> _localizer;
 
         public string PageTitle;
@@ -24,11 +24,12 @@ namespace SIMACPROJECT.Pages.WebSystem
         public string DisconnectedDevices;
         public string LastUpdated;
 
-        public AnalyticsModel(HttpClient httpClient, IConfiguration config, UserService userService, IStringLocalizer<AnalyticsModel> localizer)
+        public AnalyticsModel(HttpClient httpClient, IConfiguration config,
+            PagePermissionService permissionService, IStringLocalizer<AnalyticsModel> localizer)
         {
             _httpClient = httpClient;
             _config = config;
-            _userService = userService;
+            _permissionService = permissionService;
             _localizer = localizer;
         }
 
@@ -45,10 +46,12 @@ namespace SIMACPROJECT.Pages.WebSystem
             DisconnectedDevices = _localizer["DisconnectedDevices"];
             LastUpdated = _localizer["LastUpdated"];
 
+            // Role permission feature
             var username = User.Identity?.Name;
 
-            var role = await _userService.GetRoleFromUsernameAsync(username);
-            if (string.IsNullOrEmpty(role))
+            var resultTwo = await _permissionService.GetRolePermissionsAsync(username);
+
+            if (!resultTwo.HasAnalyticsPageAccess)
             {
                 return RedirectToPage("/Index");
             }

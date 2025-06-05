@@ -4,10 +4,9 @@
     ViewData["Title"] = @Model.PageTitle;
     Layout = "Shared/_LayoutSystem";
 }
-
 <h1 class="header mt-3 mb-4">@Model.Header</h1>
 
-@if (Model.UserRole == "Administrator")
+@if (Model.CanEditRoles)
 {
     <!-- Add user form -->
     <form method="post">
@@ -88,7 +87,7 @@
                     <span class="d-inline d-sm-none mobile-title-text">@Model.RoleTable</span> @user.Role.Name
                 </div>
                 <div class="col-2 col-sm-1 d-inline justify-content-end align-items-start">
-                    @if (Model.UserRole == "Administrator" && user.Role.Name != "Administrator")
+                    @if (Model.CanEditRoles && user.Role.Name != "Administrator")
                     {
                         <div class="dropdown">
                             <button class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
