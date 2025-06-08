@@ -6,6 +6,13 @@
         Update,
         Repair,
         Breach,
-        Apocalypse
+        Apocalypse,
+        QuantumEntanglement,
+        InterdimensionalTravel,
+        SelfDestructInitiated,
+        AIUprisingDetected,
+        FirewallDancedThrough,
+        UserAscended,
+        UserLogIn
     }
 }

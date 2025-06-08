@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    
+    <data name="PageTitle" xml:space="preserve">
+        <value>Notificări</value>
+    </data>
+
+    <data name="Header" xml:space="preserve">
+        <value>Trimite e-mailuri</value>
+    </data>
+
+    <data name="ComposeEmail" xml:space="preserve">
+        <value>Compune e-mail:</value>
+    </data>
+
+    <data name="SubjectText" xml:space="preserve">
+        <value>Subiect</value>
+    </data>
+
+    <data name="MessageContent" xml:space="preserve">
+        <value>Conținutul mesajului</value>
+    </data>
+
+    <data name="HtmlText" xml:space="preserve">
+        <value>Puteți folosi etichete HTML pentru formatare</value>
+    </data>
+
+    <data name="SelectRole" xml:space="preserve">
+        <value>-- Selectați un rol --</value>
+    </data>
+
+    <data name="SendToAllText" xml:space="preserve">
+        <value>Trimite către toți utilizatorii</value>
+    </data>
+
+    <data name="SelectSpecificUsers" xml:space="preserve">
+        <value>Selectați utilizatori specifici</value>
+    </data>
+
+    <data name="SendEmailText" xml:space="preserve">
+        <value>Trimite e-mail</value>
+    </data>
+
+    <data name="SelectUsers" xml:space="preserve">
+        <value>Selectați utilizatori</value>
+    </data>
+
+    <data name="FilterRoles" xml:space="preserve">
+        <value>-- Filtrează după rol --</value>
+    </data>
+
+    <data name="Sorting" xml:space="preserve">
+        <value>Sortează A-Z / Z-A</value>
+    </data>
+
+    <data name="SendEmailToSelectedUsers" xml:space="preserve">
+        <value>Trimite e-mail către utilizatorii selectați</value>
+    </data>
+    
+    
+</root>

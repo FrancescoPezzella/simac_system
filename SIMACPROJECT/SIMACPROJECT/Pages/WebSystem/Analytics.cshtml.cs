@@ -1,6 +1,7 @@
 using BusinessLogicLayer.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
 
 namespace SIMACPROJECT.Pages.WebSystem
 {
@@ -8,21 +9,49 @@ namespace SIMACPROJECT.Pages.WebSystem
     {
         private readonly HttpClient _httpClient;
         private readonly IConfiguration _config;
-        private readonly UserService _userService;
 
-        public AnalyticsModel(HttpClient httpClient, IConfiguration config, UserService userService)
+        private PagePermissionService _permissionService;
+        private readonly IStringLocalizer<AnalyticsModel> _localizer;
+
+        public string PageTitle;
+        public string Header;
+        public string ActivityTrend;
+        public string Metric;
+        public string GPUUsage;
+        public string MemoryUsage;
+        public string Temperature;
+        public string Disk;
+        public string DisconnectedDevices;
+        public string LastUpdated;
+
+        public AnalyticsModel(HttpClient httpClient, IConfiguration config,
+            PagePermissionService permissionService, IStringLocalizer<AnalyticsModel> localizer)
         {
             _httpClient = httpClient;
             _config = config;
-            _userService = userService;
+            _permissionService = permissionService;
+            _localizer = localizer;
         }
 
         public async Task<IActionResult> OnGet()
         {
+            PageTitle = _localizer["PageTitle"];
+            Header = _localizer["Header"];
+            ActivityTrend = _localizer["ActivityTrend"];
+            Metric = _localizer["Metric"];
+            GPUUsage = _localizer["GPUUsage"];
+            MemoryUsage = _localizer["MemoryUsage"];
+            Temperature = _localizer["Temperature"];
+            Disk = _localizer["Disk"];
+            DisconnectedDevices = _localizer["DisconnectedDevices"];
+            LastUpdated = _localizer["LastUpdated"];
+
+            // Role permission feature
             var username = User.Identity?.Name;
 
-            var role = await _userService.GetRoleFromUsernameAsync(username);
-            if (string.IsNullOrEmpty(role))
+            var resultTwo = await _permissionService.GetRolePermissionsAsync(username);
+
+            if (!resultTwo.HasAnalyticsPageAccess)
             {
                 return RedirectToPage("/Index");
             }

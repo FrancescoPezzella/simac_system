@@ -4,16 +4,23 @@ using BusinessLogicLayer.Services.EmailServices;
 using DataAccessLayer.Data;
 using DataAccessLayer.Interfaces;
 using DataAccessLayer.Repositories;
-using DiplomacyBoardgame.ProgramExtensions;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using SIMACPROJECT.BackgroundServices;
 using SIMACPROJECT.Middleware;
 using SIMACPROJECT.ServiceRegistrations;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var supportedCultures = new[] { "en", "nl", "ro" };
+var localizationOptions = new RequestLocalizationOptions()
+    .SetDefaultCulture("en")
+    .AddSupportedCultures(supportedCultures)
+    .AddSupportedUICultures(supportedCultures);
+
+localizationOptions.RequestCultureProviders.Insert(0, new CookieRequestCultureProvider());
 
 var configuration = builder.Configuration;
 
@@ -24,12 +31,12 @@ builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MyDbContext")));
 
 // Localization
-builder.Services.AddCustomLocalization();
-
-// API stubbing
 builder.Services.AddHttpClient();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddControllers();
 builder.Services.AddStubApiClients(configuration);
+// All
+builder.Services.AddScoped<PagePermissionService>();
 // Services
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DatabaseService>();
@@ -42,10 +49,8 @@ builder.Services.AddScoped<HistoryService>();
 builder.Services.AddScoped<LogService>();
 builder.Services.AddScoped<ILogRepository, LogRepository>();
 // Roles
-builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<RoleService>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
-builder.Services.AddScoped<IUserRoleRepository, UserRoleRepository>();
-builder.Services.AddScoped<RoleBasedNavService>();
 // Sign Up
 builder.Services.AddScoped<SignUpService>();
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
@@ -78,8 +83,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 var app = builder.Build();
 
 // ===== Middleware Pipeline =====
-var locOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>();
-app.UseRequestLocalization(locOptions.Value);
+app.UseRequestLocalization(localizationOptions);
 
 if (!app.Environment.IsDevelopment())
 {

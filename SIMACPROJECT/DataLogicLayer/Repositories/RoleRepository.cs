@@ -1,7 +1,9 @@
 ﻿using DataAccessLayer.Data;
 using DataAccessLayer.Domain;
+using DataAccessLayer.Exceptions;
 using DataAccessLayer.Interfaces;
 using Microsoft.CodeAnalysis;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories
@@ -15,12 +17,64 @@ namespace DataAccessLayer.Repositories
             _dbContext = dbContext;
         }
 
+        public async Task<bool> DoesRoleExistAsync(string role)
+        {
+            try
+            {
+                var roleExists = await _dbContext.Role.AnyAsync(r => r.Name == role);
+
+                if (roleExists)
+                {
+                    return true;
+                }
+
+                return false;
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to check if role exists", ex, isRecoverable: true);
+            }
+        }
+
+        public async Task<List<RoleModel>> GetAllRolesQueryAsync()
+        {
+            try
+            {
+                return await _dbContext.Role
+                    .ToListAsync();
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to retrieve all roles", ex, isRecoverable: true);
+            }
+        }
+
         public async Task<List<RoleManagerModel>> GetAllUsersWithRolesQueryAsync()
         {
-            return await _dbContext.RoleManager
-                .Include(rm => rm.Account)
-                .Include(rm => rm.Role)
-                .ToListAsync();
+            try
+            {
+                return await _dbContext.RoleManager
+                    .Include(rm => rm.Account)
+                    .Include(rm => rm.Role)
+                    .ToListAsync();
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to retrieve all roles assigned to users", ex, isRecoverable: true);
+            }
+        }
+
+        public async Task<RoleModel> GetRolePermissions(string role)
+        {
+            try
+            {
+                return await _dbContext.Role
+                    .FirstOrDefaultAsync(r => r.Name == role);
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to retrieve the permissions assigned to a role", ex, isRecoverable: true);
+            }
         }
 
         public async Task<string> AssignRoleToUserQueryAsync(string username, int roleId, int projectId = 1)
@@ -95,6 +149,19 @@ namespace DataAccessLayer.Repositories
             catch (Exception ex)
             {
                 return $"Error assigning role: {ex.Message}";
+            }
+        }
+
+        public async Task CreateRoleAsync(RoleModel roleDTO)
+        {
+            try
+            {
+                await _dbContext.Role.AddAsync(roleDTO);
+                await _dbContext.SaveChangesAsync();
+            }
+            catch (SqlException ex)
+            {
+                throw new RepositoryException("Failed to create a new role", ex, isRecoverable: true);
             }
         }
     }

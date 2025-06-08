@@ -41,14 +41,18 @@ public class LogRepository : ILogRepository
 
     public async Task<LogModel> GenerateRandomLogAsync()
     {
-        var logActivities = Enum.GetValues(typeof(LogActivities));
+        // Ignore UserLogIn enum value basically
+        var logActivities = Enum.GetValues(typeof(LogActivities))
+            .Cast<LogActivities>()
+            .Where(e => e != LogActivities.UserLogIn)
+            .ToArray();
         var randomActivity = (LogActivities)logActivities.GetValue(_random.Next(logActivities.Length));
 
         var log = new LogModel
         {
             Action = randomActivity.ToString(),
             LogTime = DateTime.Now,
-            Account_Id = _random.Next(1, 100) // Random user ID between 1-100
+            Account_Id = _random.Next(1, 1000) // Random user ID between 1-1000
         };
 
         _dbContext.Log.Add(log);

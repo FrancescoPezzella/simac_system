@@ -1,23 +1,23 @@
 ﻿@page
 @model SIMACPROJECT.Pages.WebSystem.HistoryModel
 @{
-    ViewData["Title"] = "History";
+    ViewData["Title"] = @Model.PageTitle;
     Layout = "Shared/_LayoutSystem";
 }
 
-<h1 class="header mt-3 mb-4">History</h1>
+<h1 class="header mt-3 mb-4">@Model.Header</h1>
 
 <!-- Filter Section -->
 <form method="get" class="row g-2 align-items-end">
     <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-        <label for="time" class="form-label">Filter by Time:</label>
+        <label for="time" class="form-label">@Model.FilterByTime</label>
         <input type="date" id="time" name="time" class="form-control" value="@Model.FilterTime">
     </div>
 
     <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-        <label for="activity" class="form-label">Filter by Activity:</label>
+        <label for="activity" class="form-label">@Model.FilterByActivity</label>
         <select id="activity" name="activity" class="form-control" asp-for="FilterActivity">
-            <option value="">All</option>
+            <option value="All">All</option>
             @foreach (var activity in Enum.GetValues(typeof(DataAccessLayer.Enums.LogActivities)))
             {
                 <option value="@activity">@activity</option>
@@ -27,7 +27,7 @@
 
     <div class="col-3 col-sm-1">
         <label for="invisible" class="form-label invisible d-none d-sm-block">Text</label>
-        <button type="submit" class="btn btn-primary">Filter</button>
+        <button type="submit" class="btn btn-primary">@Model.FilterButton</button>
     </div>
 </form>
 
@@ -36,13 +36,13 @@
     <!-- Column headers -->
     <div class="row border column-header fw-bold marker-class" data-header-for="historyTable">
         <div class="col-5 column-custom border-end" id="id04" onclick="sortTable('historyTable', 0, 'id04')">
-            Activity
+            @Model.Activity
         </div>
         <div class="col-3 column-custom border-end" id="id05" onclick="sortTable('historyTable', 1, 'id05')">
-            User
+            @Model.UserText
         </div>
         <div class="col-4 column-custom" id="id06" onclick="sortTable('historyTable', 2, 'id06')">
-            Time
+            @Model.Time
         </div>
     </div>
     <div id="historyTable">

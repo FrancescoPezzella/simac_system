@@ -37,8 +37,8 @@ namespace BusinessLogicLayer.Services
             {
                 try
                 {
-                    // Wait random time between 1-5 minutes while someone is running the server
-                    var delayMinutes = _random.Next(1, 5);
+                    // Wait random time between 5-10 minutes while someone is running the server
+                    var delayMinutes = _random.Next(5, 10);
                     await Task.Delay(TimeSpan.FromMinutes(delayMinutes), cancellationToken);
 
                     // Generate the log
