@@ -45,6 +45,8 @@ namespace SIMACPROJECT.Pages.WebSystem
         public List<string> AllRoles { get; private set; }
 
         public List<RoleManagerModel> UsersWithRoles { get; private set; }
+        public Dictionary<string, int> RoleCounts { get; private set; } = new();
+
 
         public string PageTitle;
         public string Header;
@@ -97,6 +99,10 @@ namespace SIMACPROJECT.Pages.WebSystem
             Usernames = await _databaseService.GetAllUsernamesAsync();
             AllRoles = await _databaseService.GetAllRoleNamesAsync();
             UsersWithRoles = await _databaseService.GetAllUsernamesWithRolesAsync();
+            RoleCounts = UsersWithRoles
+                .GroupBy(u => u.Role.Name)
+                .ToDictionary(g => g.Key, g => g.Count());
+
 
             // Role permission feature
             var username = User.Identity?.Name;

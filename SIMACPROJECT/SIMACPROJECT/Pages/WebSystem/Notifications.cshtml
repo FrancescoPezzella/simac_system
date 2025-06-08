@@ -48,8 +48,10 @@
                             <option value="">@Model.SelectRole</option>
                             @foreach (var role in Model.AllRoles)
                             {
-                                <option value="@role">@role</option>
+                                var count = Model.RoleCounts.ContainsKey(role) ? Model.RoleCounts[role] : 0;
+                                <option value="@role">@role (@count)</option>
                             }
+
                         </select>
                     </div>
                 }
