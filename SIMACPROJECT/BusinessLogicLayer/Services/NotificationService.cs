@@ -11,7 +11,6 @@ namespace BusinessLogicLayer.Services
             new Notification { Message = "New software update available", Type = "info" },
             new Notification { Message = "Reality patch 1.2 deployed", Type = "info" },
             new Notification { Message = "Time anomaly detected near sector 7", Type = "info" },
-            new Notification { Message = "Ksenia posted a new video", Type = "info" },
 
             new Notification { Message = "High CPU Usage detected", Type = "warning" },
             new Notification { Message = "High Disk Usage detected", Type = "warning" },
@@ -19,7 +18,6 @@ namespace BusinessLogicLayer.Services
             new Notification { Message = "High Network Usage detected", Type = "warning" },
             new Notification { Message = "System temperature critical", Type = "warning" },
             new Notification { Message = "A wild NullReferenceException appeared", Type = "warning" },
-            new Notification { Message = "Andreea's feet pictures leaked", Type = "warning" },
 
             new Notification { Message = "System has been updated", Type = "success" },
             new Notification { Message = "Successfully breached the matrix", Type = "success" },
@@ -29,7 +27,6 @@ namespace BusinessLogicLayer.Services
             new Notification { Message = "Device 77 disconnected", Type = "error" },
             new Notification { Message = "Critical error: Common sense not found", Type = "error" },
             new Notification { Message = "Firewall breached by cat walking on keyboard", Type = "error" },
-            new Notification { Message = "Maya found unconscious for unknown reasons", Type = "error" },
         ];
 
         public Notification GetRandomNotification()
