@@ -36,7 +36,7 @@
     <!-- Column headers -->
     <div class="row border column-header fw-bold marker-class" data-header-for="historyTable">
         <div class="col-5 column-custom border-end" id="id04" onclick="sortTable('historyTable', 0, 'id04')">
-            @Model.Activity
+            @Model.Activity (@Model.Logs.Count)
         </div>
         <div class="col-3 column-custom border-end" id="id05" onclick="sortTable('historyTable', 1, 'id05')">
             @Model.UserText
