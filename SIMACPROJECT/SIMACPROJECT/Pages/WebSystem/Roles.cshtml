@@ -105,7 +105,15 @@
             {
                 <div class="row row-middle border-bottom py-2 javascript-marker">
                     <div class="col-12 col-sm-4">
-                        <span class="d-inline d-sm-none mobile-title-text">@Model.UserTable</span> @user.Account.Username
+                        <span class="d-inline d-sm-none mobile-title-text">@Model.UserTable</span>
+                        @if (user.Account.Username == User.Identity?.Name)
+                        {
+                            <div class="text-decoration-underline">@user.Account.Username</div>
+                        }
+                        else
+                        {
+                            @user.Account.Username
+                        }
                     </div>
                     <div class="col-12 col-sm-4">
                         <span class="d-inline d-sm-none mobile-title-text">@Model.ProjectTable</span> "Default Project"

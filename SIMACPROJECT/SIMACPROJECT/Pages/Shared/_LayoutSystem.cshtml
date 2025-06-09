@@ -1,7 +1,10 @@
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 <!DOCTYPE html>
 <html lang="en">
+@using BusinessLogicLayer.Services
+@inject PagePermissionService RoleViewService
 @{
+    var userRole = await RoleViewService.GetUserRoleAsync(User.Identity.Name);
     var notificationsEnabled = Context.Items["PushNotificationsEnabled"] as bool? ?? false;
 }
 <head>
@@ -50,9 +53,18 @@
                         </li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item">
-                                <a href="/Account/Profile" class="nav-link" style="color: white;">Logged in as @User.Identity.Name</a>
-                            </li>
+                            if (userRole.Success)
+                            {
+                                <li class="nav-item">
+                                    <a href="/Account/Profile" class="nav-link" style="color: white;">Logged in as @User.Identity.Name (@userRole.RoleName)</a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a href="/Account/Profile" class="nav-link" style="color: white;">Logged in as @User.Identity.Name</a>
+                                </li>
+                            }
                         }
                         else
                         {

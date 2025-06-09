@@ -19,6 +19,31 @@ namespace BusinessLogicLayer.Services
             _logger = logger;
         }
 
+        public async Task<LayoutResult> GetUserRoleAsync(string username)
+        {
+            var result = new LayoutResult();
+
+            try
+            {
+                var roleName = await _userRepository.GetRoleByUsername(username);
+
+                if (String.IsNullOrEmpty(roleName))
+                {
+                    return result;
+                }
+
+                result.RoleName = roleName;
+                result.Success = true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error getting role for user: {Username}", username);
+                result.ErrorMessage = "An error occurred while retrieving role.";
+            }
+
+            return result;
+        }
+
         public async Task<PermissionsResult> GetRolePermissionsAsync(string username)
         {
             var result = new PermissionsResult();
