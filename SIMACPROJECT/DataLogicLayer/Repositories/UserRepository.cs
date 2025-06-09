@@ -1,10 +1,11 @@
 ﻿using DataAccessLayer.Data;
 using DataAccessLayer.Domain;
+using DataAccessLayer.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Repositories
 {
-    public class UserRepository
+    public class UserRepository : IUserRepository
     {
         private readonly MyDbContext _context;
 
