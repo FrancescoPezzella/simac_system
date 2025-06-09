@@ -195,8 +195,8 @@ else
             fetch('/WebSystem/Status?handler=UpdatedDeviceTableData')
                 .then(response => response.text())
                 .then(html => {
-                    const tableBody = document.querySelector("table tbody"); // safer generic fallback
-                    if (tableBody && document.location.href.includes("tab=device")) {
+                    const tableBody = document.getElementById("deviceTable");
+                    if (tableBody) {
                         tableBody.innerHTML = html;
                     }
                 })
