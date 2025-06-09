@@ -39,6 +39,7 @@ builder.Services.AddStubApiClients(configuration);
 builder.Services.AddScoped<PagePermissionService>();
 // Services
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<DatabaseService>();
 builder.Services.AddScoped<ISystemMetricsProvider, SystemMetricsProvider>();
 builder.Services.AddSingleton<EmailService>();
