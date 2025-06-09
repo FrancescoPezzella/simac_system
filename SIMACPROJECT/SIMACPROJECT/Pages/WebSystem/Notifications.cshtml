@@ -29,19 +29,58 @@
                 <input type="hidden" id="sendAllFlag" name="SendToAll" value="false" />
 
                 <div class="mb-3">
-                    <label asp-for="Subject" class="form-label">@Model.SubjectText</label>
-                    <input asp-for="Subject" class="form-control" />
+                    <label asp-for="Subject" class="form-label">Subject</label>
+                    <input asp-for="Subject" id="emailSubject" class="form-control" />
                     <span asp-validation-for="Subject" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="Message" class="form-label">@Model.MessageContent</label>
-                    <textarea asp-for="Message" class="form-control" rows="10"></textarea>
+                    <label asp-for="Message" class="form-label">Message Content</label>
+                    <textarea asp-for="Message" id="emailMessage" class="form-control" rows="10"></textarea>
                     <span asp-validation-for="Message" class="text-danger"></span>
                     <small class="form-text text-muted">@Model.HtmlText</small>
                 </div>
 
-                @if (Model.AllRoles != null && Model.AllRoles.Any())
+                <div class="mb-4">
+                    <label class="form-label">Choose a Template:</label>
+                    <div class="row" id="templateCards">
+                        <div class="col-md-6 mb-3">
+                            <div class="card template-card" data-template-id="welcome">
+                                <div class="card-body">
+                                    <h6 class="card-title">🎉 Welcome Message</h6>
+                                    <p class="card-text short-text">Welcome to our Camis Security System!...</p>
+                                    <p class="card-text full-text d-none">Welcome to our Camis Security System! We are happy to have you as our user 
+                                        and hoping to provide you the best service. If you have some questions, run into a problem - contact us, we 
+                                        are happy to help you and improve your experience!
+                                    </p>
+                                    <a href="#" class="read-more-link">Read more</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="card template-card" data-template-id="reminder">
+                                <div class="card-body">
+                                    <h6 class="card-title">⏰ Update reminder</h6>
+                                    <p class="card-text short-text">Dear User, we would like to inform you that our system will be under maintenance</p>
+                                    <p class="card-text full-text d-none">Dear User, we would like to inform you that our system will be under
+                                        maintenance for system update.
+                                        Maintenance Window:
+                                        Today from 18:00 to approximately 21:00 (UTC)
+                                        We appreciate your understanding and patience. If you have any questions, feel free to contact our support team.
+                                        Best regards,
+                                        The Camis Team
+                                    </p>
+                                    <a href="#" class="read-more-link">Read more</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                @if (Model.role == "Administrator" || Model.role == "Developer")
                 {
                     <div class="mb-3 mt-3">
                         <select asp-for="SelectedRole" class="form-select-role">

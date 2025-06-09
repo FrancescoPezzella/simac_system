@@ -130,8 +130,55 @@ sendEmailBtn?.addEventListener("click", async () => {
     } else {
         alert("Error: " + result.message);
     }
-
-    if (result.success) {
-        location.reload(); 
-    }
 });
+document.addEventListener("DOMContentLoaded", () => {
+    const templates = {
+        welcome: {
+            subject: "Welcome to the Platform!",
+            message: "Welcome to our Camis Security System! We are happy to have you as our user and hoping to provide you the best service. If you have some questions, run into a problem - contact us, we are happy to help you and improve your experience"
+        },
+        reminder: {
+            subject: "Update reminder",
+            message: "Dear User, We would like to inform you that our system will be under maintenance for system update. Maintenance Window:Today from 18:00 to approximately 21:00(UTC). We appreciate your understanding and patience.If you have any questions, feel free to contact our support team. Best regards, The Camis Team"
+        }
+    };
+
+    const subjectInput = document.getElementById("emailSubject");
+    const messageInput = document.getElementById("emailMessage");
+
+    // Apply template on card click
+    document.querySelectorAll(".template-card").forEach(card => {
+        card.addEventListener("click", () => {
+            const templateId = card.dataset.templateId;
+            const template = templates[templateId];
+            if (template) {
+                subjectInput.value = template.subject;
+                messageInput.value = template.message;
+            }
+
+            document.querySelectorAll(".template-card").forEach(c => c.classList.remove("border-primary"));
+            card.classList.add("border-primary");
+        });
+    });
+
+    // "Read more" toggle
+    document.querySelectorAll(".read-more-link").forEach(link => {
+        link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const cardBody = link.closest(".card-body");
+            const shortText = cardBody.querySelector(".short-text");
+            const fullText = cardBody.querySelector(".full-text");
+
+            if (fullText.classList.contains("d-none")) {
+                fullText.classList.remove("d-none");
+                shortText.classList.add("d-none");
+                link.textContent = "Show less";
+            } else {
+                fullText.classList.add("d-none");
+                shortText.classList.remove("d-none");
+                link.textContent = "Read more";
+            }
+        });
+    });
+});
+
