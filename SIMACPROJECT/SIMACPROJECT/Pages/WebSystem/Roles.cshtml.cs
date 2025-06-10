@@ -123,7 +123,7 @@ namespace SIMACPROJECT.Pages.WebSystem
             AllUsersWithRoles = await _roleService.GetAllUsersWithRolesAsync();
             await OnGet();
 
-            return Page();
+            return RedirectToPage();
         }
 
         public async Task<IActionResult> OnPostCreateRole()
@@ -158,7 +158,7 @@ namespace SIMACPROJECT.Pages.WebSystem
 
             Tab = "StayOnTheSameGodDamnPage";
 
-            return Page();
+            return RedirectToPage();
         }
 
         public async Task<IActionResult> OnPostDeleteUser(string username, int projectId)
