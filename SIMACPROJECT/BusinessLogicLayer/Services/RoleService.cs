@@ -55,7 +55,7 @@ namespace BusinessLogicLayer.Services
                 if (queryError != null)
                     return (false, queryError);
 
-                return (true, "You added a role. You a big boy now.");
+                return (true, "You assigned a role to a user.");
             }
             catch (Exception ex)
             {
